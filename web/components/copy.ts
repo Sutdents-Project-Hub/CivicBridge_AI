@@ -139,7 +139,7 @@ export const copy = {
       ],
       [
         "成果要有證據",
-        "自動測試、模型實測與真實使用者研究分開記錄。未完成公開部署、最終模型對話或 Baseline 比較前，不宣稱已驗收。",
+        "目前的自動測試與模型對話使用虛構志工案例。真實志工的使用者研究仍待進行。",
       ],
     ],
   },
@@ -302,7 +302,7 @@ export const copy = {
       ],
       [
         "Claims need evidence",
-      "Automated tests, live model conversations and research with real people are recorded separately. Current evidence uses fictional profiles; public deployment and research with real volunteers remain pending.",
+      "The current automated tests and live model conversations use fictional volunteer profiles. Research with real volunteers is still pending.",
       ],
     ],
   },
