@@ -21,8 +21,8 @@ pnpm dev
 
 API：`GET /api/status`、`GET /api/opportunities`、`POST /api/chat`、`POST /api/matches`。完整輸入輸出與錯誤見 [契約](../docs/data-and-api-contracts.md)。
 
-金鑰只設定 `.env.local` 的 `OPENAI_API_KEY`；預設 `OPENAI_MODEL=gpt-5.4-mini`、`OPENAI_REASONING_EFFORT=low`，可選 `OPENAI_FALLBACK_MODEL=gpt-5.4`。無 key 時回 503，仍可操作規則媒合。production 預設禁止 AI，需另行完成公開部署保護後才設 `CIVICBRIDGE_PUBLIC_AI_ENABLED=true`。其餘額度參數見 [.env.example](.env.example)。
+本機金鑰設在 `.env.local`，Vercel 金鑰設在 Production 環境變數，欄位皆為 `OPENAI_API_KEY`。預設 `OPENAI_MODEL=gpt-5.4-mini`、`OPENAI_REASONING_EFFORT=low`，可選 `OPENAI_FALLBACK_MODEL=gpt-5.4`。無 key 時回 503，仍可操作規則媒合。Vercel 建置、公開開關與限流見 [部署說明](../docs/deployment.md)。其餘額度參數見 [.env.example](.env.example)。
 
 對話不持久保存，reload 清除。模型輸入會傳至 OpenAI；store:false 不是零保留承諾。匯出需人工脫敏，勿使用真實個資。沒有登入、資料庫、實際報名／錄取／改班。
 
-UI：英文為預設並可切換繁中。AI-assisted guidance 由模型理解／選擇意圖，再由伺服器根據已驗證規則與合成活動組合回答，並非整段自由生成。合成案例已完成多輪真實 API／瀏覽器互動；沒有真實志工或人工品質評估，未部署。Geist 自託管，霧灰、白色、墨黑與向日葵黃；原始簡報 prompt、網站套用方式與設計來源：[設計系統](../docs/design-system.md)。
+UI：英文為預設並可切換繁中。AI-assisted guidance 由模型理解／選擇意圖，再由伺服器根據已驗證規則與合成活動組合回答，並非整段自由生成。合成案例已完成多輪真實 API／瀏覽器互動，尚缺真實志工或人工品質評估。Geist 自託管，霧灰、白色、墨黑與向日葵黃；原始簡報 prompt、網站套用方式與設計來源：[設計系統](../docs/design-system.md)。

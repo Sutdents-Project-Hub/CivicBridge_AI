@@ -9,6 +9,9 @@ import {
 } from "../../../lib/server/http";
 import { acquireChatPermit } from "../../../lib/server/limits";
 export const runtime = "nodejs";
+// 主要模型與備援各有 30 秒逾時，另保留處理回應的時間。
+export const maxDuration = 75;
+
 export async function POST(request: Request) {
   let locale = requestLocale(request);
   let release: (() => void) | undefined;

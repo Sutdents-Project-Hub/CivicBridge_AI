@@ -2,7 +2,7 @@
 
 Connecting the Right Volunteers to the Right Opportunities, with AI.
 
-**目前狀態：已實作可執行網站、三態規則、OpenAI Responses 串接與 Bento 介面。已以自有金鑰驗證真實 OpenAI 對話；尚未公開部署。** 最後核對：2026-11-27。
+**目前狀態：已實作可執行網站、三態規則、OpenAI Responses 串接與 Bento 介面。已以自有金鑰驗證本機 OpenAI 對話；正式環境的建置、金鑰與驗收流程見下方部署說明。** 最後核對：2026-11-27。
 
 ## 現在能做什麼
 
@@ -45,7 +45,7 @@ pnpm start
 - 預設 `gpt-5.4-mini` + `OPENAI_REASONING_EFFORT=low`；SDK 7.64.0、Responses API、Structured Outputs、`store:false`、30 秒 timeout、0 SDK 自動重試；GPT-5/6 最多 4,096 output tokens。可配置 `OPENAI_FALLBACK_MODEL=gpt-5.4`，僅在暫時錯誤或模型輸出失敗時多試一次；認證、配額與無效請求不重送。
 - 模型擷取欄位、選擇對話意圖及活動／規則引用；伺服器以即時重算規則呈現資格說明，避免自由生成文字放行。
 - `OPENAI_API_KEY` 僅 server；其他額度設定見 [web/.env.example](web/.env.example)。本機基本額度為每分鐘 10 次、同時 2 次、每 process 100 次。
-- 這些是單一 process 的防護，**不是跨 instance 的費用上限**。production 需要明確 `CIVICBRIDGE_PUBLIC_AI_ENABLED=true` 才啟用；匿名公開上線仍需平台級額度保護與另外部署授權。
+- Production 以 Vercel Firewall 限制公開聊天流量，應用程式保留單一執行程序的額度控制。OpenAI 用量在供應商專案管理。
 - 對話存在分頁記憶體，重新整理即清除；傳送文字會交 OpenAI 處理。`store:false` 不表示供應商零保留。不要輸入真實姓名、學校、住址、電話或證照。
 - 匯出只下載到本機，需人工審查與去識別化後才可公開。沒有自動發布聊天記錄。
 
@@ -54,12 +54,16 @@ pnpm start
 - 90 項單元／API mock／模型介接測試通過；含年齡、缺資格、時間部分重疊、注入、解析失敗、限額與確認資料保護。
 - 最終production build通過35項瀏覽器回歸，涵蓋中英文、320–1440px、確認摘要、全部blocked、錯誤重試、延遲回覆與活動dialog；另驗證匯出、重設與基本可及性。不是實機iPhone／螢幕閱讀器驗收。
 - 20 個事先固定的合成候選情境已實跑 B0 關鍵字／V3 規則對照，結果見 [原始 JSON](docs/evidence/rule-evaluation-v3.json)。標準答案尚未獨立人工審核，不能視為真實準確率或與通用 LLM 的比較。
-- 已保存真實三種角色對話、相同 gpt-4.1-mini 的 V3/V4 六題配對（12 次呼叫），以及最終 V5 的 12 輪瀏覽器對話。公開作品 URL、活動人工校對、獨立使用者研究、正式英文 PDF／簡報與送件仍未完成。V4 為中途候選，不能當成最終 V5 對照。
+- 已保存真實三種角色對話、相同 gpt-4.1-mini 的 V3/V4 六題配對（12 次呼叫），以及最終 V5 的 12 輪瀏覽器對話。正式環境的模型驗收、活動人工校對、獨立使用者研究、正式英文 PDF／簡報與送件仍未完成。V4 為中途候選，不能當成最終 V5 對照。
 - 本次只記錄簡報風格，沒有製作投影片。完整 Bento prompt 與霧灰／墨黑／向日葵黃配色：[設計系統](docs/design-system.md)。
 
 截圖可直接作為 PDF 素材：[英文截圖索引](docs/evidence/screenshots/README.md) · [12 輪真實對話](docs/evidence/final-chat.en.md) · [參賽就緒度自評](docs/waicy-readiness-review.md)。
 
 完整驗證證據與限制：[waicy-evidence-and-iteration.md](docs/waicy-evidence-and-iteration.md)。WAICY 規則與提交要求仍以官方最新文件為準，見 [競賽檢核](docs/waicy-rubric-and-submission.md)。
+
+## Vercel 正式環境
+
+[公開展示網址](https://civicbridge-volunteer.vercel.app) · [建置、環境變數與驗收](docs/deployment.md)
 
 ## 專案與文件
 
@@ -78,4 +82,4 @@ docs/              # 需求、架構、資料、設計、實測與參賽文件
 
 入口：[文件索引](docs/README.md) · [需求](docs/requirements.md) · [架構](docs/architecture.md) · [API 契約](docs/data-and-api-contracts.md) · [接手說明](docs/handoff-to-agents.md) · [Demo 操作](docs/demo-script.md)。
 
-GitHub：使用者指定 `Sutdents-Project-Hub/CivicBridge_AI`，本次明確授權在 `main` commit／push；這不是部署授權。專案尚未選定開源 LICENSE。第三方設計與套件來源見 [來源與授權](docs/sources-and-licenses.md)，含 unslop by Damir Sokolovsky（@heydamir，CC BY 4.0）。
+GitHub：使用者指定 `Sutdents-Project-Hub/CivicBridge_AI`，Vercel 正式分支為 `main`。專案尚未選定開源 LICENSE。第三方設計與套件來源見 [來源與授權](docs/sources-and-licenses.md)，含 unslop by Damir Sokolovsky（@heydamir，CC BY 4.0）。
