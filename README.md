@@ -1,99 +1,79 @@
 # CivicBridge AI｜智慧志工媒合與社區服務助手
 
-> 目前階段：競賽／展示｜部署：已規劃，平台尚未確認
+Connecting the Right Volunteers to the Right Opportunities, with AI.
 
-## 專案簡介
+**目前狀態：已實作可執行網站、三態規則、OpenAI Responses 串接與 Bento 介面。尚未設定模型金鑰、驗證真實模型對話或部署。** 最後核對：2026-11-27。
 
-以自然語言理解、可審核的強制條件驗證及可解釋排序，幫助青年志工與公益組織找到合適服務機會；提供培訓、衝突替代建議及服務後回饋，人工保留最終決策權。
+## 現在能做什麼
 
+- 三種虛構志工：高中生、技能型上班族、銀髮社區夥伴；12 筆合成活動，來源與未人工校對狀態可檢查。
+- 自然語言資料擷取、引用來源、跨輪追問、條件解釋與替代／準備建議的 OpenAI 管線；需要自己的 server-side API key 才能實際對話。
+- 可編輯並確認自述檔案；模型不能靜默改寫已確認資料。
+- 年齡、完整時段、證照、監護同意、監督、交通及活動狀態的 `eligible / needs_info / blocked` 判斷；未知不放行。
+- 只對 eligible 計算偏好指數，顯示分項與原因；不是錄取率或能力評等。
+- 中英文介面、活動目錄與組織規則檢視、本機對話 JSON 匯出。示範提示與實際模型回覆分開標記。
 
-## 專案資訊
+**沒有實際報名、錄取、資格認證、調班、聯繫、登入或資料庫。** 活動與人物均為合成；活動尚待人工校對。使用者確認自述不等於組織查驗。
 
-- Repository：`CivicBridge_AI`
-- Project slug：`civicbridge-ai`
-- 產品型態：`web`
-- Bootstrap 模式：`scaffold`
-- 技術政策：使用者未指定時採公司技術基線；已指定的學生選型以 Profile 為準。
+## 本機執行
 
+實測環境：Node.js **24.16.0**、pnpm **11.16.0**；Next.js **16.4.6**、React **19.3.0**、TypeScript **5.9.3**。唯一 framework root 為 `web/`。
 
-## 命名對照
+```sh
+cd web
+pnpm install --frozen-lockfile
+cp .env.example .env.local
+# 在 .env.local 設定自己的 OPENAI_API_KEY；不要把 key 貼進前端或 Git。
+pnpm dev
+```
 
-| 用途 | 名稱 |
-|---|---|
-| GitHub repository／本機根資料夾 | `CivicBridge_AI` |
-| Project slug | `civicbridge-ai` |
-| 本機 Docker Compose project | `civicbridge_ai` |
+本機：`http://localhost:3014`。沒有 key 仍可用三個示範角色、手動編輯與規則媒合，AI 明確顯示未啟用，不回傳假模型文字。`.env.local` 不提交。Geist 由套件自託管，不必在 build 時下載 Google Fonts。
 
+```sh
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm evaluate
+pnpm build
+pnpm start
+```
 
-- 主要 Compose 檔若存在，頂層固定為 `name: civicbridge_ai`；service 使用責任角色，原則上不設定 `container_name`。
+`evaluate` 重跑並覆寫版本化的**合成規則對照**結果。`start` 啟動 production build，公開 AI 預設關閉；不代表已部署。
 
+## OpenAI 與資料邊界
 
+- 預設 `gpt-4.1-mini`，可用 `OPENAI_MODEL` 指定帳戶支援的模型；SDK 7.64.0、Responses API、Structured Outputs、`store:false`、25 秒 timeout、0 自動重試、最多 2,200 output tokens。
+- 模型擷取欄位、選擇對話意圖及活動／規則引用；伺服器以即時重算規則呈現資格說明，避免自由生成文字放行。
+- `OPENAI_API_KEY` 僅 server；其他額度設定見 [web/.env.example](web/.env.example)。本機基本額度為每分鐘 10 次、同時 2 次、每 process 100 次。
+- 這些是單一 process 的防護，**不是跨 instance 的費用上限**。production 需要明確 `CIVICBRIDGE_PUBLIC_AI_ENABLED=true` 才啟用；匿名公開上線仍需平台級額度保護與另外部署授權。
+- 對話存在分頁記憶體，重新整理即清除；傳送文字會交 OpenAI 處理。`store:false` 不表示供應商零保留。不要輸入真實姓名、學校、住址、電話或證照。
+- 匯出只下載到本機，需人工審查與去識別化後才可公開。沒有自動發布聊天記錄。
 
-## 目標與主要功能
+## 驗證與 WAICY 狀態
 
-- 三種以上實質不同的志工使用者輪廓與公益單位視角
-- 志工自然語言檔案解析、追問補全與使用者確認
-- 活動需求結構化、時段/年齡/資格等硬性條件三態驗證
-- 技能與興趣的可解釋語意媒合、排序及拒絕理由
-- 缺少可培訓技能時的個人化服務前準備計畫
-- 時間衝突、資格不足或資料缺漏時的安全替代方案與人工審批
-- 匿名合成資料、人工審查、回饋與評估證據
-- 可操作的公開 AI 對話、最終版真實聊天紀錄及 Baseline/V1/V2/V3 迭代比較
+- 51 項單元／API mock 測試通過；含年齡、缺資格、時間部分重疊、注入、解析失敗、限額與確認資料保護。
+- production build通過25項瀏覽器回歸，涵蓋中英文、320–1440px、修改／確認／延遲回覆／缺key與活動dialog；另驗證匯出、重設與基本可及性。不是實機iPhone／螢幕閱讀器驗收。
+- 20 個事先固定的合成候選情境已實跑 B0 關鍵字／V2 規則對照，結果見 [原始 JSON](docs/evidence/rule-evaluation-v1.json)。標準答案尚未獨立人工審核，不能視為真實準確率或與通用 LLM 的比較。
+- 真實 OpenAI 對話、同模型 Baseline／迭代比較、至少 10 輪最終對話、公開作品 URL、活動人工校對、正式英文 PDF／簡報與競賽送件仍未完成。
+- 本次只記錄簡報風格，沒有製作投影片。完整 Bento prompt 與霧灰／墨黑／向日葵黃配色：[設計系統](docs/design-system.md)。
 
-- 只列入本階段已確認、可展示或可驗收的功能；構想與未來功能請明確標示為非本階段範圍。
+完整驗證證據與限制：[waicy-evidence-and-iteration.md](docs/waicy-evidence-and-iteration.md)。WAICY 規則與提交要求仍以官方最新文件為準，見 [競賽檢核](docs/waicy-rubric-and-submission.md)。
 
-## 技術與元件
+## 專案與文件
 
-| 路徑 | 責任 | 技術 | 狀態 |
-|---|---|---|---|
-| `web` | Web 前端 | Next.js | 已規劃；尚未建立 framework skeleton |
+```text
+web/
+  app/             # 單頁流程與四個 server-side API
+  components/      # Bento UI、中英文文案
+  data/            # 12 筆合成活動、三個虛構角色
+  lib/domain/      # Schema、三態規則與排序
+  lib/server/      # OpenAI、同源與額度保護
+  scripts/         # 可重跑的合成規則對照
+  tests/           # Domain／API mock tests
+  package.json     # manifest 與 lockfile 直接位於 web/
+docs/              # 需求、架構、資料、設計、實測與參賽文件
+```
 
-## 專案結構
+入口：[文件索引](docs/README.md) · [需求](docs/requirements.md) · [架構](docs/architecture.md) · [API 契約](docs/data-and-api-contracts.md) · [接手說明](docs/handoff-to-agents.md) · [Demo 操作](docs/demo-script.md)。
 
-- 新專案使用固定 component root；每個 component 本身就是 framework root，不再建立 project-name 或 framework-name wrapper。
-- 目前只記錄已核准且實際需要的元件；不建立未使用的空資料夾。
-- 每個獨立元件直接擁有自己的 manifest、lockfile、README、環境範例與框架慣例。
-
-## 快速開始
-
-目前只有核准的專案結構與文件，尚未建立 framework manifest、安裝依賴或服務。請依 Student Project Profile 使用官方 initializer 完成需要的元件後，再記錄並驗證前置需求、安裝、啟動、port 與本機 URL。
-
-## 測試與品質
-
-只記錄實際存在且已執行成功的 lint、typecheck、test、build 或手動驗收方式。若目前沒有自動化測試，請明確記錄主要人工驗收流程與限制。
-
-## 環境變數與敏感資訊
-
-- 真實值只存放於本機或部署平台，不提交 `.env`。
-- 以 `.env.example` 記錄必要的變數名稱、用途與安全 placeholder；公開前端設定不可用來保存秘密。
-
-## 部署狀態
-
-目前狀態：已規劃，平台尚未確認。只有在設定與流程實際驗證後，才補上平台、base directory、build/start command、port、healthcheck、資料與回滾方式。
-
-## Git 與版本控制
-
-- Repository 名稱：`CivicBridge_AI`
-- 全新專案由初始化器建立本機 `main` branch，並在安全掃描後以 `chore(init): 初始化學生專案結構` 提交本次初始化產物。
-- 既有 Git repository 保留原 branch 與歷史，不自動 commit。
-- 初始化不設定 `user.name`／`user.email`，不建立 remote，也不 push；後續 Git 操作遵守 [AGENTS.md](AGENTS.md)。
-- 後續操作先以 `git remote -v` 判斷本機或遠端模式；只要求 commit 時維持目前分支，獲准合併並驗證 `main` 後才安全關閉已完整合併的任務 branch。
-
-## 文件索引
-
-- [專案 Profile](docs/project-profile.md)
-- [系統架構與元件邊界](docs/architecture.md)
-- [專案範圍與驗收](docs/project-overview.md)
-- [競賽與展示準備](docs/competition.md)
-- [部署說明](docs/deployment.md)
-- [安全、身份與隱私](docs/security-and-privacy.md)
-- [資料與儲存](docs/data-and-storage.md)
-- [外部整合與 AI](docs/integrations.md)
-- [web 元件說明](web/README.md)
-
-## 維護與交接
-
-- 開發規則與變更分類請見 [AGENTS.md](AGENTS.md)。
-- 功能、架構、指令、環境變數、資料、測試、部署、競賽內容或限制改變時，在同一任務同步更新擁有該事實的 README／`docs/`／元件文件；文件同步是完成條件。
-- 優先維護既有權威文件，不為了形式建立空文件；若沒有文件需要變更，完成回報需說明理由。
-- LICENSE、資料集、模型與素材授權須依作者、學校及競賽規則確認，不由初始化工具自行決定。
+GitHub：使用者指定 `Sutdents-Project-Hub/CivicBridge_AI`，本次明確授權在 `main` commit／push；這不是部署授權。專案尚未選定開源 LICENSE。第三方設計與套件來源見 [來源與授權](docs/sources-and-licenses.md)，含 unslop by Damir Sokolovsky（@heydamir，CC BY 4.0）。

@@ -1,0 +1,206 @@
+import type {
+  ConstraintCheck,
+  MatchCandidate,
+  Opportunity,
+  ScoreBreakdown,
+  VolunteerProfile,
+} from "./types";
+export const RULE_VERSION = "rules-2026-11-27-v1";
+const normalize = (s: string) => s.trim().toLocaleLowerCase();
+// Explicit aliases only: auditable vocabulary mapping, not unverified embedding claims.
+const aliases: Record<string, string> = {
+  python: "python",
+  程式設計: "python",
+  english: "英文",
+  translation: "翻譯",
+  reading: "閱讀",
+  education: "教育",
+  technology: "科技",
+  environment: "環保",
+  community: "社區",
+};
+const canonical = (s: string) => aliases[normalize(s)] ?? normalize(s);
+const fit = (wanted: string[], actual: string[]) =>
+  wanted.length
+    ? wanted.filter((w) => actual.some((a) => canonical(a) === canonical(w)))
+        .length / wanted.length
+    : 0;
+export type TrustedEvidence = { credentialCodes: ReadonlySet<string> };
+export function evaluateOpportunity(
+  profile: VolunteerProfile,
+  o: Opportunity,
+  trusted?: TrustedEvidence,
+): MatchCandidate {
+  const checks: ConstraintCheck[] = [];
+  const add = (
+    ruleId: string,
+    status: ConstraintCheck["status"],
+    reason: string,
+    ref = `profile:${ruleId}|${o.source.evidenceRef}`,
+  ) => checks.push({ ruleId, status, reason, evidenceRef: ref });
+  add(
+    "activity_status",
+    o.status === "open" ? "pass" : "fail",
+    o.status === "open" ? "合成活動狀態為開放" : "活動已取消或額滿",
+  );
+  add(
+    "age",
+    profile.age === null
+      ? "unknown"
+      : o.minimumAge !== null && profile.age < o.minimumAge
+        ? "fail"
+        : "pass",
+    profile.age === null
+      ? "請提供年齡以檢查最低年齡與未成年保護"
+      : `自述年齡 ${profile.age}；活動最低年齡 ${o.minimumAge ?? "未限制"}`,
+  );
+  const start = Date.parse(o.startAt),
+    end = Date.parse(o.endAt);
+  const slots = profile.availability
+    .map((s) => ({
+      start: Date.parse(`${s.date}T${s.startLocal}:00+08:00`),
+      end: Date.parse(`${s.date}T${s.endLocal}:00+08:00`),
+    }))
+    .sort((a, b) => a.start - b.start);
+  let covered = start;
+  for (const slot of slots) {
+    if (slot.start <= covered && slot.end > covered) covered = slot.end;
+  }
+  add(
+    "availability",
+    !slots.length ? "unknown" : covered >= end ? "pass" : "fail",
+    !slots.length
+      ? "請確認具體日期、開始及結束時刻"
+      : covered >= end
+        ? "已確認時段完整覆蓋活動"
+        : "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+  );
+  for (const code of o.requiredCredentials) {
+    const q = profile.qualifications.find((q) => q.code === code);
+    const status =
+      q?.status === "absent"
+        ? "fail"
+        : trusted?.credentialCodes.has(code) && q?.status === "verified"
+          ? "pass"
+          : "unknown";
+    add(
+      `credential:${code}`,
+      status,
+      status === "fail"
+        ? `明確沒有必備資格 ${code}`
+        : status === "pass"
+          ? `可信任查驗證據確認 ${code}`
+          : `必備資格 ${code} 尚待組織查驗；自述不等於驗證`,
+      `${status === "pass" ? "trusted:" : "profile:"}${code}|${o.source.evidenceRef}`,
+    );
+  }
+  const minor = profile.age !== null && profile.age < 18;
+  if (o.guardianConsentRequired)
+    add(
+      "guardian_consent",
+      profile.age === null
+        ? "unknown"
+        : !minor
+          ? "pass"
+          : profile.guardianConsent === "confirmed"
+            ? "pass"
+            : profile.guardianConsent === "declined"
+              ? "fail"
+              : "unknown",
+      !minor && profile.age !== null
+        ? "成年，不適用未成年同意條件"
+        : profile.guardianConsent === "confirmed"
+          ? "合成自述已確認監護人同意；實際參與仍需組織核實"
+          : "未成年監護人同意尚未確認或已拒絕",
+    );
+  if (o.supervisionRequired)
+    add(
+      "supervision",
+      profile.age === null
+        ? "unknown"
+        : !minor
+          ? "pass"
+          : profile.supervision === "confirmed"
+            ? "pass"
+            : profile.supervision === "unavailable"
+              ? "fail"
+              : "unknown",
+      !minor && profile.age !== null
+        ? "成年，不適用本示例的未成年監督條件"
+        : profile.supervision === "confirmed"
+          ? "合成情境自述有組織監督；非真實核准"
+          : "未成年組織監督尚未確認或無法提供",
+    );
+  if (o.venueType === "onsite")
+    add(
+      "travel",
+      profile.travelConfirmed === null
+        ? "unknown"
+        : profile.travelConfirmed
+          ? "pass"
+          : "fail",
+      profile.travelConfirmed === null
+        ? "請確認活動地點與交通可到場"
+        : profile.travelConfirmed
+          ? "自述可完整到場，仍需本人核對"
+          : "已確認無法到場",
+    );
+  const eligibility = checks.some((c) => c.status === "fail")
+    ? "blocked"
+    : checks.some((c) => c.status === "unknown")
+      ? "needs_info"
+      : "eligible";
+  const candidate: MatchCandidate = {
+    opportunity: o,
+    opportunityId: o.id,
+    eligibility,
+    checks,
+    missingQuestions: checks
+      .filter((c) => c.status === "unknown")
+      .map((c) => c.reason),
+    alternatives:
+      eligibility === "eligible"
+        ? ["尚未報名或錄取；請由本人與組織核實合成條件。"]
+        : [
+            "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。",
+          ],
+  };
+  if (eligibility === "eligible") {
+    const scoreBreakdown: ScoreBreakdown = {
+      skillFit: fit(o.optionalSkills, profile.skills),
+      interestFit: fit(o.taskTags, profile.interests),
+      serviceTypeFit: fit([o.serviceType], profile.serviceTypes),
+      softLogisticsFit:
+        o.venueType === "remote"
+          ? profile.serviceTypes.some((s) => s === "遠距")
+            ? 1
+            : 0
+          : profile.location === o.locationText
+            ? 1
+            : 0,
+    };
+    candidate.scoreBreakdown = scoreBreakdown;
+    candidate.score = Math.round(
+      100 *
+        (0.4 * scoreBreakdown.skillFit +
+          0.3 * scoreBreakdown.interestFit +
+          0.2 * scoreBreakdown.serviceTypeFit +
+          0.1 * scoreBreakdown.softLogisticsFit),
+    );
+  }
+  return candidate;
+}
+export function matchOpportunities(
+  profile: VolunteerProfile,
+  opportunities: Opportunity[],
+): MatchCandidate[] {
+  const order = { eligible: 0, needs_info: 1, blocked: 2 };
+  return opportunities
+    .map((o) => evaluateOpportunity(profile, o))
+    .sort(
+      (a, b) =>
+        order[a.eligibility] - order[b.eligibility] ||
+        (b.score ?? -1) - (a.score ?? -1) ||
+        a.opportunityId.localeCompare(b.opportunityId),
+    );
+}

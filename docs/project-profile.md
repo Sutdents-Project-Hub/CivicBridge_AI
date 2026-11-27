@@ -8,7 +8,7 @@
 - Local Docker Compose project：`civicbridge_ai`
 - Stage：`competition`
 - Product type：`web`
-- Bootstrap mode：`scaffold`
+- Bootstrap mode：`scaffold`（已由官方 initializer 建立可執行 Next.js）
 - Deployment：`planned`
 - Team collaboration：`true`
 - Technology policy：未指定時採公司技術基線
@@ -35,7 +35,7 @@
 
 ## 專案限制
 
-- 目前只做文件與 scaffold，不安裝框架、套件或實作產品功能
+- 已獲 2026-11-27 開發授權，單一 web/ 實作；不建立獨立 backend／database
 - WAICY 2026 AI Large Language Models/LLM & AI Agent 賽道，核心聚焦可操作 AI 服務與迭代
 - 強制資格與年齡/時間限制不得由 LLM 推測或放行；缺資料=待確認，不能視為合格
 - 不自動代替公益組織錄取、批准改班或發出承諾，僅提供媒合與人工確認建議
@@ -55,18 +55,18 @@
 ## 假設
 
 - 維持單一 Next.js Web 元件，Route Handlers 包含 server-side LLM proxy 與規則媒合；不為競賽額外建 NestJS 或 database
-- 預定 Node.js 24 LTS/TypeScript/pnpm/Next.js，尚未安裝或驗證實際版本
-- MVP 活動目錄採經審核的匿名合成 JSON fixture；不對接即時志工平台，不提供真正活動報名
+- 已驗證 Node.js 24.16.0、pnpm 11.16.0、Next.js16.4.6、React19.3.0、TypeScript5.9.3
+- 已建立12筆匿名合成fixture，標示unreviewed，尚待人工校對；不對接即時志工平台或真正報名
 - 三種主要志工角色：未成年學生、上班族技能志工、銀髮志工；公益組織管理員另為審核者
 - 匿名 demo 不要求登入；互動資料以本機 session 為主，紀錄匯出須人工檢查與去識別化
 - 初期採規則+結構化結果+語意訊號的可解釋排序；未驗證前不宣稱公平、客觀或已校準
-- 部署平台、LLM 供應商、模型與 API 費用在後續實作時決定，不建立遠端資源
+- LLM主供應商已定OpenAI，預設gpt-4.1-mini（可配置）；未設定key或呼叫付費API，部署平台未定
 - 真實青年志工 30–50 位、活動 10–20 種及 >=100 對候選比對為原企劃研究目標，並非已完成資料
 
 ## 未決定事項
 
 - 學生姓名、年齡、指導者與分工、實際受訪志工/公益組織同意與研究審查流程
-- 外部 LLM provider、模型、成本、金鑰及公開匿名 Demo 額度限制
+- OpenAI金鑰、真實呼叫品質與費用、公開部署的持久／分散式額度保護
 - 實際用於公開試用的部署網址與無痕視窗可操作性
 - 是否可取得公益單位書面授權之真實活動內容、年齡規範、資格與排班資料
 - 評分權重及人工標準答案的共同制定與偏誤檢查

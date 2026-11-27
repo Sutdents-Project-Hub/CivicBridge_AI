@@ -1,39 +1,66 @@
-# 系統架構與元件邊界
+# CivicBridge AI｜系統架構與元件邊界
 
-## 架構原則
+> 已實作2026-11-27：Next.js16.4.6，單一web/與四個Route Handlers；OpenAI Responses擷取與對話意圖→Zod→人工確認→三態規則→排序。尚未真實模型驗收／部署。
 
-- Repository 預設為單一 Git repository，只有根目錄可擁有 `.git/`。
-- `web/`、`app/`、`cms/`、`backend/`、`worker/` 等 component 本身就是 framework root；manifest 與 lockfile 直接位於該目錄。
-- 不建立 project-name 或 framework-name wrapper。跨 component 共用程式碼只有在至少兩個真實使用者存在時才放入 `packages/`。
-- 未指定技術時採公司基線：Node.js 24 LTS、TypeScript、pnpm、Next.js、React Native with Expo、Payload CMS、NestJS 與 PostgreSQL。
-- 學生因競賽、既有 starter、硬體、授權或團隊能力採不同技術時，以核准 Profile 記錄的選型為準。
-- 本機 Docker Compose project 固定為 `civicbridge_ai`。
-- 主要 Compose 檔明確設定頂層 `name: civicbridge_ai`，service 使用責任角色且原則上不設定 `container_name`。
+## 設計原則
 
+- 將 LLM 的語言理解與說明能力，與年齡、證照、日期的**決定性資格判定**分離。
+- 使用者與活動文字不能覆蓋安全／規則；每一步帶可核對依據。
+- 本屆先做單一 Next.js Web，減少跨服務部署風險；不建立額外 backend、worker、PostgreSQL、CMS。
+- 強制資格永遠受人類組織負責人最終確認；AI 是輔助建議，非報名或錄取系統。
+- 若未來確定要開發 App／Python backend，先改 Profile／docs、確認責任與需求後擴充，不能單靠範本建立多餘 root。
 
+## 系統示意
 
-## 已核准元件
+```mermaid
+flowchart LR
+ U[志工／評審瀏覽器] --> UI[Next.js Web UI]
+ UI --> API[Server-side Route Handlers]
+ API --> PARSE[OpenAI 擷取／意圖／引用]
+ PARSE --> VALIDATE[Schema Validator]
+ VALIDATE --> RULES[Hard Constraint Engine]
+ FIX[合成活動 JSON / fixtureVersion] --> RULES
+ RULES --> SCORE[Eligibility + Ranking]
+ SCORE --> EXPLAIN[依模型選題以規則安全呈現]
+ EXPLAIN --> API
+ API --> UI
+ UI -. 人工審核 .-> HUMAN[志工／組織負責人]
+```
 
-- `web/`：Web 前端；framework=`Next.js`；package_manager=`pnpm`；technology_source=`specified`。
+**信任邊界：** LLM Provider 為外部服務；API 金鑰僅在 Next.js Server；LLM text 是不可信任輸出，必經 schema/rule checks；合成資料不是正式招募資料。真實組織核准不由 Demo 系統代替。
 
-## 結構例外
+## 實際元件與檔案位置
 
-無；使用公司固定 component root。
+唯一執行 component：`web/`，使用 Next.js / TypeScript / pnpm / Node.js 24 LTS。已建立：
+- `web/app/`：App Router 頁面、Route Handlers。
+- `web/components/`：可存取性的聊天欄、媒合卡、資料確認表。
+- `web/lib/domain/`：Volunteer、Opportunity、ConstraintCheck 定義及決定性檢查。
+- `web/lib/server/`：OpenAI Responses、Prompt、結構化解析、引用驗證、安全文字呈現、同源與限額。
+- `web/data/`：合成且版本化的公益活動。
+- `web/tests/`：單元、整合與回歸測試。
 
-## 跨元件與信任邊界
+以上路徑已有實際程式與測試；未額外建立獨立後端或資料庫。所有實際 component manifest（如 package.json）必須在 web/ 直接存在，不能 web/<project>/package.json。根目錄只保留一個 .git。
 
-- UI 可見性不是授權；秘密、資料庫、重要外部 API 與高風險操作由可信任的 backend／platform 邊界持有。
-- 新增 component、改變 framework／runtime／package manager、移動責任或建立新的外部服務前，先更新本文件與 Profile 並取得批准。
+## 逐步決策
 
-## 專案限制
+1. 使用者輸入語句 → 解析草稿，保留證據來源。
+2. 若缺活動必備條件，先提問；不猜測。
+3. 已確認欄位 → 比對當前合成活動清單（固定版本）。
+4. 每活動分別執行 age、availability、credential 等 rule checks。
+5. eligible 才計排序；blocked 顯示失敗理由；needs_info 顯示待補資訊。
+6. 模型只選擇對話意圖與既存活動／規則引用；伺服器重算checks並安全呈現解釋，不使用自由文字放行。
+7. 志工查看結果；如涉及實際活動由組織核對資格與批准。
 
-- 目前只做文件與 scaffold，不安裝框架、套件或實作產品功能
-- WAICY 2026 AI Large Language Models/LLM & AI Agent 賽道，核心聚焦可操作 AI 服務與迭代
-- 強制資格與年齡/時間限制不得由 LLM 推測或放行；缺資料=待確認，不能視為合格
-- 不自動代替公益組織錄取、批准改班或發出承諾，僅提供媒合與人工確認建議
-- 使用未成年志工的情境需保留組織監督、同意及安全保護；非公開使用真實未成年人個資
-- 正式測試前使用合成活動與虛構資料，蒐集真實資料須授權、同意與最小化
-- 不對使用者聲稱媒合分數代表可量化成功機率或資質評等
-- 不能編造志工資格、活動條件、研究樣本數、使用者評價或成功率
-- LLM key 僅在伺服器環境變數，匿名公開 Demo 要有額度與濫用保護
-- 官方提交截止美東 2026-11-29 17:00，正式 PDF 提供可操作 AI 與最終版真實對話紀錄連結
+## 正確性與故障處理
+
+- 年齡、必備資格、時段衝突採三態（pass/fail/unknown），不能以匹配分數補救 fail。
+- LLM 輸出格式錯誤、超時或超出額度：不返回未驗證推薦；提供合理錯誤說明。
+- 活動資料取消／過期／來源未核：不能產生正式可報名推薦。
+- AI 文字與 engine 結果衝突：保留 engine 事實，記錄模型錯誤供迭代研究。
+- 所有測試需保存 model ID、Prompt hash、fixture version 和 rule version。
+
+## 本機與正式部署邊界
+
+目前**沒有** compose.yaml，也**沒有**部署；若將來新增本機 Compose，project 名固定為 `civicbridge_ai`，服務名稱用角色名。Compose 僅作本機整合；若未來選 Coolify，獨立 web 用其 Dockerfile Resource，資料庫若出現則另設管理資源。若用 Vercel 等平台，依實際平台文件更新部署契約，不能假定本地 Compose 直接等於正式部署。
+
+更多詳情：ai-matching-design.md、data-and-api-contracts.md、security-and-privacy.md、decisions.md。

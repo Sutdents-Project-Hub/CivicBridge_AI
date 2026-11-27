@@ -25,7 +25,7 @@
 
 ### 專案限制
 
-- 目前只做文件與 scaffold，不安裝框架、套件或實作產品功能
+- 已獲 2026-11-27 使用者明確開發授權；目前為單一 web/ 可執行產品開發，OpenAI API 為主要模型整合
 - WAICY 2026 AI Large Language Models/LLM & AI Agent 賽道，核心聚焦可操作 AI 服務與迭代
 - 強制資格與年齡/時間限制不得由 LLM 推測或放行；缺資料=待確認，不能視為合格
 - 不自動代替公益組織錄取、批准改班或發出承諾，僅提供媒合與人工確認建議
@@ -132,3 +132,16 @@
 ## 完成回報
 
 - 回報變更分類、變更檔案、行為差異、實際執行的驗證與結果、同步的 README／docs／元件文件、未驗證事項、剩餘風險及需要人工決定的項目；若沒有文件變更，說明理由。
+
+## CivicBridge AI 特別規範（2026-11-27 初始化後補充）
+
+本段與上方通用 Students Project Init 規則併用；專案功能與優先序依 docs/requirements.md、docs/implementation-roadmap.md。根目錄 Git 已有初始化 commit；2026-11-27 進入產品實作。接手者仍先檢查 worktree，不任意覆蓋使用者改動。
+
+- 產品的真正定位為智慧志工媒合助手，非 CareKitchen 或其他既有專案；不得沿用他們的測試結果、AI 金鑰、deploy URL 或真實資料。
+- P0 只需單一 web/；先不建立獨立 backend／worker／database／CMS。添加新執行元件需紀錄 ADR 並取得相應核准。
+- LLM 只負責理解、追問與以已驗證資料解釋。年齡、必備資格、完整時段、活動狀態交由 deterministic rule engine；unknown=needs_info，不是 eligible。
+- 志工條件與組織規則需要來源證據。示範合成資料不可被稱為真實招募，媒合分數不是錄取率。
+- 不能自行核准組織資格、錄取、排班、聯繫或證明；未成年人的行程、真實個資與證照不得公開。
+- 優先產生真實可對話的最小產品與可核查 Baseline／迭代證據；不能用假的示意數據湊 WAICY PDF。
+- 更新需求、規則、模型、prompt、資料、測試或 UI 後，**同任務更新**相關 docs/ 文件及 README。實測內容放 waicy-evidence-and-iteration.md，附 raw result 位置與版本。
+- 首次委派開發時依 docs/handoff-to-agents.md、docs/implementation-roadmap.md 的 M0～M5 排序。外部部署、新費用或真實個資保存仍須明確授權。使用者本次已指定 GitHub remote 並明確允許在 main commit/push，僅適用本次開發交付；一般後續任務仍遵守上方 Git 規則。

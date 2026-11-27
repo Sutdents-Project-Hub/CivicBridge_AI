@@ -1,0 +1,86 @@
+{
+  "passed": 25,
+  "checks": [
+    "Student: coding workshop ranks first",
+    "Student: Friday and licensed care blocked",
+    "Blocked activities have no preference score",
+    "Unlocking profile does not submit a matching request",
+    "Unknown guardian consent cannot pass",
+    "Comma-separated edit survives confirmation",
+    "Profile unlock disabled while AI pending",
+    "Delayed response preserves confirmed profile",
+    "Missing API key error keeps user input",
+    "Catalogue lists 12 synthetic activities",
+    "Escape closes native dialog",
+    "English activity text is translated",
+    "English catalogue fits 320px",
+    "English catalogue fits 375px",
+    "English catalogue fits 768px",
+    "English catalogue fits 1440px",
+    "English advisor fits 320px",
+    "English advisor fits 375px",
+    "English advisor fits 768px",
+    "English advisor fits 1440px",
+    "Chinese advisor fits 320px",
+    "Chinese advisor fits 375px",
+    "Chinese advisor fits 768px",
+    "Chinese advisor fits 1440px",
+    "No uncaught browser errors"
+  ],
+  "liveModelCalls": 0,
+  "modelReplyTest": "mocked browser response, not OpenAI evidence",
+  "executedAt": "2026-11-27T03:38:30.478282+00:00",
+  "environment": "Local Chromium via Playwright CLI, Node24, production build",
+  "limitations": [
+    "Viewport simulation only; no physical iPhone or screen-reader acceptance",
+    "OpenAI replies mocked for delay/race checks; missing-key error exercised against actual local API"
+  ],
+  "keyboard": {
+    "skipLinkFirst": true,
+    "enterTargets": "#main"
+  },
+  "fixes": [
+    "UI-01: frozen profile edit and request invalidation",
+    "UI-02: prevent accidental submit when edit button becomes confirm button",
+    "UI-03: minmax grid tracks avoid native time-input overflow at 320px",
+    "UI-04: transcript tabIndex=0 enables keyboard scrolling",
+    "UI-05: darkened inactive step numerals from 4.28:1 to 8.75:1 after manual contrast calculation"
+  ],
+  "accessibility": {
+    "tool": "axe-core 4.14.1",
+    "tags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21aa"
+    ],
+    "violations": 0,
+    "passedRules": 27,
+    "incomplete": 1,
+    "scope": "375px Chinese advisor with fictional student, excludes Next.js dev portal",
+    "limitations": "One automated check requires human review; this is not WCAG certification or a screen-reader acceptance",
+    "manualContrast": {
+      "reason": "axe color-contrast incomplete on inactive step numerals",
+      "foreground": "#3a3a3f",
+      "background": "#e2e2e6",
+      "ratio": 8.75,
+      "minimum": 4.5
+    }
+  },
+  "mobileHero": {
+    "viewportWidth": 375,
+    "fontSizePx": 31.875,
+    "lineCount": 2
+  },
+  "productionBuildVerified": true,
+  "additionalChecks": {
+    "exportDownloadsLocalJSON": true,
+    "exportPublicSharingApproved": false,
+    "exportContainsExplicitUiMockNotLiveModel": true,
+    "resetClearsProfileAndResults": true,
+    "productionIdleAxe": {
+      "violations": 0,
+      "passedRules": 26,
+      "incomplete": 0
+    }
+  }
+}

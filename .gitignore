@@ -30,3 +30,23 @@ coverage/
 # IDE
 .idea/
 *.swp
+
+# Next.js build cache and generated outputs (when web/ is bootstrapped)
+.next/
+out/
+*.tsbuildinfo
+
+# Private volunteer/interview research, never publish
+docs/inputs-private/
+docs/evidence/raw/
+docs/evidence/private/
+research/raw/
+data/private/
+**/personal-data/
+
+# Local browser QA and downloaded conversations
+.playwright-cli/
+output/
+web/test-results/
+web/playwright-report/
+civicbridge-conversation-*.json
