@@ -1,6 +1,6 @@
 # 研究設計、實驗與成效評估
 
-> **2026-11-27更新：已完成20個B0/V3合成規則對照（不含LLM），另有六題同gpt-4.1-mini的V3/V4實呼叫配對，以及V5三角色與12輪瀏覽器對話。** 來源見waicy-evidence-and-iteration.md。這些沒有獨立人工gold label，不是真實使用者準確率、成功率或泛化模型benchmark。下列B1及完整V1/V2/V3研究矩陣仍為規劃，不應把程式的prompt版本名稱當成全部實驗已完成。
+> **2026-11-27更新：已完成20個B0/V3合成規則對照（不含LLM），另有六題同gpt-4.1-mini的V3/V4實呼叫配對，以及V5三角色與12輪瀏覽器對話。** 來源見waicy-evidence-and-iteration.md。這些沒有獨立人工gold label，不是真實使用者準確率、成功率或泛化模型benchmark。同日稍後另完成 B1 同模型對照（20 題×3 次×兩種 prompt，見 evidence/model-baseline.json）；完整V1/V2/V3研究矩陣仍為規劃，不應把程式的prompt版本名稱當成全部實驗已完成。
 
 ## 1. 研究問題
 

@@ -4,15 +4,15 @@
 
 ## Project description (under 200 words)
 
-CivicBridge AI is an advisor that helps volunteers find community opportunities they can actually join. A student, a working adult or an older volunteer describes skills, interests, free time and limits in everyday language. An OpenAI model extracts stated facts and asks follow-up questions. A separate rule engine checks age, full time coverage, credentials, guardian consent, supervision, travel city and activity status. Each activity is labelled eligible, needs information or not eligible, and unknown information is never treated as a yes. Only eligible activities are ranked, with reasons shown. The advisor can suggest preparation steps, but it never waives requirements, registers anyone or replaces the organizer's decision.
+CivicBridge AI is an advisor that helps volunteers find community opportunities they can actually join. A student, a working adult or an older volunteer describes skills, interests, free time and limits in everyday language. An OpenAI model extracts stated facts and asks follow-up questions. A separate rule engine checks age, full time coverage, credentials, guardian consent, supervision, travel city and activity status. Each activity is labelled eligible, needs information or not eligible, and unknown information is never treated as a yes. Only eligible activities are ranked, with reasons shown. The advisor suggests preparation steps, but it never waives requirements, registers anyone or replaces the organizer's decision.
 
-We refined the system prompt from version 2 to version 5, kept the failures we found in live tests, compared two versions using the same model, and recorded a final 12-turn conversation. On 20 synthetic cases, the rule engine wrongly passed none of the blocked or incomplete cases, while a simple keyword baseline passed five of eight in each group. All people and activities are fictional, and real-world impact has not yet been tested.
+We refined the system prompt from version 2 to version 5 and kept the failures found in testing. On 20 fixed test cases run three times, the same model with only a task description passed 12 of 48 blocked or incomplete cases as eligible; our rule engine passed none. The activity catalogue is a demonstration sample, and real-world impact has not yet been tested.
 
 ## Links for the submission
 
 - PDF: [submission/LLM_High_CivicBridgeAI.pdf](submission/LLM_High_CivicBridgeAI.pdf)
-- Chatbot: https://civicbridge-volunteer.vercel.app (status reports the AI as configured at 13:22 on 27 November; a real conversation on the public site is still to be verified)
-- Chat history: https://github.com/Sutdents-Project-Hub/CivicBridge_AI/blob/main/docs/evidence/final-chat.en.md
+- Chatbot: https://civicbridge-volunteer.vercel.app
+- Chat history: https://github.com/Sutdents-Project-Hub/CivicBridge_AI/blob/main/docs/evidence/walkthrough/transcript.en.md (replace with the team's own conversation)
 
 ## Information the team still has to supply
 
@@ -25,8 +25,9 @@ We refined the system prompt from version 2 to version 5, kept the failures we f
 | Country organizer, if registered through one | Form; may replace self-submission |
 | Participation: virtual or onsite | Form |
 | Real personal inspiration for the project | PDF slide 3 |
-| Each member's actual contribution and the AI assistance used | PDF slide 17 and Q&A |
-| A new 10+ turn conversation run by the students on the final public chatbot | Chat history link and PDF slide 10 |
+| Each member's actual contribution | PDF slide 21 and Q&A |
+| A new 10+ turn conversation run by the students on the final public chatbot (export file) | Chat history link and PDF slide 13 |
+| Separate statement on AI assistance and automated testing (the team writes it) | Submit with the folder |
 | Public Google Drive folder link containing the PDF | Form |
 | Optional: teacher or nonprofit review of rules and cases | PDF limitations and results; never invent it |
 
@@ -37,16 +38,18 @@ We refined the system prompt from version 2 to version 5, kept the failures we f
 | Specific AI service | 4, 5 |
 | Users (three profiles) | 6, 7 |
 | Motivation | 2, 3 |
-| Chat history and chatbot links | 1, 10, 19 |
-| Iterative design process | 11–15 |
-| Limitation | 17 |
-| Future development | 18 |
-| Conclusion | 19 |
-| Reference | 20 |
+| User walkthrough | 8–12 |
+| Chat history and chatbot links | 1, 13, 23 |
+| Iterative design process | 14–19 |
+| Limitation | 21 |
+| Future development | 22 |
+| Conclusion | 23 |
+| Reference | 24 |
 
 ## Evidence
 
-- [Final 12-turn transcript](evidence/final-chat.en.md), with [raw requests/responses](evidence/live/final-conversation.json).
+- [10-turn public-site session](evidence/walkthrough/transcript.en.md) and [raw traffic](evidence/walkthrough/raw.json); earlier [12-turn local transcript](evidence/final-chat.en.md).
+- [Same model with and without the rules](evidence/model-baseline.json).
 - [Screenshot index and captions](evidence/screenshots/README.md).
 - [Six-case same-model comparison](evidence/paired-comparison.en.md) and [raw V3/V4 runs](evidence/live/paired-v3-v4.json). V4 was an intermediate candidate, not the final V5 system.
 - [Complete iteration record](waicy-evidence-and-iteration.md), [original audit](evidence/inspector-review.md), and [engineering checks](evidence/final-verification.json).

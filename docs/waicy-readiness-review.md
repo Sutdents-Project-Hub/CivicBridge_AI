@@ -9,7 +9,7 @@
 | Motivation & Problem Statement | 10 | 7 | 問題與流程具體，補NCVO原始背景；尚缺台灣公益單位／使用者同意訪談 |
 | Limitations & Considerations | 10 | 9 | 未成年、資格unknown、撤回、隱私、人工決策與濫用限制均有設計及測試；正式跨instance保護待部署 |
 | Future Development & Clear Reference | 10 | 8 | 授權活動、人工查驗、語意詞彙改進、研究與公開驗收有順序及來源；尚未與實務組織共同驗證 |
-| Presentation and Communication | 10 | 未評 | 已有 20 頁英文簡報 PDF；未觀察學生實際口說與 Q&A，無法評分 |
+| Presentation and Communication | 10 | 未評 | 已有 24 頁英文簡報 PDF；未觀察學生實際口說與 Q&A，無法評分 |
 | Originality & Creativity | 10 | 7 | 把完整時段、城市交通、可稽核硬限制、技能準備串成志工決策流程；規則守門本身不是全新研究方法 |
 
 **可評部分75/90；總分暫不推算。** 最後10分取決於實際展示與答辯。最有價值的收尾工作是公開操作驗收與清楚解釋真實迭代，而不是再堆功能。
@@ -21,7 +21,7 @@
 3. 由學生確認自己的實際貢獻、引用與AI協助範圍，能解釋為何unknown不放行，以及模型理解錯誤和server guard錯誤的差別。
 4. [英文簡報 PDF](submission/LLM_High_CivicBridgeAI.pdf) 已產出並連到公開的[對話紀錄](evidence/final-chat.en.md)。仍需：學生通讀並能解釋每一頁、補團隊資料、由學生本人在公開網站重做至少 10 輪對話。使用者負責正式提交；本次未送件。
 
-**2026-11-27 公開站狀態：** 13:22 的 `/api/status` 回報 `aiConfigured: true`（稍早 13:00 左右為 `false`）。尚未在公開站實際送出對話，送件前第一優先是用無痕視窗完成至少 10 輪並保存紀錄。
+**2026-11-27 公開站狀態：** 14:30 瀏覽器程式在公開站完成 10 輪對話，全部 HTTP 200。送件前第一優先仍是參賽者本人完成至少 10 輪並以匯出檔取代目前紀錄。同日新增的[同模型對照](evidence/model-baseline.json)可用於回答「為何不直接用通用模型」。上方 rubric 分數是新增實驗前的自評，未重新評分。
 5. 依[官方提交頁](https://www.waicy.org/2026-submission/)再核對欄位、截止及共享權限，保留正式成功回條。
 
 ## 賽後改善順序

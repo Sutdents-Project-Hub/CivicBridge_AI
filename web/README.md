@@ -18,6 +18,7 @@ pnpm dev
 - `data/`：12 筆合成活動、3 persona；活動尚未人工校對。
 - `tests/`：90 個 domain／API mock／model 測試已通過；這些不是付費模型品質評估。
 - `scripts/evaluate.mts`：20 個合成候選情境的關鍵字／規則對照，屬規則測試，不是模型準確率或志工研究。
+- `scripts/model-baseline.mts`：同 20 題改由模型直接判斷（兩種 prompt、各 3 次）的對照；會呼叫 OpenAI API 並產生費用，以 `./node_modules/.bin/tsx --env-file=.env.local scripts/model-baseline.mts` 執行，結果檔已存在時不覆寫。
 
 API：`GET /api/status`、`GET /api/opportunities`、`POST /api/chat`、`POST /api/matches`。完整輸入輸出與錯誤見 [契約](../docs/data-and-api-contracts.md)。
 

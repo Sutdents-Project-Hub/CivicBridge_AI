@@ -33,14 +33,22 @@ const fontFaces = [
   })
   .join("\n");
 const css = readFileSync(join(here, "deck.css"), "utf8");
-const shot = (name) =>
-  `data:image/png;base64,${readFileSync(join(root, "docs/evidence/screenshots", name)).toString("base64")}`;
+const shot = (name) => `data:image/png;base64,${readFileSync(join(root, "docs/evidence", name)).toString("base64")}`;
 const readJson = (file) => (existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {});
 const publicTeam = readJson(join(here, "team.json"));
 const localTeam = readJson(join(here, "team.local.json"));
 
+const evidence = (file) => join(root, "docs/evidence", file);
+const paired = readJson(evidence("live/paired-v3-v4.json"));
+const baseline = readJson(evidence("model-baseline.json"));
+const ruleRun = readJson(evidence("rule-evaluation-v3.json"));
+// A conversation exported by the team (see session.mjs) replaces the recorded walkthrough session.
+const sessionFile = ["team-session/session.json", "walkthrough/session.json"].map(evidence).find(existsSync);
+const session = readJson(sessionFile);
+const walkthrough = readJson(evidence("walkthrough/raw.json"));
+
 function render(team) {
-  const pages = slides({ team, shot });
+  const pages = slides({ team, shot, paired, session, baseline, ruleRun, walkthrough });
   const body = pages
     .map((s, i) => `<section class="slide" id="${s.id}" aria-label="Slide ${i + 1}">${s.html.join("\n")}</section>`)
     .join("\n");
@@ -94,6 +102,8 @@ function audit() {
       };
       for (const el of tile.querySelectorAll("*")) {
         if (el.closest("svg") && el.tagName.toLowerCase() !== "svg") continue;
+        // A cropped screenshot is intentionally larger than its clipping box.
+        if (el.parentElement.classList.contains("crop")) continue;
         const b = el.getBoundingClientRect();
         if (!b.width && !b.height) continue;
         note(Math.max(b.bottom - inner.bottom, b.right - inner.right, inner.top - b.top, inner.left - b.left), el, "bounds");
@@ -101,7 +111,7 @@ function audit() {
         const own = getComputedStyle(el);
         const tight = parseFloat(own.lineHeight) < parseFloat(own.fontSize) * 1.1;
         const clipped = el.scrollHeight - el.clientHeight;
-        if (!tight && el.clientHeight && clipped > 2 && own.display !== "inline" && !el.querySelector(".num"))
+        if (!tight && el.clientHeight && clipped > 2 && own.display !== "inline" && !el.classList.contains("crop") && !el.querySelector(".num"))
           note(clipped, el, "clipped");
       }
       if (worst > 1) issues.push(`${where}: tile ${i + 1} (${tile.dataset.w}x${tile.dataset.h} at ${tile.dataset.c},${tile.dataset.r}) content exceeds its box by ${Math.round(worst)}px (${culprit})`);
@@ -119,7 +129,7 @@ function audit() {
       let size = parseFloat(getComputedStyle(el).fontSize);
       const svg = el.closest("svg");
       if (svg) size *= svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
-      if (size < 11.9) issues.push(`${where}: ${size.toFixed(1)}px text "${node.textContent.trim().slice(0, 40)}"`);
+      if (size < 13.9) issues.push(`${where}: ${size.toFixed(1)}px text "${node.textContent.trim().slice(0, 40)}"`);
     }
   }
   for (const img of document.images) if (!img.complete || !img.naturalWidth) issues.push(`broken image ${img.alt}`);

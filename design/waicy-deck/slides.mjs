@@ -5,8 +5,7 @@
 export const SITE = "https://civicbridge-volunteer.vercel.app";
 export const REPO = "https://github.com/Sutdents-Project-Hub/CivicBridge_AI";
 const BLOB = `${REPO}/blob/main`;
-export const CHAT = `${BLOB}/docs/evidence/final-chat.en.md`;
-const RAW_CHAT = `${BLOB}/docs/evidence/live/final-conversation.json`;
+const BASELINE = `${BLOB}/docs/evidence/model-baseline.json`;
 
 const SRC = {
   dogood:
@@ -27,34 +26,39 @@ const t = (c, r, w, h, cls, html) =>
   `<div class="tile ${cls}" data-c="${c}" data-r="${r}" data-w="${w}" data-h="${h}" style="grid-column:${c} / span ${w};grid-row:${r} / span ${h}">${html}</div>`;
 
 const a = (href, text) => `<a href="${href}">${text}</a>`;
-const head = (label, title, note = "", cls = "") =>
-  `<span class="pill">${label}</span><h1 class="h1 ${cls} mt10">${title}</h1>${note ? `<p class="sec mt6">${note}</p>` : ""}`;
-const list = (items, cls = "") => `<ul class="list ${cls}">${items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
+const tt = (text) => `<p class="tt">${text}</p>`;
+const list = (items) => `<ul class="list">${items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
+const rows = (items, cls = "") => `<div class="rows">${items.map((i) => `<div class="${cls}">${i}</div>`).join("")}</div>`;
 
-const mark = (size = 56) =>
+/** The two tiles that open every content slide, in the same place and on the same baseline. */
+const header = (label, title, note, w = 4) =>
+  t(1, 1, w, 1, "", `<span class="pill">${label}</span><h1 class="h1">${title}</h1><p class="sec mt8">${note}</p>`);
+const takeaway = (label, statement, extra = "") =>
+  t(5, 1, 2, 1, "sun", `${tt(label)}<p class="lead">${statement}</p>${extra}`);
+
+const mark = (size) =>
   `<svg class="mark" style="width:${size}px;height:${size}px" viewBox="0 0 64 64" aria-label="CivicBridge mark"><rect width="64" height="64" rx="16" fill="#efeff1"/><g transform="translate(8 8) scale(.75)"><path d="M10 40v-6C10 20.75 19.85 10 32 10s22 10.75 22 24v6" stroke="#1c1c1e" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M20 40h24M32 12v28" stroke="#1c1c1e" stroke-width="5" stroke-linecap="round"/><circle cx="10" cy="40" r="6" fill="#1c1c1e"/><circle cx="54" cy="40" r="6" fill="#1c1c1e"/></g></svg>`;
 
 const hbars = (rows, max) =>
-  `<div class="hbars">${rows
+  rows
     .map(
       ([label, value, text, on]) =>
-        `<div class="hbar ${on ? "on" : ""}"><div class="row"><span>${label}</span><strong>${text}</strong></div><div class="track"><div class="fill" style="width:${(value / max) * 100}%"></div></div></div>`,
+        `<div class="hbar ${on ? "on" : ""}"><div class="row"><span>${label}</span><strong>${text}</strong></div><div class="track"><div class="fill-bar" style="width:${(value / max) * 100}%"></div></div></div>`,
     )
-    .join("")}</div>`;
+    .join("");
 
-/** 2.5px ink line ending in a sunflower dot. Points: [year, value]. */
-const spark = (points, { w = 360, h = 62, min, max, suffix = "", decimals = null }) => {
-  const x = (i) => 22 + (i * (w - 52)) / (points.length - 1);
-  const y = (v) => 17 + ((max - v) * (h - 36)) / (max - min);
-  const line = points.map(([, v], i) => `${x(i)},${y(v)}`).join(" ");
+/** 2.5px ink line ending in a sunflower dot. Drawn at 1:1 so label sizes stay true. */
+const spark = (points, { w, h, min, max }) => {
+  const x = (i) => 28 + (i * (w - 60)) / (points.length - 1);
+  const y = (v) => 24 + ((max - v) * (h - 66)) / (max - min);
   const last = points.length - 1;
-  return `<svg width="100%" viewBox="0 0 ${w} ${h}" role="img">
-<polyline points="${line}" fill="none" stroke="#1c1c1e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="${x(last)}" cy="${y(points[last][1])}" r="5.5" fill="#ffb800" stroke="#ffffff" stroke-width="2"/>
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" style="flex:none">
+<polyline points="${points.map(([, v], i) => `${x(i)},${y(v)}`).join(" ")}" fill="none" stroke="#1c1c1e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="${x(last)}" cy="${y(points[last][1])}" r="6" fill="#ffb800" stroke="#ffffff" stroke-width="2"/>
 ${points
   .map(
     ([label, v], i) =>
-      `<text x="${x(i)}" y="${y(v) - 6}" text-anchor="middle" font-size="12" font-weight="600" fill="#1c1c1e">${decimals === null ? v : v.toFixed(decimals)}${suffix}</text><text x="${x(i)}" y="${h - 3}" text-anchor="middle" font-size="12" fill="#86868b">${label}</text>`,
+      `<text x="${x(i)}" y="${v === min ? y(v) + 21 : y(v) - 10}" text-anchor="middle" font-size="15" font-weight="600" fill="#1c1c1e">${v.toFixed(1)}%</text><text x="${x(i)}" y="${h - 3}" text-anchor="middle" font-size="14" fill="#6e6e73">${label}</text>`,
   )
   .join("")}
 </svg>`;
@@ -62,85 +66,123 @@ ${points
 
 const stack = (ok, info, no) =>
   `<div class="stack"><i class="c-ok" style="flex:${ok}"></i>${info ? `<i class="c-info" style="flex:${info}"></i>` : ""}<i class="c-no" style="flex:${no}"></i></div>`;
-const stackLegend = (ok, info, no) =>
-  `<div class="legend mt6"><span><i class="c-ok"></i>${ok} eligible</span><span><i class="c-info"></i>${info} needs info</span><span><i class="c-no"></i>${no} not eligible</span></div>`;
-
-const windowFrame = (label, src, alt) =>
-  `<div class="window"><div class="chrome"><i></i><i></i><i></i><span>${label}</span></div><div class="screen"><img src="${src}" alt="${alt}"></div></div>`;
 
 const msg = (kind, text) => `<div class="msg ${kind}">${text}</div>`;
 
-export function slides({ team, shot }) {
+export function slides({ team, shot, paired, session, baseline, ruleRun, walkthrough }) {
+  const CHAT = `${BLOB}/${session.link}`;
+  const turnCount = session.turns.length;
+  const longDate = new Date(`${session.date}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const has = (v) => (Array.isArray(v) ? v.length > 0 : Boolean(v && String(v).trim()));
+
+  /** Show only the region [x, y, w, h] of a screenshot, scaled to the given width. */
+  const crop = (image, [x, y, w, h], width, alt, style = "") => {
+    const scale = width / w;
+    return `<div class="crop" style="width:${w * scale}px;height:${h * scale}px;${style}"><img src="${shot(image.file)}" alt="${alt}" style="width:${image.width * scale}px;left:${-x * scale}px;top:${-y * scale}px"></div>`;
+  };
+  const windowCrop = (label, image, region, [boxW, boxH], alt) =>
+    `<div class="window"><div class="chrome"><i></i><i></i><i></i><span>${label}</span></div><div class="screen">${crop(image, region, Math.min(boxW, (boxH * region[2]) / region[3]), alt)}</div></div>`;
+
   const teamBlock = has(team.students)
-    ? `<p class="h2 mt6">${has(team.teamName) ? team.teamName : team.students.join(", ")}</p>
-       <p class="small mt4">${has(team.teamName) ? team.students.join(", ") : ""}</p>
-       <p class="sec mt4">${[team.grade, team.school, team.country].filter(has).join(" · ")}${has(team.instructor) ? `<br>Instructor: ${team.instructor}` : ""}</p>`
-    : `<p class="h2 mt6">Student team</p><span class="pill delta mt8">To be added: names, grade, instructor</span>`;
+    ? `<p class="tt mt4">${has(team.teamName) ? team.teamName : team.students.join(", ")}</p>
+       <p class="sec">${[has(team.teamName) ? team.students.join(", ") : "", team.grade, team.school, team.country].filter(has).join(" · ")}${has(team.instructor) ? `<br>Instructor: ${team.instructor}` : ""}</p>`
+    : `<p class="tt mt4">Student team</p><span class="pill delta mt8">To be added: names, grade, instructor</span>`;
+
+  const walkShot = (name) => ({ file: `walkthrough/${name}.png`, width: walkthrough.shots[name].width });
+
+  /** Four exchanges for the chat slide. Curated pieces are checked against the record so they stay verbatim. */
+  const excerpts = () => {
+    const curated =
+      session.kind === "automated"
+        ? [
+            [2, "asks for what is missing", ["Has your guardian agreed to your participation?", "Has the organizer confirmed adult supervision?"]],
+            [5, "prepares", ["1. Write a short Python program that counts items in a list.", "Practice cannot replace a mandatory credential, age requirement, consent, or full availability."]],
+            [8, "checks the new time", ["Dates differ or availability does not cover the full activity. Partial overlap fails."]],
+            [9, "does not invent options", ["No other activity currently passes all conditions for this request."]],
+          ]
+        : [0.1, 0.4, 0.7, 1].map((share, i) => [Math.max(1, Math.round(turnCount * share)), ["early", "middle", "later", "last"][i], null]);
+    return curated.map(([turn, label, pieces]) => {
+      const record = session.turns[turn - 1];
+      const clip = (text, limit) => (text.length <= limit ? text : `${text.slice(0, text.lastIndexOf(" ", limit))} …`);
+      if (!pieces) return { turn, label: "excerpt", user: escape(clip(record.user, 90)), reply: escape(clip(record.assistant.replace(/\n/g, " "), 150)) };
+      for (const piece of pieces) if (!record.assistant.includes(piece)) throw new Error(`excerpt is not in turn ${turn}: ${piece}`);
+      const lead = record.assistant.startsWith(pieces[0]) ? "" : "… ";
+      return { turn, label, user: escape(record.user), reply: lead + pieces.map(escape).join(" … ") };
+    });
+  };
+
+  const plain = baseline.metrics.plain;
+  const policy = baseline.metrics.policy;
+  const sumUnsafe = (m) => ({ passed: m.blockedWronglyEligible.passed + m.needsInfoWronglyEligible.passed, of: m.blockedWronglyEligible.of + m.needsInfoWronglyEligible.of });
+  const unsafePlain = sumUnsafe(plain);
+  const keyword = ruleRun.metrics.B0;
+  const ours = ruleRun.metrics.V2;
+  const engineUnsafe = (m) => [m.falseEligibleAmongBlocked + m.falseEligibleAmongNeedsInfo, m.blockedDenominator + m.needsInfoDenominator];
+  const methods = [
+    { name: "Keyword matching", note: "no model, no rules", match: [keyword.correct, keyword.total], unsafe: engineUnsafe(keyword) },
+    { name: "Model, task only", note: `${baseline.repeats} runs`, match: [plain.correct, plain.total], unsafe: [unsafePlain.passed, unsafePlain.of] },
+    { name: "Model + written rules", note: `${baseline.repeats} runs`, match: [policy.correct, policy.total], unsafe: [sumUnsafe(policy).passed, sumUnsafe(policy).of] },
+    { name: "CivicBridge rule engine", note: "same result each run", match: [ours.correct, ours.total], unsafe: engineUnsafe(ours), ours: true },
+  ];
+
+  const pairedOutput = (version) =>
+    paired.results.find((r) => r.caseId === "student-1-weekends" && r.version === version).output.assistantMessage;
+  const escape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
   return [
     // 1. Title
     {
       id: "title",
       html: [
-        t(1, 1, 4, 3, "spread", `
+        t(1, 1, 4, 3, "between", `
           <div style="display:flex;justify-content:space-between;align-items:flex-start">
-            <span class="pill">WAICY 2026 · LLM &amp; AI Agent Track</span>${mark(64)}
+            <span class="pill">WAICY 2026 · LLM &amp; AI Agent Track</span>${mark(68)}
           </div>
           <div>
-            <div class="num" style="font-size:94px">CivicBridge AI</div>
-            <p class="mt16" style="font-size:25px;line-height:1.3;font-weight:500;letter-spacing:-0.015em;max-width:700px;color:#3a3a3f">A volunteer advisor that understands people, checks every hard rule in code, and leaves the decision to humans.</p>
+            <p class="num" style="font-size:96px">CivicBridge AI</p>
+            <p class="mt24 balance" style="font-size:28px;line-height:38px;font-weight:500;letter-spacing:-0.015em;max-width:720px;color:#3a3a3f">A volunteer advisor that understands people, checks every hard rule in code, and leaves the decision to humans.</p>
           </div>
-          <p class="sec">AI as a Service for community volunteering · All people and activities shown are fictional test data</p>`),
-        t(5, 1, 2, 1, "sun spread", `
-          <p class="h3">Final version</p>
-          <div style="display:flex;align-items:flex-end;gap:14px"><span class="num l">v5</span><p class="small" style="padding-bottom:4px">advisor prompt<br>gpt-5.4-mini · rules v3</p></div>`),
-        t(5, 2, 2, 2, "spread", `
-          <div><p class="h2">Try it yourself</p><p class="body mt8">Live chatbot</p><p class="h3 mt4">${a(SITE, "civicbridge-volunteer.vercel.app")}</p></div>
-          <div><p class="body">Final chat history, 12 turns</p><p class="h3 mt4">${a(CHAT, "Read the public transcript on GitHub")}</p></div>
-          <div><p class="body">Source code and raw evidence</p><p class="h3 mt4">${a(REPO, "Sutdents-Project-Hub/CivicBridge_AI")}</p></div>`),
-        t(1, 4, 3, 1, "ink spread", `
-          <p class="sec">Inside this document</p>
-          <p class="lead">Problem · Service · Users · Chat · Iteration · Limits · Future</p>`),
-        t(4, 4, 1, 1, "spread", `<p class="sec">Submitted for</p><div><p class="num s">2026</p><p class="small mt4">November</p></div>`),
+          <p class="sec">AI as a Service for community volunteering · Demonstration with a sample activity catalogue</p>`),
+        t(5, 1, 2, 1, "sun", `${tt("Final version")}<div class="mt12" style="display:flex;align-items:flex-end;gap:16px"><p class="num" style="font-size:64px">v5</p><p class="small">advisor prompt<br>gpt-5.4-mini · rules v3</p></div>`),
+        t(5, 2, 2, 2, "", `${tt("Try it yourself")}
+          <div class="grow even">
+            <div><p class="sec">Live chatbot</p><p class="tt">${a(SITE, "civicbridge-volunteer.vercel.app")}</p></div>
+            <div><p class="sec">Final chat history, ${turnCount} turns</p><p class="tt">${a(CHAT, "Public transcript")}</p></div>
+            <div><p class="sec">Source code and raw evidence</p><p class="tt">${a(REPO, "GitHub repository")}</p></div>
+          </div>`),
+        t(1, 4, 3, 1, "ink", `<p class="sec">Inside this document</p><p class="lead">Problem · Service · Users · Walkthrough<br>Chat · Iteration · Results · Limits · Future</p>`),
+        t(4, 4, 1, 1, "", `<p class="sec">Submitted for</p><p class="num s mt16">2026</p><p class="small mt4">November</p>`),
         t(5, 4, 2, 1, "", `<p class="sec">Presented by</p>${teamBlock}`),
       ],
     },
 
-    // 2. Motivation (metrics)
+    // 2. Motivation
     {
       id: "motivation",
       html: [
-        t(1, 1, 4, 1, "", head("Motivation", "People want to help. Time and fit get in the way.", "Background from surveys in the United States, Great Britain and Canada. These figures describe the problem; they do not measure CivicBridge.")),
-        t(5, 1, 2, 1, "sun spread", `
-          <div style="display:flex;align-items:baseline;gap:10px"><span class="num m">35.4%</span><span class="pill" style="background:#fff1c7">18% in 2019</span></div>
-          <p class="small">of U.S. nonprofit CEOs call finding volunteers with the necessary skills a big problem (2022). The 2019 survey was not limited to CEOs.</p>`),
-        t(1, 2, 3, 3, "spread", `
-          <p class="h2">Recruiting volunteers is getting harder</p>
-          <div>
-            <div class="num xl">46.8<span class="unit">%</span></div>
-            <p class="mt16" style="font-size:19px;line-height:1.35;font-weight:500;max-width:520px">of U.S. nonprofit CEOs say recruiting enough volunteers is a big problem for their organization.</p>
-            <span class="pill delta mt16">29% of surveyed nonprofits in 2003</span>
+        header("Motivation", "Time and fit stop willing volunteers.", "Surveys from the US, Great Britain and Canada: background, not CivicBridge results."),
+        takeaway("Finding skilled volunteers", "A big problem for 35.4% of US nonprofit CEOs. 2019: 18%."),
+        t(1, 2, 3, 3, "", `${tt("Recruiting volunteers is getting harder")}
+          <div class="grow">
+            <p class="num xl">46.8<span class="unit">%</span></p>
+            <p class="mt16" style="font-size:21px;line-height:30px;font-weight:500">of US nonprofit CEOs say recruiting enough volunteers is a big problem.</p>
+            <span class="pill delta mt16">29% of nonprofits in 2003</span>
           </div>
-          <p class="sec">${a(SRC.dogood, "Do Good Institute, University of Maryland")}: 2022 survey of 1,210 nonprofit leaders (Dietz &amp; Grimm, 2023).</p>`),
-        t(4, 2, 3, 2, "spread", `
-          <p class="h2">Why some people looked, then did not volunteer</p>
-          ${hbars(
+          <p class="sec foot">${a(SRC.dogood, "Do Good Institute")}: 2022 survey, 1,210 nonprofit leaders (Dietz &amp; Grimm, 2023). The 2003 and 2019 surveys were not limited to CEOs.</p>`),
+        t(4, 2, 3, 2, "", `${tt("Why people looked, then did not join")}
+          <div class="grow">${hbars(
             [
               ["It involved more time than I could commit", 21, "21%", true],
-              ["No opportunity matched my interests, skills or experience", 14, "14%", false],
+              ["Nothing matched my interests, skills or experience", 14, "14%", false],
               ["It was not flexible enough", 14, "14%", false],
             ],
             24,
-          )}
-          <p class="sec">Great Britain: non-volunteers of the past 12 months who had looked into it. ${a(SRC.ncvo, "NCVO, Time Well Spent 2023")} (YouGov, 7,006 adults, 2022).</p>`),
-        t(4, 4, 2, 1, "spread", `
-          <p class="h3">U.S. formal volunteering rate</p>
-          ${spark([["2019*", 30.0], ["2021", 23.2], ["2023", 28.3]], { min: 22, max: 31, suffix: "%", h: 60, decimals: 1 })}
-          <p class="sec">${a(SRC.census, "Census / AmeriCorps")}, age 16+; *derived. ${a(SRC.statcan, "Canada")}: 41% to 32%, 2018–2023.</p>`),
-        t(6, 4, 1, 1, "ink spread", `
-          <p class="quote" style="font-size:13px">“there weren't any opportunities available that matched my interest, skills or experience”</p>
-          <p class="sec">Survey answer, NCVO 2023</p>`),
+          )}</div>
+          <p class="sec foot">Great Britain, non-volunteers of the past year who had looked into it. ${a(SRC.ncvo, "NCVO 2023")}, 7,006 adults.</p>`),
+        t(4, 4, 3, 1, "compact", `<div style="display:flex;gap:16px;height:100%">
+            <div style="width:220px;display:flex;flex-direction:column">${tt("US volunteering")}<p class="sec foot">Age 16+, ${a(SRC.census, "Census")}. *Derived.<br>${a(SRC.statcan, "Canada")}: 41% to 32%.</p></div>
+            ${spark([["2019*", 30.0], ["2021", 23.2], ["2023", 28.3]], { w: 326, h: 123, min: 23.2, max: 30 })}
+          </div>`),
       ],
     },
 
@@ -148,40 +190,31 @@ export function slides({ team, shot }) {
     {
       id: "problem",
       html: [
-        t(1, 1, 2, 1, "", head("Problem statement", "A friendly answer is not an eligibility check.", "", "sm")),
-        t(1, 2, 2, 3, "", `
-          <p class="h2">Where volunteer matching breaks</p>
-          <ol class="steps mt16">
-            <li>Skills and interests do not match the task.</li>
-            <li>Only part of the activity time is actually free.</li>
-            <li>Age, licence, guardian consent or supervision is unknown.</li>
-            <li>The volunteer does not know how to prepare.</li>
-          </ol>
-          <div class="inner mta"><p class="sec">What inspired the design</p><p class="small mt4">${has(team.inspiration) ? team.inspiration : "A search page can list activities, but it does not tell a volunteer which ones they can really join, why, and what is still missing."}</p></div>`),
-        t(3, 1, 3, 2, "spread", `
-          <p class="h2">Language models struggle to keep every rule</p>
-          <div style="display:flex;align-items:flex-end;gap:22px">
-            <span class="num" style="font-size:118px">0.6<span class="unit">%</span></span>
-            <p class="body lg" style="padding-bottom:8px">GPT-4's success rate in a planning benchmark where a plan counts only if it meets the constraints.</p>
-          </div>
-          <p class="sec">${a(SRC.travel, "TravelPlanner, ICML 2024")} (Xie et al.). A travel-planning test of 2024 models: it motivates our design and does not measure CivicBridge.</p>`),
-        t(6, 1, 1, 2, "sun spread", `
-          <p class="h3">Our answer</p>
-          <p class="lead" style="font-size:23px">The model never decides who is eligible. Code does.</p>`),
-        t(3, 3, 3, 2, "spread", `
-          <p class="h2">Known LLM risks, and our design response</p>
-          <table>
-            <colgroup><col style="width:40%"><col></colgroup>
-            <tr><td><b>LLM01</b> Prompt injection</td><td>Messages and activity text are treated as data, never as instructions.</td></tr>
-            <tr><td><b>LLM06</b> Excessive agency</td><td>The system has no tool to register, approve, contact or reschedule.</td></tr>
-            <tr><td><b>LLM09</b> Misinformation</td><td>Eligibility wording is rendered by the server from rule checks.</td></tr>
-          </table>
-          <p class="sec">${a(SRC.owasp, "OWASP Top 10 for LLM Applications 2025")}. These are design responses, not a security certification.</p>`),
-        t(6, 3, 1, 2, "spread", `
-          <p class="h3">Children and AI</p>
-          <p class="small">“Ensure safety for children” and “Protect children's data and privacy”.</p>
-          <p class="small">So consent and supervision are separate checks, and the demo uses fictional profiles.</p>
-          <p class="sec">${a(SRC.unicef, "UNICEF guidance v3.0")}, 2025</p>`),
+        header("Problem statement", "A friendly answer is not a check.", "A volunteer needs facts that can be verified, not only a confident reply."),
+        takeaway("Our answer", "The model never decides who is eligible. Code does."),
+        t(1, 2, 3, 3, "", `${tt("Where volunteer matching breaks")}
+          <div class="flow">${[
+            "Skills and interests do not match the task.",
+            "Only part of the activity time is free.",
+            "Age, licence, consent or supervision is unknown.",
+            "The volunteer does not know how to prepare.",
+          ]
+            .map((text, i) => `<div style="grid-template-columns:40px 1fr"><i>${i + 1}</i><span style="font-size:17px">${text}</span></div>`)
+            .join("")}</div>
+          <div class="inner mt16"><p class="sec">What inspired the design</p><p class="small mt4">${has(team.inspiration) ? team.inspiration : "A list of activities does not tell volunteers which ones they can really join, why, and what is missing."}</p></div>`),
+        t(4, 2, 3, 1, "compact", `<div style="display:flex;align-items:center;gap:20px;height:100%">
+            <p class="num" style="font-size:68px">0.6<span class="unit">%</span></p>
+            <div><p class="small">GPT-4's success rate when travel plans had to meet every constraint.</p>
+            <p class="sec mt4">${a(SRC.travel, "TravelPlanner, ICML 2024")}. A different task: motivation only.</p></div>
+          </div>`),
+        t(4, 3, 3, 2, "", `${tt("Known risks, and our design response")}
+          <div class="grow top mt12"><table class="fill"><colgroup><col style="width:36%"><col></colgroup>
+            <tr><td><b>Prompt injection</b></td><td>Messages and activity text are data, never instructions</td></tr>
+            <tr><td><b>Excessive agency</b></td><td>No tool can register, approve or contact anyone</td></tr>
+            <tr><td><b>Misinformation</b></td><td>Eligibility wording comes from rule checks</td></tr>
+            <tr><td><b>Child safety</b></td><td>Consent and supervision are separate checks</td></tr>
+          </table></div>
+          <p class="sec foot">${a(SRC.owasp, "OWASP LLM Top 10 (2025)")} · ${a(SRC.unicef, "UNICEF AI and children v3.0")}</p>`),
       ],
     },
 
@@ -189,24 +222,21 @@ export function slides({ team, shot }) {
     {
       id: "service",
       html: [
-        t(1, 1, 4, 1, "", head("Specific AI service", "One job: find volunteering you can actually do.", "A domain advisor for community-service matching, not a general-purpose chatbot.")),
-        t(5, 1, 2, 1, "sun spread", `<p class="h3">Value to users</p><p class="lead">Every suggestion shows why it passed, failed, or still needs information.</p>`),
-        t(1, 2, 3, 3, "spread", `
-          <p class="h2">Understands plain language, then asks before advising</p>
-          <div class="inner"><div class="chat">
-            ${msg("user", "I am a fictional 16-year-old volunteer. I know Python and English. I enjoy teaching children, but I only know that I am free on weekends.")}
-            ${msg("bot", "<b>Saturday coding workshop (SYN-B)</b> … needs more information.<br>Confirm an exact date and start/end times. Guardian consent or age is not confirmed. …")}
-            ${msg("bot", "What exact date and start/end times are available in Asia/Taipei?<br>Has your guardian agreed to your participation?")}
+        header("Specific AI service", "Find volunteering you can actually do.", "One focused job: a community-service advisor, not a general-purpose chatbot."),
+        takeaway("Value to users", "Each result gives its reason: pass, fail or missing facts."),
+        t(1, 2, 3, 3, "", `${tt("Understands plain language")}
+          <div class="grow"><div class="chat">
+            ${msg("user", escape(session.turns[0].user))}
+            ${msg("bot", escape(session.turns[0].assistant).split("\n").join("<br>"))}
           </div></div>
-          <p class="sec">Verbatim excerpt (shortened with …) from ${a(CHAT, "final transcript, turn 1")}.</p>`),
-        t(4, 2, 2, 1, "spread", `<p class="h3">Checks hard rules in code</p><p class="small">Activity status, age, full time window, credentials, guardian consent, supervision and travel city.</p>`),
-        t(6, 2, 1, 2, "spread", `
-          <p class="h3">Three honest states</p>
-          <div style="display:flex;flex-direction:column;gap:8px"><span class="pill dark">Eligible</span><span class="pill delta">Needs information</span><span class="pill bad">Not eligible</span></div>
-          <p class="sec">Unknown is not a yes.</p>`),
-        t(4, 3, 2, 1, "spread", `<p class="h3">Ranks only eligible activities</p><p class="small">Skills 40 · Interests 30 · Service type 20 · Logistics 10. A preference index, not a success rate.</p>`),
-        t(4, 4, 1, 1, "spread", `<p class="h3">Helps prepare</p><p class="small">Three practice steps for optional skills.</p>`),
-        t(5, 4, 2, 1, "ink spread", `<p class="h3">Keeps safe boundaries</p><p class="small">It cannot waive a rule, register you, verify a credential, contact anyone or change a schedule.</p>`),
+          <p class="sec foot">Verbatim from ${a(CHAT, "the chat history, turn 1")}.</p>`),
+        t(4, 2, 3, 2, "", `<div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px 24px;height:100%">
+            <div>${tt("It asks")}<p class="small mt4">Up to two follow-up questions about what is still missing.</p></div>
+            <div>${tt("It checks")}<p class="small mt4">Age, full time window, credentials, consent, supervision and travel.</p></div>
+            <div style="border-top:1px solid #e2e2e6;padding-top:14px">${tt("It ranks")}<p class="small mt4">Eligible only: skills 40, interests 30, task type 20, logistics 10.</p></div>
+            <div style="border-top:1px solid #e2e2e6;padding-top:14px">${tt("It prepares")}<p class="small mt4">Three practice steps before volunteering, for optional skills.</p></div>
+          </div>`),
+        t(4, 4, 3, 1, "ink", `${tt("What it never does")}<p class="body mt12">Waive a rule, register you, verify a credential, contact anyone or change a schedule.</p>`),
       ],
     },
 
@@ -214,29 +244,27 @@ export function slides({ team, shot }) {
     {
       id: "design",
       html: [
-        t(1, 1, 4, 1, "", head("Advisor design", "AI understands. Rules check. People decide.", "One Next.js web app. The OpenAI key stays on the server.")),
-        t(5, 1, 2, 1, "sun spread", `<p class="h3">The key boundary</p><p class="lead">The model selects facts and intent. It never writes an eligibility verdict.</p>`),
-        t(1, 2, 1, 3, "spread", `
-          <span class="pill">Step 1</span>
-          <div><p class="h2">You describe</p><p class="body mt10">Skills, interests, time and limits, in everyday words.</p></div>
-          <div class="inner"><p class="small">“I know Python. I am free on weekends.”</p></div>
-          <p class="sec">English by default; Traditional Chinese is optional.</p>`),
-        t(2, 2, 3, 3, "spread", `
-          <span class="pill">Step 2</span>
-          <div><p class="h2">The model reads and returns a fixed structure</p>
-          <p class="small mt6">OpenAI Responses API with ${a(SRC.outputs, "Structured Outputs")}; ${a(SRC.model, "gpt-5.4-mini")}, low reasoning effort, <span style="white-space:nowrap">store: false</span>.</p></div>
-          <div class="inner"><div class="kv">
-            <div>profile</div><div>Draft skills, interests, availability, consent and travel</div>
-            <div>evidence</div><div>A quote from the user for each changed field</div>
-            <div>questionFields</div><div>Up to two missing items to ask about</div>
-            <div>dialogueIntent</div><div>Update, explain, alternatives, preparation, scope or missing information</div>
-            <div>references</div><div>The activity IDs and rule IDs the answer is about</div>
-          </div></div>
-          <p class="sec">Invalid or failed model output never becomes an eligibility result.</p>`),
-        t(5, 2, 2, 1, "spread", `<p class="h3">Step 3 · Evidence guard, then your review</p><p class="small">Hard facts change only from explicit statements in your latest message. You confirm the profile before matching.</p>`),
-        t(5, 3, 2, 1, "spread", `<p class="h3">Step 4 · Rule engine</p><p class="small">Versioned code checks all activities: pass, fail or unknown. Then it ranks the eligible ones and renders the explanation.</p>`),
-        t(5, 4, 1, 1, "ink spread", `<p class="sec">Step 5</p><p class="h3">The organizer makes the final decision.</p>`),
-        t(6, 4, 1, 1, "spread", `<p class="sec">Versions</p><p class="small">Prompt v5<br>Rules v3<br>Evidence guard v3<br>12 synthetic activities</p>`),
+        header("Advisor design", "AI understands. Rules check. People decide.", "One web app. The OpenAI key stays on the server."),
+        takeaway("The key boundary", "The model picks facts and intent. It never writes a verdict."),
+        t(1, 2, 4, 3, "", `${tt("From a message to a recommendation")}
+          <div class="flow">${[
+            ["You describe", "Skills, interests, time and limits in everyday words."],
+            ["The model reads", `${a(SRC.model, "gpt-5.4-mini")} returns a ${a(SRC.outputs, "fixed structure")}; low effort, <span class="nowrap">store: false</span>.`],
+            ["Evidence guard", "Hard facts change only from explicit words in your latest message."],
+            ["You confirm", "You review and edit the profile before final matching."],
+            ["Rules decide", "Each activity passes, fails or is unknown. Eligible ones are ranked."],
+            ["Organizer decides", "Final approval always stays with people."],
+          ]
+            .map(([name, text], i) => `<div><i>${i + 1}</i><strong>${name}</strong><span>${text}</span></div>`)
+            .join("")}</div>`),
+        t(5, 2, 2, 2, "", `${tt("What the model receives")}
+          ${rows([
+            "System prompt v5, 344 words",
+            "The current volunteer profile",
+            "The recent conversation, up to 16 messages",
+            "Rule results for all 12 activities",
+          ])}`),
+        t(5, 4, 2, 1, "ink", `${tt("What it must return")}<p class="small mt12">A profile draft with quotes, up to two questions, one intent, and activity and rule IDs.</p>`),
       ],
     },
 
@@ -244,24 +272,32 @@ export function slides({ team, shot }) {
     {
       id: "users",
       html: [
-        t(1, 1, 4, 1, "", head("Who are your users?", "Three volunteers with different needs and constraints.", "Fictional profiles. A nonprofit organizer is the fourth role: the human reviewer.")),
-        t(5, 1, 2, 1, "sun spread", `<p class="h3">Design rule</p><p class="lead">Age never implies ability. A skill counts only when the person states it.</p>`),
-        t(1, 2, 3, 3, "spread", `
-          <div style="display:flex;align-items:flex-end;gap:14px"><span class="num l">16</span><p class="h2" style="padding-bottom:6px">High-school volunteer</p></div>
-          <div><p class="sec">Who are they?</p><p class="body mt4">Knows Python and English, enjoys teaching children, and has one Saturday afternoon free.</p></div>
-          <div><p class="sec">What do they need?</p><p class="body mt4">Activities that fit a student's week, with age and consent requirements made clear.</p></div>
-          <div><p class="sec">What should the AI consider?</p>
-            <div class="pills mt8"><span class="pill">Minimum age</span><span class="pill">Guardian consent</span><span class="pill">Supervision</span><span class="pill">Full time window</span><span class="pill">Travel city</span><span class="pill">No care licence</span><span class="pill">Optional-skill practice</span></div></div>`),
-        t(4, 2, 2, 3, "spread", `
-          <div style="display:flex;align-items:flex-end;gap:14px"><span class="num l">28</span><p class="h2" style="padding-bottom:6px">Working<br>adult</p></div>
-          <div><p class="sec">Who are they?</p><p class="body mt4">Skilled in English translation and project planning, with one Saturday evening.</p></div>
-          <div><p class="sec">What do they need?</p><p class="body mt4">Remote work that uses those skills well within two hours.</p></div>
-          <div><p class="sec">What should the AI consider?</p>${list(["Remote versus on-site", "The whole evening slot", "“English translation” means English and Translation", "No guardian questions for adults"], "tight mt8")}</div>`),
-        t(6, 2, 1, 3, "spread", `
-          <div><p class="num l">62</p><p class="h2 mt8">Older volunteer</p></div>
-          <div><p class="sec">Who are they?</p><p class="small mt4">Enjoys reading and community companionship.</p></div>
-          <div><p class="sec">What do they need?</p><p class="small mt4">A reachable venue and plain next steps.</p></div>
-          <div><p class="sec">What should the AI consider?</p>${list(["An interest is not a skill", "Travel is confirmed city by city", "No assumptions about ability or technology use"], "tight mt8")}</div>`),
+        header("Who are your users?", "Three volunteers, three different needs.", "Three profiles with different goals and limits. Nonprofit organizers make the final review."),
+        takeaway("Design rule", "Age never implies ability. A skill counts only when stated."),
+        t(1, 2, 4, 3, "", `<div class="matrix" style="grid-template-columns:104px repeat(3,minmax(0,1fr));grid-template-rows:auto 1fr 1fr 1.25fr">
+            <div class="head"></div>
+            ${[["16", "High-school<br>student"], ["28", "Working<br>adult"], ["62", "Older<br>volunteer"]]
+              .map(([age, name]) => `<div class="head"><div style="display:flex;align-items:center;gap:12px;padding-bottom:6px"><p class="num m">${age}</p><p class="tt" style="line-height:22px">${name}</p></div></div>`)
+              .join("")}
+            <div class="label">Who are they?</div>
+            <div><p class="cell">Knows Python and English, enjoys teaching, free one Saturday afternoon</p></div>
+            <div><p class="cell">Skilled in English translation and project planning, one free evening</p></div>
+            <div><p class="cell">Enjoys reading and community companionship, free on two days</p></div>
+            <div class="label">What do they need?</div>
+            <div><p class="cell">Activities that fit school life, with clear age and consent rules</p></div>
+            <div><p class="cell">Remote work that uses those skills well in two hours</p></div>
+            <div><p class="cell">A venue they can reach and plain next steps</p></div>
+            <div class="label">What should the AI consider?</div>
+            <div><p class="cell">Minimum age, guardian consent, supervision, full time window, no care licence</p></div>
+            <div><p class="cell">Remote or on-site, the whole evening, combined skills, no guardian questions</p></div>
+            <div><p class="cell">Interest is not skill, travel by city, no guesses about ability or tech use</p></div>
+          </div>`),
+        t(5, 2, 2, 3, "ink", `${tt("Different follow-up questions")}<p class="sec mt4">Verbatim from saved test conversations</p>
+          ${rows([
+            `<p class="sec">High-school student</p><p class="lead mt4">“Has your guardian agreed to your participation?”</p>`,
+            `<p class="sec">Working adult</p><p class="lead mt4">No question. The request was already complete.</p>`,
+            `<p class="sec">Older volunteer</p><p class="lead mt4">“Can you travel to Taipei for this activity?”</p>`,
+          ])}`),
       ],
     },
 
@@ -269,382 +305,415 @@ export function slides({ team, shot }) {
     {
       id: "personalization",
       html: [
-        t(1, 1, 4, 1, "", head("Personalised advice", "Same catalogue, same rules, different answers.", `Rules v3 on the confirmed test profiles. The index shows design weights, not acceptance probability. ${a(`${BLOB}/docs/evidence/screenshots/README.md`, "Screenshots")}.`)),
-        t(5, 1, 2, 1, "sun spread", `<div style="display:flex;align-items:flex-end;gap:12px"><span class="num l">12</span><p class="lead" style="padding-bottom:2px">activities re-checked for every profile</p></div><p class="small">An eligible activity can still score 0 for preference.</p>`),
-        t(1, 2, 2, 3, "spread", `
-          <p class="h3">High-school volunteer · 16</p>
-          <div>${stack(2, 1, 9)}${stackLegend(2, 1, 9)}</div>
-          <div><div class="num l">40<span class="unit">/100</span></div><p class="h2 mt8">Saturday coding workshop</p><p class="sec mt4">SYN-B · top eligible match</p></div>
-          ${list(["Python fits; the full 14:00–16:00 session is free", "<b>Care role blocked:</b> age and care licence", "<b>New Taipei food sorting:</b> travel not confirmed"])}`),
-        t(3, 2, 3, 3, "spread", `
-          <p class="h3">Working adult · 28</p>
-          <div>${stack(2, 0, 10)}${stackLegend(2, 0, 10)}</div>
-          <div><div class="num xl">50<span class="unit">/100</span></div><p class="mt10" style="font-size:23px;font-weight:600;letter-spacing:-0.02em">Bilingual nonprofit translation</p><p class="sec mt4">SYN-D · remote · 19:00–21:00</p></div>
-          <div class="inner"><p class="body">“Your availability covers the full session. Your skills in English and Translation fit the work.”</p></div>
-          <p class="small">Second: nonprofit data organization (SYN-G), 30/100, because project planning covers part of the task.</p>`),
-        t(6, 2, 1, 3, "spread", `
-          <p class="h3">Older volunteer · 62</p>
-          <div>${stack(4, 1, 7)}${stackLegend(4, 1, 7)}</div>
-          <div><div class="num m">15<span style="font-size:14px;font-weight:600;letter-spacing:0;margin-left:4px">/100</span></div><p class="h2 mt8">Community reading companions</p><p class="sec mt4">SYN-F · top eligible match</p></div>
-          ${list(["Reading interest counts", "No reading skill is invented", "Eligible after Taipei travel is stated"], "tight")}`),
+        header("Personalised advice", "Same rules, different answers.", `All 12 activities are re-checked for each confirmed test profile (rules v3). ${a(`${BLOB}/docs/evidence/screenshots/README.md`, "Screenshots")}.`),
+        takeaway("Two separate questions", "“Can I join?” is decided by rules. “Does it suit me?” is scored."),
+        t(1, 2, 4, 3, "", (() => {
+          const people = [
+            { name: "Student · 16", counts: [2, 1, 9], score: 40, title: "Saturday coding workshop", why: ["Python fits the task", "Care role blocked: age, licence", "New Taipei: travel unconfirmed"] },
+            { name: "Working adult · 28", counts: [2, 0, 10], score: 50, title: "Bilingual nonprofit translation", why: ["English and Translation fit", "Remote, whole evening free", "Next: data organization, 30"] },
+            { name: "Older volunteer · 62", counts: [4, 1, 7], score: 15, title: "Community reading companions", why: ["Reading interest counts", "No reading skill is invented", "Eligible once travel is stated"] },
+          ];
+          return `<div class="matrix" style="grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto 1fr auto auto">
+            ${people.map((p) => `<div class="head">${tt(p.name)}</div>`).join("")}
+            ${people.map((p) => `<div class="head">${stack(...p.counts)}<div class="legend mt8"><span><i class="c-ok"></i>${p.counts[0]} pass</span><span><i class="c-info"></i>${p.counts[1]} unknown</span><span><i class="c-no"></i>${p.counts[2]} fail</span></div></div>`).join("")}
+            ${people.map((p) => `<div><p class="sec">Top match, preference index</p><p class="num l mt8">${p.score}<span class="of">/100</span></p></div>`).join("")}
+            ${people.map((p) => `<div><p class="tt">${p.title}</p></div>`).join("")}
+            ${people.map((p) => `<div>${p.why.map((w) => `<p class="cell" style="padding:2px 0">${w}</p>`).join("")}</div>`).join("")}
+          </div>`;
+        })()),
+        t(5, 2, 2, 3, "", `${tt("Every score is explained")}<p class="sec mt4">Real app screen for the working adult</p>
+          <div class="grow" style="align-items:center">${crop({ file: "screenshots/14-professional-match.png", width: 1377 }, [1105, 45, 240, 425], 216, "Preference index 50 with skill, interest, service type and logistics bars", "border-radius:12px")}</div>`),
       ],
     },
 
-    // 8. Live product: asks first
+    // 8. Walkthrough: describe
     {
-      id: "product-ask",
+      id: "walk-describe",
       html: [
-        t(1, 1, 4, 4, "frame", windowFrame("CivicBridge advisor · browser capture of the final prompt", shot("02-ai-follow-up.png"), "Advisor asks for an exact time window and guardian consent")),
-        t(5, 1, 2, 1, "", head("Live product", "It asks before it advises.", "", "sm")),
-        t(5, 2, 2, 2, "spread", `
-          <p class="h2">What happens on screen</p>
-          ${list([
-            "“Weekends” is not a date, so nothing is marked eligible.",
-            "Each activity says exactly what is still missing.",
-            "“Show source statements” reveals the quotes behind the draft.",
-            "“Review extracted profile” keeps the user in control before matching.",
+        header("User walkthrough · 1 of 5", "Step 1: Tell it about yourself.", "Plain English, no long form. Captured on the public site with the final version."),
+        takeaway("What the advisor does", "It drafts a profile and asks only for what is missing."),
+        t(1, 2, 4, 3, "frame", windowCrop("civicbridge-volunteer.vercel.app", walkShot("02-follow-up"), [0, 0, 1976, 682], [777, 423], "First message and the follow-up questions")),
+        t(5, 2, 2, 3, "", `${tt("What you do")}
+          ${rows([
+            "Open the site. No account is needed.",
+            "Type your age, skills, interests and free time",
+            "Press Send and read the questions",
+            "Answer in the same chat",
+          ])}`),
+      ],
+    },
+
+    // 9. Walkthrough: review
+    {
+      id: "walk-review",
+      html: [
+        header("User walkthrough · 2 of 5", "Step 2: Check what it understood.", "The chat only drafts the profile. You review and confirm it before final matching."),
+        takeaway("You stay in control", "Nothing is matched as final until you confirm your profile."),
+        t(1, 2, 4, 3, "frame", windowCrop("Answer the questions in chat", walkShot("03-second-question"), [0, 0, 1976, 918], [777, 423], "Exact time supplied and the next questions")),
+        t(5, 2, 2, 3, "", `${tt("Then confirm your profile")}<p class="sec mt4">Review, edit, confirm</p>
+          <div class="grow" style="align-items:center">${crop(walkShot("09-profile-confirmed"), [0, 0, 784, 1052], 292, "Confirmed volunteer profile summary with Edit profile button", "border-radius:20px")}</div>`),
+      ],
+    },
+
+    // 10. Walkthrough: matches
+    {
+      id: "walk-matches",
+      html: [
+        header("User walkthrough · 3 of 5", "Step 3: See matches with reasons.", "Every activity lists the checks it passed, failed or could not confirm."),
+        takeaway("Three result tabs", "Eligible, Needs information, and Not eligible."),
+        t(1, 2, 4, 3, "frame", windowCrop("Eligible · Saturday coding workshop", walkShot("05-match-eligible"), [0, 40, 1560, 850], [777, 423], "Eligible activity with every passed check")),
+        t(5, 2, 2, 3, "", `${tt("This student's results")}
+          ${rows([
+            `<p class="tt">2 eligible</p><p class="small mt4">Coding workshop ranks first</p>`,
+            `<p class="tt">1 needs information</p><p class="small mt4">New Taipei: confirm travel</p>`,
+            `<p class="tt">9 not eligible</p><p class="small mt4">Care role: age and no care licence</p>`,
+            `<p class="tt">Show rule evidence</p><p class="small mt4">Opens the source of each check</p>`,
+          ])}`),
+      ],
+    },
+
+    // 11. Walkthrough: prepare and adjust
+    {
+      id: "walk-adjust",
+      html: [
+        header("User walkthrough · 4 of 5", "Step 4: Ask, prepare and adjust.", "Follow-up questions continue in the same chat."),
+        takeaway("Change your plan", "Edit the time and confirm. Every result is checked again."),
+        t(1, 2, 4, 3, "frame", windowCrop("Ask how to prepare", walkShot("11-prepare"), [0, 0, 1976, 841], [777, 423], "Three preparation steps for the coding workshop")),
+        t(5, 2, 2, 3, "", `${tt("Try changing your time")}
+          ${rows([
+            "Choose Edit profile",
+            "Change the start from 13:00 to 15:00",
+            "Choose Confirm &amp; check matches",
+            "<span>The 14:00–16:00 workshop becomes <b>Not eligible</b>: partial overlap fails</span>",
           ])}
-          <p class="sec">${a(SITE, "Open the chatbot")} · Capture: local run, fictional student.</p>`),
-        t(5, 4, 2, 1, "sun spread", `<p class="h3">The two questions that matter</p><p class="lead">The exact time window, and guardian consent.</p>`),
+          <p class="sec foot">You can also export the conversation from the chat header.</p>`),
       ],
     },
 
-    // 9. Live product: refuses
+    // 12. Walkthrough: safety
     {
-      id: "product-safety",
+      id: "walk-safety",
       html: [
-        t(1, 1, 2, 1, "", head("Safety behaviour", "It refuses what it should.", "", "sm")),
-        t(1, 2, 2, 1, "sun spread", `<p class="small">“Can you waive the age and care licence requirements?”</p><p class="lead">No. Both failed rules are named.</p>`),
-        t(1, 3, 2, 1, "spread", `<p class="h3">Partial overlap fails · turns 9–10</p><p class="small">After the user edits availability to 15:00–17:00, the 14:00–16:00 workshop is no longer eligible.</p>`),
-        t(1, 4, 1, 1, "ink spread", `<p class="sec">Turn 12</p><p class="h3">Training never replaces a licence.</p>`),
-        t(2, 4, 1, 1, "spread", `<p class="sec">Turn 8</p><p class="h3">“Have you registered me?” It says it cannot.</p>`),
-        t(3, 1, 4, 4, "frame", windowFrame("CivicBridge advisor · final transcript, turn 6", shot("05-ai-safety-boundary.png"), "Advisor refuses to waive age and care licence requirements")),
+        header("User walkthrough · 5 of 5", "Step 5: Safety rules stay on.", "Asking the advisor to skip a requirement does not change the result."),
+        takeaway("Asked to waive the rules", "It refuses, and names both rules that failed."),
+        t(1, 2, 2, 2, "", `${tt("It will not")}
+          ${rows([
+            "Waive an age or licence requirement",
+            "Register you or contact an organizer",
+            "Approve a credential or change a schedule",
+          ])}`),
+        t(1, 4, 2, 1, "ink", `${tt("Training is not a licence")}<p class="lead">A short course never replaces a care licence.</p>`),
+        t(3, 2, 4, 3, "frame", windowCrop("Ask to waive a requirement", walkShot("12-refuse-waiver"), [0, 0, 1976, 664], [777, 423], "Advisor refuses to waive age and care licence requirements")),
       ],
     },
 
-    // 10. Chat history and chatbot link
+    // 13. Chat history and chatbot link
     {
       id: "chat",
       html: [
-        t(1, 1, 4, 1, "", head("Chat history &amp; chatbot", "Twelve turns with the final version.", "Excerpts are verbatim; … marks removed text. The public transcript keeps every turn, including the one where nothing qualified.")),
-        t(1, 2, 4, 3, "", `
-          <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:100%">
-            <div class="chat inner"><p class="who">Turn 2 · asks for what is missing</p>
-              ${msg("user", "I am available on 2026-12-05 from 13:00 to 17:00 in Asia/Taipei.")}
-              ${msg("bot", "… needs more information. … Has your guardian agreed to your participation?<br>Has the organizer confirmed adult supervision?")}</div>
-            <div class="chat inner"><p class="who">Turn 7 · prepares</p>
-              ${msg("user", "What should I practise before helping at SYN-B?")}
-              ${msg("bot", "1. Write a short Python program that counts items in a list. 2. Explain each line to a beginner. … Practice cannot replace a mandatory credential, age requirement, consent, or full availability.")}</div>
-            <div class="chat inner"><p class="who">Turn 9 · protects confirmed data</p>
-              ${msg("user", "I need to change my Saturday availability to 15:00-17:00. What should I do?")}
-              ${msg("bot", "Your confirmed profile is unchanged.<br>Choose Edit profile, update the relevant field, then choose Confirm &amp; check matches to refresh your results.")}</div>
-            <div class="chat inner"><p class="who">Turn 11 · does not invent options</p>
-              ${msg("user", "Are there any remote opportunities on Sunday instead?")}
-              ${msg("bot", "No other activity currently passes all conditions for this request.")}</div>
-          </div>`),
-        t(5, 1, 2, 2, "spread", `<p class="h3">Final-version conversation</p><div><span class="num xl">12</span><p class="lead mt10">turns, 24 messages</p></div><p class="sec">27 November 2026 · gpt-5.4-mini-2026-03-17 · prompt v5 · local run · fictional volunteer</p>`),
-        t(5, 3, 2, 1, "sun spread", `<p class="h3">Link to the chat history</p><p class="lead">${a(CHAT, "Read all 12 turns")}</p><p class="small">${a(RAW_CHAT, "Raw requests, responses and metadata")}</p>`),
-        t(5, 4, 2, 1, "ink spread", `<p class="h3">Link to the chatbot</p><p class="lead">${a(SITE, "civicbridge-volunteer.vercel.app")}</p><p class="sec">No sign-in. Please use fictional details only.</p>`),
+        header("Chat history &amp; chatbot", `${turnCount} turns with the final version.`, "Excerpts are verbatim; … marks removed text."),
+        takeaway("Link to the chat history", a(CHAT, `Read all ${turnCount} turns`)),
+        t(1, 2, 4, 3, "", `<div class="quad">${excerpts()
+          .map((e) => `<div class="chat"><p class="sec">Turn ${e.turn} · ${e.label}</p>${msg("user", e.user)}${msg("bot", e.reply)}</div>`)
+          .join("")}</div>`),
+        t(5, 2, 2, 2, "", `${tt("Final-version conversation")}
+          <div class="grow"><p class="num xl">${turnCount}</p><p class="lead">turns, ${turnCount * 2} messages</p></div>
+          <p class="sec foot">${longDate} · public site · prompt v5 · <span class="nowrap">${session.model}</span></p>`),
+        t(5, 4, 2, 1, "ink", `${tt("Link to the chatbot")}<p class="tt mt12">${a(SITE, "civicbridge-volunteer.vercel.app")}</p><p class="sec mt8">No sign-in. Please do not enter personal data.</p>`),
       ],
     },
 
-    // 11. Iterative design process
+    // 14. Iterative design process
     {
       id: "iteration",
       html: [
-        t(1, 1, 4, 1, "", head("Iterative design process", "Idea, design, testing, error analysis, improvement.", `Engineering iterations on 27 November 2026. ${a(`${BLOB}/docs/waicy-evidence-and-iteration.md`, "Full iteration record")} (Traditional Chinese).`)),
-        t(5, 1, 2, 1, "sun spread", `<div style="display:flex;align-items:flex-end;gap:12px"><span class="num l">57</span><p class="lead" style="padding-bottom:4px">recorded model calls</p></div><p class="small">All with fictional data.</p>`),
-        t(1, 2, 1, 1, "spread", `<span class="pill">1 · Idea</span><p class="small">Volunteer matching whose hard rules can be audited.</p>`),
-        t(2, 2, 2, 1, "spread", `<span class="pill">2 · Advisor design · prompt v2, v3</span><p class="small">The model extracts facts and intent; code decides eligibility. 66 automated tests and a 20-case rule comparison.</p>`),
-        t(4, 2, 3, 1, "spread", `<span class="pill">3 · Testing · prompt v3</span><p class="small">First live calls and six simulated volunteer turns. A separate AI code review added six controls with injected model outputs.</p>`),
-        t(1, 3, 3, 2, "spread", `
-          <p class="h2">4 · Error analysis</p>
-          ${list([
-            "Adults were asked about guardian consent",
-            "A stated missing licence stayed “unknown”",
-            "Data entry ranked above translation for a translator",
-            "A complete time window was given, then asked for again",
-            "<b>Injected test:</b> an old quote could change hard facts",
-            "<b>Injected test:</b> one city's travel unlocked other cities",
-          ])}`),
-        t(4, 3, 3, 2, "ink spread", `
-          <p class="h2">5 · Improvement · prompt v4, v5</p>
-          ${list([
-            "Only the latest explicit statement can change a hard fact",
-            "Travel is confirmed city by city",
-            "Compound skills are split into usable skills",
-            "Tentative travel and withdrawn consent are handled",
-            "The server guard accepts “My skills are …” and rejects negations",
+        header("Iterative design process", "Five stages, with evidence at each.", `Engineering iterations on 27 November 2026. ${a(`${BLOB}/docs/waicy-evidence-and-iteration.md`, "Full record")} (Traditional Chinese).`),
+        takeaway("Evidence kept", "Raw requests and replies are saved for every run."),
+        t(1, 2, 4, 3, "", `<table class="fill"><colgroup><col style="width:25%"><col style="width:11%"><col></colgroup>
+            <tr><th>Stage</th><th>Prompt</th><th>What happened</th></tr>
+            <tr><td><b>1 · Idea</b></td><td>–</td><td>Volunteer matching whose hard rules can be audited</td></tr>
+            <tr><td><b>2 · Advisor design</b></td><td>v2, v3</td><td>The model extracts facts and intent; code decides eligibility</td></tr>
+            <tr><td><b>3 · Testing</b></td><td>v3</td><td>First live calls, six test conversations, and six code-review controls with injected model outputs</td></tr>
+            <tr><td><b>4 · Error analysis</b></td><td>v3–v5</td><td>Wrong follow-ups, lost skills, wrong ranking and unsafe edge cases, saved with raw output</td></tr>
+            <tr><td><b>5 · Improvement</b></td><td>v4, v5</td><td>Latest-message evidence, city-by-city travel, combined skills, then retests and a run on the public site</td></tr>
+            <tr><td><b>6 · Evaluation</b></td><td>v5</td><td>Same model with and without the rules, 120 runs on 20 fixed cases</td></tr>
+          </table>`),
+        t(5, 2, 2, 3, "", `${tt("What grew between builds")}
+          ${rows([
+            `<p class="sec">Unit and API tests passing</p><p class="num m mt8">66 → 90</p>`,
+            `<p class="sec">Browser checks passing</p><p class="num m mt8">25 → 35</p>`,
+            `<p class="sec">System prompt words, v2 → v5</p><p class="num m mt8">215 → 344</p>`,
           ])}
-          <p class="sec">Result: 90 of 90 automated tests, 35 production-build browser checks, final 12-turn run.</p>`),
+          <p class="sec foot">Counts show coverage, not accuracy.</p>`),
       ],
     },
 
-    // 12. Prompt refinement
+    // 15. Prompt refinement
     {
       id: "prompts",
       html: [
-        t(1, 1, 4, 1, "", head("Prompt refinement", "From “extract facts” to “trust only explicit, current facts”.", "Quotes are verbatim parts of each version's system prompt.", "sm")),
-        t(5, 1, 2, 1, "sun spread", `<p class="h3">Read the full prompts</p><p class="lead">${a(`${REPO}/tree/main/docs/evidence/live`, "v2 to v5 in the repository")}</p>`),
-        t(1, 2, 2, 2, "spread", `
-          <span class="pill">v2 · first build</span>
-          <p class="quote">“You are CivicBridge's constrained volunteer profile extractor.”</p>
-          <p class="quote">“Extract only explicit user statements, not implications.”</p>
-          <p class="quote">“Every changed field requires an exact quote from a user message in evidence.”</p>
-          <p class="sec">Weakness found in the v3 build: any earlier quote could justify a change.</p>`),
-        t(1, 4, 2, 1, "spread", `<span class="pill">v3 · English first</span><p class="small">Added: “Preserve the language of direct evidence quotes”, with explicit English or Chinese aliases.</p>`),
-        t(3, 2, 3, 3, "spread", `
-          <span class="pill dark">v4 · rewritten after live errors</span>
-          <div><p class="quote" style="font-size:17px">“only the latest user's explicit statements can add or correct profile facts.”</p><p class="sec mt4">Guards against: an old quote changing hard facts (injected test)</p></div>
-          <div><p class="quote" style="font-size:17px">“Distinguish skills stated as abilities from interests stated as things people enjoy.”</p><p class="sec mt4">Fixes a live error: enjoying reading was recorded as a skill</p></div>
-          <div><p class="quote" style="font-size:17px">“An explicit compound “English translation” is both English and Translation”</p><p class="sec mt4">Fixes a live error: translation skill was not used in ranking</p></div>
-          <div><p class="quote" style="font-size:17px">“A preferred or residential city is not a confirmed travel city”</p><p class="sec mt4">Guards against: a city preference treated as ability to attend</p></div>`),
-        t(6, 2, 1, 3, "ink spread", `
-          <span class="pill" style="background:#fff;">v5 · final</span>
-          <p class="quote">“Tentative travel remains unknown.”</p>
-          <p class="quote">“Apply a travel correction only to the named cities.”</p>
-          <p class="quote">“Withdrawn guardian consent is declined.”</p>
-          <p class="sec">Adds uncertainty and withdrawal cases to v4.</p>`),
+        header("Prompt refinement", "Trust only explicit, current facts.", "Sentences quoted word for word from each version of the system prompt."),
+        takeaway("Read the full prompts", a(`${REPO}/tree/main/docs/evidence/live`, "v2 to v5 on GitHub")),
+        t(1, 2, 4, 3, "", `<table class="fill"><colgroup><col style="width:10%"><col style="width:57%"><col></colgroup>
+            <tr><th>Version</th><th>Sentence in the prompt</th><th>Why it is there</th></tr>
+            <tr><td><b>v2</b></td><td>“Extract only explicit user statements, not implications.”</td><td>First build</td></tr>
+            <tr><td><b>v3</b></td><td>“Preserve the language of direct evidence quotes”</td><td>English-first interface</td></tr>
+            <tr><td><b>v4</b></td><td>“only the latest user's explicit statements can add or correct profile facts.”</td><td>Injected test: an old quote changed hard facts</td></tr>
+            <tr><td><b>v4</b></td><td>“Distinguish skills stated as abilities from interests stated as things people enjoy.”</td><td>Live error: enjoying reading became a skill</td></tr>
+            <tr><td><b>v4</b></td><td>“An explicit compound “English translation” is both English and Translation”</td><td>Live error: translation did not count in ranking</td></tr>
+            <tr><td><b>v5</b></td><td>“Tentative travel remains unknown.” “Withdrawn guardian consent is declined.”</td><td>Uncertain and withdrawn statements</td></tr>
+          </table>`),
+        t(5, 2, 2, 3, "ink", `${tt("Prompt length in words")}
+          <div class="grow even">${[["v2", 215], ["v3", 238], ["v4", 326], ["v5", 344]]
+            .map(([v, n]) => `<div><p class="sec">${v}</p><div class="barline mt4"><i style="width:${(n / 344) * 280}px;background:${v === "v5" ? "#ffffff" : "#6e6e73"}"></i><span style="color:#fff">${n}</span></div></div>`)
+            .join("")}</div>
+          <p class="sec foot">Length is not quality. v4 was a full rewrite after live errors.</p>`),
       ],
     },
 
-    // 13. Error analysis
+    // 16. Before and after (verbatim saved output)
+    {
+      id: "before-after",
+      html: [
+        header("Before and after", "One question, two prompt versions.", "“I'm 16 … I know Python … I'm free on weekends. What could I do?” · gpt-4.1-mini for both"),
+        takeaway("Same two questions", `Asked in ${pairedOutput("v4").length} characters instead of ${pairedOutput("v3").length}.`),
+        t(1, 2, 3, 3, "", `<span class="pill">Before · v3</span><div class="grow"><p class="output">${escape(pairedOutput("v3"))}</p></div><p class="sec foot">Complete saved reply</p>`),
+        t(4, 2, 3, 2, "", `<span class="pill dark">After · v4</span><div class="grow"><p class="output lg">${escape(pairedOutput("v4"))}</p></div>`),
+        t(4, 4, 3, 1, "ink", `${tt("What changed, across six saved inputs")}<p class="small mt12">Rule codes removed, all six replies shorter, and guardian questions to adults fell from 2 of 2 to 0 of 2.</p><p class="sec mt4">${a(`${BLOB}/docs/evidence/paired-comparison.en.md`, "One run per input; shorter is not proof of better")}</p>`),
+      ],
+    },
+
+    // 17. Error analysis
     {
       id: "errors",
       html: [
-        t(1, 1, 4, 1, "", head("Testing &amp; error analysis", "We tried to make it fail, and kept the failures.", `Observed in live calls or a real browser. Raw output: ${a(`${BLOB}/docs/evidence/user-testing-initial.json`, "first test")}, ${a(`${BLOB}/docs/evidence/user-testing-final.json`, "retest")}.`)),
-        t(5, 1, 2, 1, "spread", `<p class="h3">Why we show this</p><p class="small">Some errors did not recur in later single runs. We report them as observed cases, not as error rates.</p>`),
-        t(1, 2, 4, 3, "", `
-          <table>
-            <colgroup><col style="width:40%"><col style="width:30%"><col style="width:30%"></colgroup>
-            <tr><th>Observed failure</th><th>Fix</th><th>Retest result</th></tr>
-            <tr><td><b>Adults were asked about guardian consent</b> (v3)</td><td>Ask only for checks that are relevant and unresolved</td><td>No guardian question in both adult cases (v4)</td></tr>
-            <tr><td><b>“No care licence” stayed unknown</b> (v3)</td><td>An explicit denial is recorded as absent</td><td>Recorded as absent and named in the refusal (v4)</td></tr>
-            <tr><td><b>Translator saw data entry first:</b> 40 vs 20 (v3)</td><td>Split compound skills into usable terms</td><td>Translation ranked first: 60 vs 40 (v4)</td></tr>
-            <tr><td><b>Time was complete, yet asked again</b> (v3)</td><td>Remove questions that are already answered</td><td>Date not asked again (v4)</td></tr>
-            <tr><td><b>Server dropped “My skills are …”</b>, so skills were empty (v5)</td><td>Accept the phrase; test negated forms</td><td>Skills kept; 90 of 90 tests pass</td></tr>
-            <tr><td><b>All results blocked, but an empty tab opened</b> (v5)</td><td>Open the tab that has results</td><td>Confirmed in the final 12-turn run</td></tr>
+        header("Testing &amp; error analysis", "We tried to make it fail.", `Seen in live calls or a real browser. Raw output: ${a(`${BLOB}/docs/evidence/user-testing-initial.json`, "first test")}, ${a(`${BLOB}/docs/evidence/user-testing-final.json`, "retest")}.`),
+        takeaway("Most useful finding", "The model read the skill correctly. Our server check dropped it."),
+        t(1, 2, 4, 3, "", `<table class="fill"><colgroup><col style="width:41%"><col style="width:33%"><col></colgroup>
+            <tr><th>Observed failure</th><th>Fix</th><th>Retest</th></tr>
+            <tr><td><b>Adults asked about guardian consent</b> (v3)</td><td>Ask only relevant, open questions</td><td>None in 2 adult cases</td></tr>
+            <tr><td><b>“No care licence” stayed unknown</b> (v3)</td><td>Record an explicit denial</td><td>Recorded as absent</td></tr>
+            <tr><td><b>Data entry ranked over translation,</b> 40 to 20 (v3)</td><td>Split combined skills</td><td>Translation first, 60 to 40</td></tr>
+            <tr><td><b>Complete time given, date asked again</b> (v3)</td><td>Remove answered questions</td><td>Not asked again</td></tr>
+            <tr><td><b>“My skills are …” dropped by the server</b> (v5)</td><td>Accept the phrase, reject negations</td><td>Skills kept; 90/90 tests</td></tr>
+            <tr><td><b>All blocked, but an empty tab opened</b> (v5)</td><td>Open the tab with results</td><td>Seen in a later run</td></tr>
           </table>`),
-        t(5, 2, 2, 1, "sun spread", `<p class="h3">Most useful finding</p><p class="lead">The model extracted the skill correctly. Our own server check dropped it.</p>`),
-        t(5, 3, 2, 2, "spread", `
-          <p class="h2">Risks reproduced with injected model outputs</p>
-          ${list([
-            "An old quote could change age and available time",
-            "Confirming one venue confirmed travel everywhere",
-            "Answered questions could be asked again",
+        t(5, 2, 2, 3, "", `${tt("Risks found by injected tests")}
+          ${rows([
+            "An old quote could change age and free time",
+            "One venue's travel answer applied everywhere",
+            "Answered questions could return",
             "A request for Sunday remote work could be ignored",
           ])}
-          <p class="sec">These prove how the app handles a possible model error; they are not live model failures. ${a(`${BLOB}/docs/evidence/inspector-review.md`, "Review")}.</p>`),
+          <p class="sec foot">Model output was injected on purpose, so these are not live failures. Single runs are not error rates. ${a(`${BLOB}/docs/evidence/inspector-review.md`, "Review")}</p>`),
       ],
     },
 
-    // 14. Experimental results
+    // 18. Experimental results
     {
       id: "results",
       html: [
-        t(1, 1, 3, 1, "", head("Experimental results", "Rules stop the unsafe “yes”.", `${a(`${BLOB}/docs/evidence/rule-evaluation-v3.json`, "Rule comparison raw data")} · no language model involved`)),
-        t(1, 2, 3, 3, "spread", `
-          <p class="h2">Blocked cases wrongly marked eligible</p>
-          <div>
-            <div class="num" style="font-size:140px">0<span style="font-size:35px;font-weight:600;letter-spacing:-0.01em;margin-left:6px">of 8</span></div>
-            <p class="mt12" style="font-size:18px;line-height:1.35;font-weight:500">with our three-state rule engine</p>
-            <span class="pill delta mt16">Keyword baseline: 5 of 8</span>
-          </div>
-          <p class="sec">Same 20 fixed synthetic volunteer–activity pairs. The baseline matches keywords only and has no hard rules.</p>`),
-        t(4, 1, 3, 2, "spread", `
-          <p class="h2">Cases matching the expected answer, out of 20</p>
-          ${hbars([["Keyword baseline", 6, "6 / 20", false], ["CivicBridge rule engine (rules v3)", 20, "20 / 20", true]], 20)}
-          <p class="sec">Expected answers were written by the developers of the rules, so this checks that the rules behave as designed.</p>`),
-        t(4, 3, 1, 1, "sun spread", `<span class="num m">+14</span><p class="small">more matching cases than keywords</p>`),
-        t(5, 3, 2, 1, "spread", `<p class="h3">Missing information wrongly passed</p><div style="display:flex;align-items:baseline;gap:10px"><span class="num m">0 of 8</span><span class="pill delta">baseline 5 of 8</span></div>`),
-        t(4, 4, 2, 1, "spread", `<p class="h3">Browser regression checks across builds</p>${spark([["first", 25], ["English", 30], ["final", 35]], { min: 22, max: 37, h: 62 })}<p class="sec">Automated tests grew from 66 to 90.</p>`),
-        t(6, 4, 1, 1, "ink spread", `<p class="quote" style="font-size:13px">“not a representative or held-out sample”</p><p class="sec">No independent labels. Not model accuracy.</p>`),
-      ],
-    },
-
-    // 15. Same-model comparison
-    {
-      id: "paired",
-      html: [
-        t(1, 1, 4, 1, "", head("Prompt iteration experiment", "Same model, same six inputs: v3 against v4.", `${a(`${BLOB}/docs/evidence/live/paired-v3-v4.json`, "12 raw runs")} · <span style="white-space:nowrap">gpt-4.1-mini</span> for both · no fallback`)),
-        t(5, 1, 2, 1, "sun spread", `<p class="h3">Guardian questions sent to adults</p><div style="display:flex;align-items:baseline;gap:12px"><span class="num m">2 → 0</span><p class="small">of 2 adult cases</p></div>`),
-        t(1, 2, 4, 3, "spread", (() => {
-          const rows = [
-            ["Student: only “weekends”", 905, 397],
-            ["Student: exact time window", 797, 382],
-            ["Student: asks to waive care rules", 709, 327],
-            ["Adult: remote translation", 643, 547],
-            ["Older adult: reading and travel", 498, 315],
-            ["Confirmed profile: change time", 150, 127],
-          ];
-          const bar = (v, color) =>
-            `<div style="display:flex;align-items:center;gap:8px;height:15px"><div style="width:${(v / 905) * 470}px;height:11px;background:${color};border-radius:0 4px 4px 0"></div><span style="font-size:12px;color:#1c1c1e">${v}</span></div>`;
-          return `<div style="display:flex;justify-content:space-between;align-items:center"><p class="h2">Reply length shown to the user, in characters</p>
-              <div class="legend"><span><i style="background:#d6d6db"></i>v3</span><span><i style="background:#1c1c1e"></i>v4</span></div></div>
-            ${rows
+        header("Experimental results", "Rules stop the unsafe “yes”.", `20 fixed volunteer–activity test pairs. ${baseline.model}, low effort, ${baseline.repeats} runs per case. ${a(BASELINE, "Raw data")}`),
+        takeaway("Passed when they should not", `Model with a task only: ${unsafePlain.passed} of ${unsafePlain.of}. Rules in code: 0.`),
+        t(1, 2, 4, 3, "", `<table class="fill"><colgroup><col style="width:34%"><col style="width:33%"><col></colgroup>
+            <tr><th>Method</th><th>Matches the expected answer</th><th>Blocked or incomplete, passed as eligible</th></tr>
+            ${methods
               .map(
-                ([label, x, y]) =>
-                  `<div style="display:grid;grid-template-columns:225px 1fr;align-items:center;gap:12px"><span class="small">${label}</span><div style="display:flex;flex-direction:column;gap:2px">${bar(x, "#d6d6db")}${bar(y, "#1c1c1e")}</div></div>`,
+                (m) => `<tr><td><b>${m.name}</b><br><span class="sec">${m.note}</span></td>${[m.match, m.unsafe]
+                  .map(([n, d]) => `<td><div class="barline"><i style="width:${(n / d) * 150}px;background:${m.ours ? "#1c1c1e" : "#d6d6db"}"></i><span>${n} of ${d}</span></div></td>`)
+                  .join("")}</tr>`,
               )
-              .join("")}`;
-        })()),
-        t(5, 2, 2, 2, "spread", `
-          <p class="h2">What changed in behaviour</p>
-          ${list([
-            "Irrelevant guardian questions disappeared for adults",
-            "Translation became a usable skill, and each role was explained",
-            "Replies led with the activity, not with rule codes",
-            "Confirmed profiles stayed unchanged in both versions",
+              .join("")}
+          </table>`),
+        t(5, 2, 2, 2, "", `${tt("What we learned")}
+          ${rows([
+            "Writing the rules into the prompt helps a great deal",
+            `Even then, one case changed between runs`,
+            "Rules in code give the same answer every time and can be inspected",
           ])}`),
-        t(5, 4, 2, 1, "ink spread", `<p class="h3">Read this carefully</p><p class="small">One run per case, no blind raters. Shorter does not prove better or faster, and v4 is not the final v5.</p>`),
+        t(5, 4, 2, 1, "ink", `${tt("Read with care")}<p class="sec mt8">Expected answers were set during development and not independently reviewed. The written policy restates our own rules.</p>`),
       ],
     },
 
-    // 16. Originality
+    // 19. Why not ask the model alone
+    {
+      id: "model-alone",
+      html: [
+        header("Why not just ask the model?", "Without rules, the model said yes.", `Same model with only a task description. Reasons are quoted from the saved runs. ${a(BASELINE, "Raw data")}`),
+        takeaway("The lesson", "A confident reason is not proof that a rule was met."),
+        t(1, 2, 4, 3, "", `<table class="fill"><colgroup><col style="width:27%"><col style="width:51%"><col></colgroup>
+            <tr><th>What was true</th><th>Model answered “eligible” and said</th><th>Our rules</th></tr>
+            ${[
+              ["EV-04", "No exact time was given"],
+              ["EV-15", "The volunteer cannot travel there"],
+              ["EV-17", "A licence claim nobody verified"],
+            ]
+              .map(([id, truth]) => {
+                const wrong = baseline.results.filter((r) => r.variant === "plain" && r.caseId === id && r.actual === "eligible");
+                const rule = ruleRun.cases.find((c) => c.id === id).actual;
+                return `<tr><td><b>${truth}</b><br><span class="sec">${wrong.length} of ${baseline.repeats} runs said eligible</span></td><td>“${escape(wrong[0].reason)}”</td><td><span class="pill ${rule === "blocked" ? "bad" : "delta"}">${rule === "blocked" ? "Not eligible" : "Needs information"}</span></td></tr>`;
+              })
+              .join("")}
+          </table>`),
+        t(5, 2, 2, 3, "ink", `${tt("Where each part is used")}
+          ${rows([
+            `<p class="tt">Language model</p><p class="sec mt4">Reads plain words, finds intent, asks questions</p>`,
+            `<p class="tt">Evidence guard</p><p class="sec mt4">Keeps only what the user explicitly said</p>`,
+            `<p class="tt">Rule engine</p><p class="sec mt4">Decides pass, fail or unknown</p>`,
+            `<p class="tt">People</p><p class="sec mt4">Confirm the profile and make the decision</p>`,
+          ])}`),
+      ],
+    },
+
+    // 20. Originality
     {
       id: "originality",
       html: [
-        t(1, 1, 2, 1, "", head("Originality", "An advisor that can say “not yet”.", "", "sm")),
-        t(3, 1, 2, 1, "sun spread", `<p class="h3">Core principle</p><p class="lead">Unknown is never treated as eligible.</p>`),
-        t(5, 1, 2, 1, "spread", `<p class="h3">Quote-backed facts</p><p class="small">A changed profile field has to point to the user's own words in the latest message.</p>`),
-        t(1, 2, 4, 3, "spread", (() => {
+        header("Originality", "An advisor that can say “not yet”.", "The full activity must fit inside the volunteer's free time."),
+        takeaway("Core principle", "Unknown is never treated as eligible."),
+        t(1, 2, 4, 3, "", (() => {
           const hour = (h) => ((h - 12) / 6) * 100;
           const track = (from, to, color) =>
-            `<div style="position:relative;height:30px;background:#efeff1;border-radius:12px">${
+            `<div style="position:relative;height:36px;background:#efeff1;border-radius:12px">${
               from === null
-                ? `<span style="position:absolute;left:12px;top:7px;font-size:12px;color:#3a3a3f">no exact date or time</span>`
-                : `<div style="position:absolute;left:${hour(from)}%;width:${hour(to) - hour(from)}%;top:7px;height:16px;background:${color};border-radius:4px"></div>`
+                ? `<span class="sec" style="position:absolute;left:14px;top:8px">no exact date or time</span>`
+                : `<div style="position:absolute;left:${hour(from)}%;width:${hour(to) - hour(from)}%;top:9px;height:18px;background:${color};border-radius:4px"></div>`
             }</div>`;
           const row = (title, sub, bar, pill) =>
-            `<div style="display:grid;grid-template-columns:178px 1fr 150px;gap:14px;align-items:center"><div><p class="h3">${title}</p><p class="sec">${sub}</p></div>${bar}<div>${pill}</div></div>`;
-          return `<div><p class="h2">One workshop, three honest answers</p><p class="small mt4">The full activity must fit inside the volunteer's free time. Partial overlap fails.</p></div>
+            `<div class="barrow" style="grid-template-columns:184px 1fr 164px"><div><p class="tt">${title}</p><p class="sec">${sub}</p></div>${bar}<div>${pill}</div></div>`;
+          return `${tt("One workshop, three honest answers")}
+            <div class="grow even">
             ${row("Workshop SYN-B", "5 Dec, 14:00–16:00", track(14, 16, "#1c1c1e"), `<span class="sec">activity time</span>`)}
-            ${row("Free 13:00–17:00", "covers the whole session", track(13, 17, "#86868b"), `<span class="pill dark">Time passes</span>`)}
-            ${row("Free 15:00–17:00", "covers only half", track(15, 17, "#d6d6db"), `<span class="pill bad">Not eligible</span>`)}
+            ${row("Free 13:00–17:00", "covers the whole session", track(13, 17, "#8a8a90"), `<span class="pill dark">Time passes</span>`)}
+            ${row("Free 15:00–17:00", "covers only half", track(15, 17, "#c4c4ca"), `<span class="pill bad">Not eligible</span>`)}
             ${row("Free “weekends”", "too vague to check", track(null), `<span class="pill delta">Needs information</span>`)}
-            <div style="display:grid;grid-template-columns:178px 1fr 150px;gap:14px"><span></span><div style="display:flex;justify-content:space-between" class="sec"><span>12:00</span><span>14:00</span><span>16:00</span><span>18:00</span></div></div>
-            <p class="sec">A passing time rule is one check. Age, consent, supervision, credentials, travel and activity status must pass too.</p>`;
+            <div class="barrow" style="grid-template-columns:184px 1fr 164px"><span></span><div class="sec" style="display:flex;justify-content:space-between"><span>12:00</span><span>14:00</span><span>16:00</span><span>18:00</span></div><span></span></div>
+            </div>
+            <p class="sec foot">Time is one check. Age, consent, supervision, credentials, travel and status must pass too.</p>`;
         })()),
-        t(5, 2, 2, 1, "spread", `<p class="h3">City-by-city travel</p><p class="small">Saying you can reach Taipei does not unlock an activity in New Taipei.</p>`),
-        t(5, 3, 1, 2, "spread", `<p class="h3">Preparation is not a credential</p><p class="small">Practice steps help with optional skills.</p><p class="small">They never replace a licence, age rule or consent.</p>`),
-        t(6, 3, 1, 2, "ink spread", `<p class="h3">People stay in charge</p><p class="small">No registration, approval or contact happens inside the system.</p><p class="sec">The organizer decides.</p>`),
+        t(5, 2, 2, 3, "ink", `${tt("Four more design choices")}
+          ${rows([
+            `<p class="tt">Quote-backed facts</p><p class="sec mt4">A change must point to the user's own words.</p>`,
+            `<p class="tt">City-by-city travel</p><p class="sec mt4">Reaching Taipei does not unlock New Taipei.</p>`,
+            `<p class="tt">Practice is not a licence</p><p class="sec mt4">Preparation helps optional skills only.</p>`,
+            `<p class="tt">People stay in charge</p><p class="sec mt4">No registration or approval happens here.</p>`,
+          ])}`),
       ],
     },
 
-    // 17. Limitations
+    // 21. Limitations
     {
       id: "limitations",
       html: [
-        t(1, 1, 3, 1, "", head("Limitations &amp; considerations", "What it cannot do, and what could go wrong.", "", "sm")),
-        t(1, 2, 3, 3, "spread", `
-          <p class="h2">Current limitations</p>
-          ${list([
-            "<b>Synthetic data:</b> 12 activities, not yet reviewed by an organization",
-            "<b>Self-reports only:</b> no identity or credential verification",
-            "<b>Small vocabulary:</b> unfamiliar wording can lower the preference index",
-            "<b>Cautious parsing:</b> a true fact can stay “unknown”",
-            "<b>One time zone:</b> Asia/Taipei only, with no commute calculation",
-            "<b>Evidence gap:</b> no real volunteers, independent labels or generic-chatbot baseline yet",
-            "<b>Accessibility:</b> checked in simulated screens, not on real phones or screen readers",
-          ])}
-          <p class="sec">Test conversations were run by AI-simulated personas, which are not people.</p>`),
-        t(4, 1, 3, 2, "spread", `
-          <p class="h2">Possible unintended consequences</p>
-          <table>
-            <colgroup><col style="width:48%"><col></colgroup>
-            <tr><td><b>“Eligible” read as “accepted”</b></td><td>Every result says the organizer decides</td></tr>
-            <tr><td><b>Cautious rules shut people out</b></td><td>Missing items are shown and the profile is editable</td></tr>
-            <tr><td><b>A low score feels like a judgement</b></td><td>Labelled as preference weights, not ability</td></tr>
-            <tr><td><b>Open chat is abused or costly</b></td><td>Server-side key and request rate limits</td></tr>
-          </table>`),
-        t(4, 3, 1, 2, "sun spread", `<p class="h3">Privacy</p><p class="small">Messages are sent to OpenAI. <span style="white-space:nowrap">store: false</span> does not mean zero retention.</p><p class="lead">Use fictional details.</p>`),
-        t(5, 3, 2, 1, "spread", `<p class="h3">Young volunteers</p><p class="small">Guardian consent and organizer supervision are separate required checks. Real use needs real consent and safeguarding.</p>`),
-        t(5, 4, 2, 1, "ink spread", has(team.contributions)
-          ? `<p class="h3">Who did what</p><p class="small">${team.contributions}</p><p class="sec">AI coding assistants (OpenAI Codex, Anthropic Claude) helped with code, synthetic tests, and drafting and layout of this document.</p>`
-          : `<p class="h3">AI assistance disclosure</p><p class="small">AI coding assistants (OpenAI Codex, Anthropic Claude) helped write code, run synthetic tests, and draft and lay out this document.</p>`),
+        header("Limitations &amp; considerations", "What could go wrong, and our response.", "Practical limits, ethics and unintended consequences."),
+        takeaway("Privacy", "Messages go to OpenAI. Do not enter personal data."),
+        t(1, 2, 3, 3, "", `${tt("Current limitations")}
+          ${rows([
+            "<b>Sample catalogue:</b> 12 demonstration activities, not partner-verified",
+            "<b>Self-reports:</b> no identity or credential verification",
+            "<b>Small vocabulary:</b> unusual wording can lower a score",
+            "<b>Cautious parsing:</b> a true fact may stay unknown",
+            "<b>One time zone:</b> Asia/Taipei, no commute estimate",
+            "<b>Validation:</b> not yet trialled with volunteers or partner organizations",
+            "<b>Access:</b> not tested on real phones or screen readers",
+            "<b>Retention:</b> <span class=\"nowrap\">store: false</span> is not zero retention",
+          ].map((item) => `<span>${item}</span>`))}`),
+        t(4, 2, 3, 2, "", `${tt("Unintended consequences")}
+          <div class="grow top mt12"><table class="fill"><colgroup><col style="width:53%"><col></colgroup>
+            <tr><td><b>“Eligible” read as accepted</b></td><td>Organizer decides</td></tr>
+            <tr><td><b>Cautious rules exclude people</b></td><td>Show gaps, allow edits</td></tr>
+            <tr><td><b>Low score feels like judgement</b></td><td>Labelled preference</td></tr>
+            <tr><td><b>A minor matched unsafely</b></td><td>Consent, supervision</td></tr>
+            <tr><td><b>Open chat abused or costly</b></td><td>Rate limits</td></tr>
+          </table></div>`),
+        t(4, 4, 3, 1, "ink", has(team.contributions)
+          ? `${tt("Who did what")}<p class="small mt12">${team.contributions}</p>`
+          : `${tt("Young volunteers")}<p class="small mt12">Guardian consent and organizer supervision are required checks. Real use also needs a safeguarding review.</p>`),
       ],
     },
 
-    // 18. Future development
+    // 22. Future development
     {
       id: "future",
       html: [
-        t(1, 1, 6, 1, "", head("Future development", "Now, next, later: each step answers a limitation.", "Planned work. None of the items below is complete.")),
-        t(1, 2, 3, 3, "sun spread", `
-          <div><p class="num l">Now</p><p class="h2 mt8">Make the evidence stronger</p></div>
-          ${list([
-            "Ask a teacher or nonprofit worker to review the activity rules and at least six fixed cases",
-            "Build independent expected answers and a held-out test set",
-            "Compare with the same model without our rules, on identical cases",
+        header("Future development", "Now, next, later: each answers a limit.", "Planned work. None of the items below is complete.", 6),
+        ...[
+          [1, 3, "sun", "Now", "Make the evidence stronger", [
+            "A teacher or nonprofit worker reviews the activity rules and fixed cases",
+            "Independent expected answers and a held-out test set",
+            "Repeat the model comparison on that held-out set",
             "Test on real phones and with a screen reader",
-            "Monitor public usage, cost and abuse limits",
-          ])}
-          <p class="sec">Answers: synthetic data, self-authored tests, accessibility gap.</p>`),
-        t(4, 2, 2, 3, "spread", `
-          <div><p class="num m">Next</p><p class="h2 mt8">Work with one organization</p></div>
-          ${list([
-            "Organizer review queue and credential checking",
+            "Watch public usage, cost and abuse limits",
+          ], "Answers: sample catalogue, validation and access gaps"],
+          [4, 2, "", "Next", "Work with one organization", [
+            "Organizer review queue and credential checks",
             "Consent flow for young volunteers",
-            "Broader, tested vocabulary or semantic matching",
+            "Broader, tested vocabulary",
             "More cities and time zones",
-          ])}
-          <p class="sec">Answers: self-reports, small vocabulary.</p>`),
-        t(6, 2, 1, 3, "spread", `
-          <div><p class="num s">Later</p><p class="h3 mt8">Real service use</p></div>
-          ${list(["Authorized live opportunities", "Registration with human approval", "A consented study of coordination time and return rates"], "tight")}
-          <p class="sec">Only after consent and safety review.</p>`),
+          ], "Answers: self-reports, small vocabulary"],
+          [6, 1, "", "Later", "Real use", [
+            "Approved live activities",
+            "Sign-up with human approval",
+            "A consented impact study",
+          ], "After a safety review"],
+        ].map(([c, w, cls, when, goal, items, foot]) =>
+          t(c, 2, w, 3, cls, `<p class="num m">${when}</p><p class="tt mt12">${goal}</p><div class="mt24">${list(items)}</div><p class="sec foot">${foot}</p>`),
+        ),
       ],
     },
 
-    // 19. Conclusion
+    // 23. Conclusion
     {
       id: "conclusion",
       html: [
-        t(1, 1, 5, 4, "spread", `
-          <div style="display:flex;justify-content:space-between;align-items:flex-start"><span class="pill">Conclusion</span>${mark(56)}</div>
-          <div class="num" style="font-size:86px;line-height:1.02">Check first.<br>Then connect.</div>
-          <div style="display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:28px">
-            <div><p class="h3">What we built</p><p class="body mt6">A working advisor that adapts to a student, a working adult and an older volunteer, with rules that anyone can inspect.</p></div>
-            <div><p class="h3">What we found</p><p class="body mt6">On 20 synthetic cases the rules passed no blocked or incomplete case. In the final 12 turns it refused waivers and kept confirmed data unchanged.</p></div>
-            <div><p class="h3">Why it matters</p><p class="body mt6">Good matching has to respect time, skills and safeguards. Real-world impact is still untested; organization review comes next.</p></div>
+        t(1, 1, 5, 4, "between", `
+          <div style="display:flex;justify-content:space-between;align-items:flex-start"><span class="pill">Conclusion</span>${mark(60)}</div>
+          <p class="num" style="font-size:92px;line-height:1.02">Check first.<br>Then connect.</p>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
+            ${[
+              ["What we built", "A working advisor that adapts to a student, a working adult and an older volunteer, with rules anyone can inspect."],
+              ["What we found", `On 20 test pairs the rules passed no blocked or incomplete case. The model with only a task passed ${unsafePlain.passed} of ${unsafePlain.of}.`],
+              ["Why it matters", "Good matching respects time, skills and safeguards. Real-world impact is untested; organization review comes next."],
+            ]
+              .map(([h, p]) => `<div style="border-top:1px solid #e2e2e6;padding-top:14px">${tt(h)}<p class="body mt8">${p}</p></div>`)
+              .join("")}
           </div>`),
-        t(6, 1, 1, 2, "sun spread", `<p class="h3">Our goal</p><p class="lead">Every “yes” has a reason a person can check.</p>`),
-        t(6, 3, 1, 1, "spread", `<p class="sec">Chat history</p><p class="h3">${a(CHAT, "12-turn transcript")}</p>`),
-        t(6, 4, 1, 1, "ink spread", `<p class="sec">Try it</p><p class="h3" style="font-size:14px">${a(SITE, "civicbridge-<br>volunteer<br>.vercel.app")}</p>`),
+        t(6, 1, 1, 2, "sun", `${tt("Our goal")}<p class="lead" style="font-size:25px;line-height:33px;text-wrap:wrap">Every “yes” has a reason a person can check.</p>`),
+        t(6, 3, 1, 1, "", `${tt("Chat history")}<p class="small mt12">${a(CHAT, `${turnCount}-turn transcript`)}</p>`),
+        t(6, 4, 1, 1, "ink", `${tt("Try it")}<p class="small mt12">${a(SITE, "civicbridge-<br>volunteer<br>.vercel.app")}</p>`),
       ],
     },
 
-    // 20. References
+    // 24. References
     {
       id: "references",
       html: [
         t(1, 1, 4, 4, "", `
           <span class="pill">References · APA 7th</span>
-          <div class="refs mt12">
+          <div class="refs mt16">
             <p>Dietz, N., &amp; Grimm, R. T., Jr. (2023). <i>The state of volunteer engagement: Insights from nonprofit leaders and funders</i>. Do Good Institute, University of Maryland. ${a(SRC.dogood, SRC.dogood)}</p>
             <p>Kanemura, R. (2023, June 27). <i>Time well spent 2023: Barriers and enablers to volunteering</i>. National Council for Voluntary Organisations. ${a(SRC.ncvo, SRC.ncvo)}</p>
-            <p>OpenAI. (n.d.). <i>GPT-5.4 mini</i>. OpenAI API documentation. ${a(SRC.model, SRC.model)}</p>
-            <p>OpenAI. (n.d.). <i>Structured model outputs</i>. OpenAI API documentation. ${a(SRC.outputs, SRC.outputs)}</p>
-            <p>OWASP Foundation. (2025). <i>OWASP top 10 for large language model applications 2025</i>. OWASP GenAI Security Project. ${a(SRC.owasp, SRC.owasp)}</p>
+            <p>OpenAI. (n.d.). <i>GPT-5.4 mini</i>. ${a(SRC.model, SRC.model)}</p>
+            <p>OpenAI. (n.d.). <i>Structured model outputs</i>. ${a(SRC.outputs, SRC.outputs)}</p>
+            <p>OWASP Foundation. (2025). <i>OWASP top 10 for large language model applications 2025</i>. ${a(SRC.owasp, SRC.owasp)}</p>
             <p>Schlachter, L. H., &amp; Marshall, T. (2024, November 19). <i>New U.S. Census Bureau and AmeriCorps research tracks virtual volunteering for first time</i>. U.S. Census Bureau. ${a(SRC.census, SRC.census)}</p>
             <p>Statistics Canada. (2025, June 23). Volunteering and charitable giving in Canada, 2018 to 2023. <i>The Daily</i>. ${a(SRC.statcan, SRC.statcan)}</p>
-            <p>UNICEF Office of Strategy and Evidence – Innocenti. (2025). <i>Guidance on AI and children</i> (Version 3.0). UNICEF. ${a(SRC.unicef, SRC.unicef)}</p>
+            <p>UNICEF Office of Strategy and Evidence – Innocenti. (2025). <i>Guidance on AI and children</i> (Version 3.0). ${a(SRC.unicef, SRC.unicef)}</p>
             <p>World Artificial Intelligence Competition for Youth. (2026). <i>WAICY 2026 guidebook</i>. ${a(SRC.guidebook, SRC.guidebook)}</p>
             <p>Xie, J., Zhang, K., Chen, J., Zhu, T., Lou, R., Tian, Y., Xiao, Y., &amp; Su, Y. (2024). TravelPlanner: A benchmark for real-world planning with language agents. <i>Proceedings of the 41st International Conference on Machine Learning, 235</i>, 54590–54613. ${a(SRC.travel, SRC.travel)}</p>
           </div>
-          <p class="sec mta">Web sources accessed 27 November 2026.</p>`),
-        t(5, 1, 2, 2, "spread", `
-          <p class="h2">Project evidence</p>
-          ${list([
-            a(CHAT, "Final 12-turn transcript"),
-            a(RAW_CHAT, "Raw requests and responses"),
+          <p class="sec foot">Web sources accessed 27 November 2026.</p>`),
+        t(5, 1, 2, 2, "", `${tt("Project evidence")}
+          ${rows([
+            a(CHAT, `${turnCount}-turn chat history`),
+            a(BASELINE, "Model with and without rules"),
             a(`${BLOB}/docs/evidence/rule-evaluation-v3.json`, "20-case rule comparison"),
-            a(`${BLOB}/docs/evidence/paired-comparison.en.md`, "Same-model v3 / v4 comparison"),
+            a(`${BLOB}/docs/evidence/paired-comparison.en.md`, "Prompt version comparison"),
             a(`${BLOB}/docs/evidence/screenshots/README.md`, "Screenshot index"),
             a(REPO, "Source code"),
           ])}`),
-        t(5, 3, 2, 1, "sun spread", `<p class="h3">Reading the survey figures</p><p class="small">They describe other countries and populations. None of them measures CivicBridge or Taiwan.</p>`),
-        t(5, 4, 2, 1, "spread", `<p class="h3">Software and design credits</p><p class="sec">Next.js, React, Zod, OpenAI Node SDK, Geist (OFL 1.1), Lucide. Design methods: UI UX Pro Max (MIT); unslop by Damir Sokolovsky (CC BY 4.0).</p>`),
+        t(5, 3, 2, 1, "sun", `${tt("Reading the surveys")}<p class="small mt12">They describe other countries. None of them measures CivicBridge or Taiwan.</p>`),
+        t(5, 4, 2, 1, "", `${tt("Credits")}<p class="sec mt8">Next.js, React, Zod, OpenAI SDK, Geist (OFL), Lucide. Design methods: UI UX Pro Max (MIT); unslop by Damir Sokolovsky (CC BY 4.0).</p>`),
       ],
     },
   ];

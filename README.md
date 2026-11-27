@@ -53,7 +53,7 @@ pnpm start
 
 - 90 項單元／API mock／模型介接測試通過；含年齡、缺資格、時間部分重疊、注入、解析失敗、限額與確認資料保護。
 - 最終production build通過35項瀏覽器回歸，涵蓋中英文、320–1440px、確認摘要、全部blocked、錯誤重試、延遲回覆與活動dialog；另驗證匯出、重設與基本可及性。不是實機iPhone／螢幕閱讀器驗收。
-- 20 個事先固定的合成候選情境已實跑 B0 關鍵字／V3 規則對照，結果見 [原始 JSON](docs/evidence/rule-evaluation-v3.json)。標準答案尚未獨立人工審核，不能視為真實準確率或與通用 LLM 的比較。
+- 20 個事先固定的合成候選情境已實跑 B0 關鍵字／V3 規則對照，結果見 [原始 JSON](docs/evidence/rule-evaluation-v3.json)。同 20 題另以 gpt-5.4-mini 不經規則引擎各跑 3 次：只給任務描述 43/60（12/48 次把不符合或缺資料判為 eligible），附上文字版規則 58/60（0/48），見 [model-baseline.json](docs/evidence/model-baseline.json)。標準答案未經獨立人工審核，不能視為真實準確率。
 - 已保存真實三種角色對話、相同 gpt-4.1-mini 的 V3/V4 六題配對（12 次呼叫），以及最終 V5 的 12 輪瀏覽器對話。英文簡報 PDF 已產出；正式環境的模型驗收、活動人工校對、獨立使用者研究、團隊資料補齊與送件仍未完成。V4 為中途候選，不能當成最終 V5 對照。
 - 完整 Bento prompt 與霧灰／墨黑／向日葵黃配色：[設計系統](docs/design-system.md)。
 
@@ -65,11 +65,11 @@ pnpm start
 
 [公開展示網址](https://civicbridge-volunteer.vercel.app) · [建置、環境變數與驗收](docs/deployment.md)
 
-2026-11-27 唯讀檢查：13:00 左右 `/api/status` 的 `aiConfigured` 為 `false`；13:22（commit `f51dd79` 部署成功後）首頁回 HTTP 200，`aiConfigured` 與 `publicAiEnabled` 皆為 `true`。這只代表設定存在，公開站的實際 AI 回覆尚未驗收；送件前須以虛構角色實際對話確認。
+2026-11-27 檢查：13:00 左右 `aiConfigured` 為 `false`；13:22 起為 `true`。14:30 以瀏覽器程式在公開站完成 10 輪對話，10 次 `/api/chat` 皆回 HTTP 200，紀錄與截圖見 [walkthrough](docs/evidence/walkthrough/README.md)。尚未做實機手機與非開發者人工驗收。
 
 ## WAICY 英文簡報 PDF
 
-[docs/submission/LLM_High_CivicBridgeAI.pdf](docs/submission/LLM_High_CivicBridgeAI.pdf)（20 頁，依官方 LLM & AI Agent 賽道段落編排，主要背景數據為國外調查）。原始檔、重建指令與來源對照見 [design/waicy-deck](design/waicy-deck/README.md)：
+[docs/submission/LLM_High_CivicBridgeAI.pdf](docs/submission/LLM_High_CivicBridgeAI.pdf)（24 頁，依官方 LLM & AI Agent 賽道段落編排，含五步使用者操作流程與同模型對照實驗，主要背景數據為國外調查）。原始檔、重建指令與來源對照見 [design/waicy-deck](design/waicy-deck/README.md)：
 
 ```sh
 node design/waicy-deck/build.mjs --desktop

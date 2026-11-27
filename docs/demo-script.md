@@ -57,7 +57,7 @@
 6. 無key會顯示AI尚未啟用，傳送回503並保留輸入；這不是LLM Demo。現有本機key已實測，可實際追問；別人的checkout仍須自行配置。
 7. 對話匯出先本機人工檢查，勿把示範提示或browser mock當真實模型紀錄。
 
-英文簡報見 [submission](submission/LLM_High_CivicBridgeAI.pdf)，建議簡報段落使用第 1、2、3、5、6、7、14、17、19 頁；Bento風格見design-system.md。
+英文簡報見 [submission](submission/LLM_High_CivicBridgeAI.pdf)，建議簡報段落使用第 1、2、4、5、6、18、19、21、23 頁，Demo 依第 8–12 頁的五步操作；Bento風格見design-system.md。
 
 ## 本次可直接引用的素材
 
