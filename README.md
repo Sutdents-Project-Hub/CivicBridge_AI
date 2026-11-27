@@ -54,8 +54,8 @@ pnpm start
 - 90 項單元／API mock／模型介接測試通過；含年齡、缺資格、時間部分重疊、注入、解析失敗、限額與確認資料保護。
 - 最終production build通過35項瀏覽器回歸，涵蓋中英文、320–1440px、確認摘要、全部blocked、錯誤重試、延遲回覆與活動dialog；另驗證匯出、重設與基本可及性。不是實機iPhone／螢幕閱讀器驗收。
 - 20 個事先固定的合成候選情境已實跑 B0 關鍵字／V3 規則對照，結果見 [原始 JSON](docs/evidence/rule-evaluation-v3.json)。標準答案尚未獨立人工審核，不能視為真實準確率或與通用 LLM 的比較。
-- 已保存真實三種角色對話、相同 gpt-4.1-mini 的 V3/V4 六題配對（12 次呼叫），以及最終 V5 的 12 輪瀏覽器對話。正式環境的模型驗收、活動人工校對、獨立使用者研究、正式英文 PDF／簡報與送件仍未完成。V4 為中途候選，不能當成最終 V5 對照。
-- 本次只記錄簡報風格，沒有製作投影片。完整 Bento prompt 與霧灰／墨黑／向日葵黃配色：[設計系統](docs/design-system.md)。
+- 已保存真實三種角色對話、相同 gpt-4.1-mini 的 V3/V4 六題配對（12 次呼叫），以及最終 V5 的 12 輪瀏覽器對話。英文簡報 PDF 已產出；正式環境的模型驗收、活動人工校對、獨立使用者研究、團隊資料補齊與送件仍未完成。V4 為中途候選，不能當成最終 V5 對照。
+- 完整 Bento prompt 與霧灰／墨黑／向日葵黃配色：[設計系統](docs/design-system.md)。
 
 截圖可直接作為 PDF 素材：[英文截圖索引](docs/evidence/screenshots/README.md) · [12 輪真實對話](docs/evidence/final-chat.en.md) · [參賽就緒度自評](docs/waicy-readiness-review.md)。
 
@@ -64,6 +64,18 @@ pnpm start
 ## Vercel 正式環境
 
 [公開展示網址](https://civicbridge-volunteer.vercel.app) · [建置、環境變數與驗收](docs/deployment.md)
+
+2026-11-27 唯讀檢查：首頁與 `/api/status` 回 HTTP 200，但 `aiConfigured` 為 `false`，公開網站當時無法進行 AI 對話。送件前須在 Vercel 設定金鑰、重新部署並實際對話驗收。
+
+## WAICY 英文簡報 PDF
+
+[docs/submission/LLM_High_CivicBridgeAI.pdf](docs/submission/LLM_High_CivicBridgeAI.pdf)（20 頁，依官方 LLM & AI Agent 賽道段落編排，主要背景數據為國外調查）。原始檔、重建指令與來源對照見 [design/waicy-deck](design/waicy-deck/README.md)：
+
+```sh
+node design/waicy-deck/build.mjs --desktop
+```
+
+學生姓名、年級、指導者等尚未提供，封面保留「To be added」標籤。
 
 ## 專案與文件
 
@@ -77,7 +89,9 @@ web/
   scripts/         # 可重跑的合成規則對照
   tests/           # Domain／API mock tests
   package.json     # manifest 與 lockfile 直接位於 web/
+design/waicy-deck/ # WAICY 英文簡報原始檔與建置腳本
 docs/              # 需求、架構、資料、設計、實測與參賽文件
+  submission/      # 匯出的英文 PDF
 ```
 
 入口：[文件索引](docs/README.md) · [需求](docs/requirements.md) · [架構](docs/architecture.md) · [API 契約](docs/data-and-api-contracts.md) · [接手說明](docs/handoff-to-agents.md) · [Demo 操作](docs/demo-script.md)。

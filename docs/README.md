@@ -1,6 +1,6 @@
 # CivicBridge AI｜docs 文件導覽
 
-> 此目錄為規劃與驗收入口。2026-11-27 已完成本機產品、真實 OpenAI 對話與合成工程評估；尚未公開部署或正式送件。
+> 此目錄為規劃與驗收入口。2026-11-27 已完成本機產品、真實 OpenAI 對話、合成工程評估與英文簡報 PDF；已有 Vercel 展示網址，公開 AI 對話尚待驗收，尚未正式送件。
 
 ## 專案與工程
 
@@ -31,7 +31,8 @@
 | [waicy-rubric-and-submission.md](waicy-rubric-and-submission.md) | 官方分數、資料與交件檢查 |
 | [competition.md](competition.md) | 競賽展示摘要 |
 | [demo-script.md](demo-script.md) | 演示故事與英文問答 |
-| [waicy-submission-draft.en.md](waicy-submission-draft.en.md) | 英文 200 字摘要草稿與 PDF 大綱 |
+| [waicy-submission-draft.en.md](waicy-submission-draft.en.md) | 表單用英文摘要（200 字內）、送件欄位與 PDF 對照 |
+| [submission/LLM_High_CivicBridgeAI.pdf](submission/LLM_High_CivicBridgeAI.pdf) | 英文簡報 PDF（原始檔見 [design/waicy-deck](../design/waicy-deck/README.md)） |
 | [sources-and-licenses.md](sources-and-licenses.md) | WAICY 來源、資料／模型／授權登錄 |
 | [implementation-roadmap.md](implementation-roadmap.md) | M0～M5 開發順序與 DoD |
 | [handoff-to-agents.md](handoff-to-agents.md) | Codex／Claude Code 起手規範 |
@@ -45,7 +46,7 @@
 
 ## 現行入口（2026-11-27）
 
-- [網站與簡報視覺規範](design-system.md)：使用者原始Bento prompt，這次未製作簡報。
+- [網站與簡報視覺規範](design-system.md)：使用者原始Bento prompt與簡報套用方式。
 - [實測與未完成驗收](waicy-evidence-and-iteration.md)：單元、API mock、規則對照、瀏覽器與真實模型邊界。
 - [合成規則原始結果](evidence/rule-evaluation-v3.json)：20組事先固定案例，未獨立人工標註，無LLM呼叫。
 

@@ -10,6 +10,14 @@
 - 配置 `gpt-5.4` 備援：只在特定錯誤或模型輸出失敗多試一次，不因認證、配額或無效請求重送。本次 live 沒有觸發備援，備援流程僅以 mock 驗證。
 - AI 負責欄位理解、意圖與引用；硬資格由程式判定，主要回覆文字由伺服器依模型意圖與檢查結果組合。畫面標示 AI-assisted guidance，不把全部文字說成自由生成。
 
+## 2026-11-27 英文簡報與送件前檢查
+
+- 產出 [20 頁英文 PDF](submission/LLM_High_CivicBridgeAI.pdf)；原始檔與頁面來源對照見 [design/waicy-deck](../design/waicy-deck/README.md)。版面檢查 0 項問題，另逐頁人工看圖；PDF 內 23 個不重複連結在產出當下回 HTTP 200。
+- 補存 [prompt v2](evidence/live/prompt-advisor-v2.txt)（取自 commit 8fbae8d）與 [prompt v4](evidence/live/prompt-advisor-v4.txt)（取自 10 筆 provider capture 的 instructions），與既有 v3、v5 組成完整版本序列。
+- `pnpm test` 同日重跑 90/90。高中生確認檔案以 rules v3 重算：eligible 2（SYN-B 40、SYN-F 0）、needs_info 1（SYN-I）、blocked 9；沒有模型呼叫。
+- 公開站唯讀檢查：首頁、`/api/status`、`/api/opportunities` 回 200；`aiConfigured:false`、`publicAiEnabled:true`。沒有對公開站送出聊天請求。
+- 本次沒有新增 OpenAI 呼叫，上列 57 次紀錄不變。
+
 ## 可直接用於 PDF 的資料
 
 - [真實操作截圖與英文圖說](evidence/screenshots/README.md)
@@ -58,4 +66,4 @@ V3與V4使用相同gpt-4.1-mini、同六個保存的輸入、固定合成資料�
 - 最新原文的硬條件解析保守，未支援句型應保留unknown並讓本人核對；只支援Asia/Taipei，沒有推算模糊週末日期或通勤路線。
 - 活動均synthetic/unreviewed；沒有真實訪談、組織資格查驗、報名、錄取、聯繫或服務成效。
 - provider capture僅本機明確開啟，用於合成資料；正式環境停用。store:false不承諾零供應商保留，沒有查核實際帳單。
-- 公開作品／唯讀連結、活動人工校對、獨立使用者驗證、學生實際分工、正式英文PDF／簡報與送件仍未完成。GitHub push不等於部署或競賽接受。
+- 公開網站 AI 對話驗收、活動人工校對、獨立使用者驗證、學生實際分工、學生本人執行的對話紀錄與送件仍未完成。GitHub push不等於部署驗收或競賽接受。

@@ -26,7 +26,19 @@
 
 官方評分規準：https://www.waicy.org/rubrics/ 。前兩項各 25 分是官方配分；其他對應欄為團隊規劃，不是評審保證給分。
 
-## 3. 正式資料（依上傳研究指南整理）
+## 3. 官方 Guidebook 核對（2026-11-27）
+
+來源：[WAICY 2026 Guidebook](https://waicy-cdn.wholeren.cn/wp-content/uploads/2026/10/WAICY-2026-Guidebook-2.pdf)（2026-10-07 版），LLM & AI Agent Track 章節。
+
+- 繳交一份英文競賽用 PDF，內容須含：Specific AI service、至少三種使用者（身分、需求、AI 應考慮因素）、Motivation、Chat history 連結（你們與**最終版**助理至少 10 則往返訊息）、可直接操作的 Chatbot 連結、迭代流程（Idea → Advisor Design → Testing → Error Analysis → Improvement）、Limitation、Future Development、Conclusion、Reference（APA／MLA 等格式）。
+- Google Drive 資料夾 `LLM_<Elementary|Middle|High>_ProjectName`，內含同名 PDF；本案暫用 `LLM_High_CivicBridgeAI`，組別待學生確認。權限須讓評審可讀。
+- 隊伍 1–5 人，Guidebook 寫「under the age of 18」；官網另寫 6–18 歲，若有 18 歲成員須詢問主辦。
+- 截止 2026-11-29 17:00 ET（台灣 11/30 06:00）。入選隊伍：3 分鐘簡報、3 分鐘 Demo、4 分鐘問答；競賽語言英文。
+- 表單（[submission](https://www.waicy.org/2026-submission/)）：國家、賽道、作品名、參加方式、200 英文字內簡介、聯絡電話與 Email、成員姓名與年級（Email 選填）、指導者（選填）、組別、Drive 連結。
+
+**對話紀錄風險：** 目前保存的 12 輪由 AI 工程助理以虛構角色在本機操作。Guidebook 要求的是參賽者與最終版助理的對話；建議學生本人在公開網站重做至少 10 輪，再更新連結與簡報第 10 頁。
+
+## 3.1 早期整理（依上傳研究指南）
 
 - 第 4 賽道正式提交：**一份英文 PDF**；包含 AI 服務說明、至少三種使用者輪廓與個人化、開發動機、可操作 AI 助理連結、最終版真實 Chat History 連結、Prompt 及實驗迭代、限制／倫理、未來發展、結論與參考資料。
 - 研究指南整理的 Chat History：至少 10 則交換訊息；為避免定義歧義，團隊目標至少 10 輪完整問答，約 20 則訊息，並確保真的是最終模型產生。
@@ -36,7 +48,11 @@
 - 如果是經地方正式 organizer 報名的團隊，依官網表單說明向 organizer 核對是否免自行提交。
 - 官方年齡頁面寫 6–18 歲；若資格有爭議（例如學生滿 18），應詢問主辦，不自行下判斷。
 
-## 4. 建議英文 PDF（約 10–12 頁；不是官方頁數要求）
+## 4. 英文 PDF 現況與早期大綱
+
+現行成品為 [20 頁 PDF](submission/LLM_High_CivicBridgeAI.pdf)（官方未限制頁數）。下表是製作前的規劃大綱。
+
+### 早期大綱
 
 | 頁面 | 建議內容 |
 |---|---|

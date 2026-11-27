@@ -218,4 +218,4 @@ Licensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei
 
 Reported age is below the minimum. Dates differ or availability does not cover the full activity. Partial overlap fails.
 
-The browser sends the last 16 messages as bounded model context; this file preserves the entire 12-turn test. Profile edits are explicit UI events, not silent model changes. Public hosting and read-only access remain unverified.
+The browser sends the last 16 messages as bounded model context; this file preserves the entire 12-turn test. Profile edits are explicit UI events, not silent model changes. Read-only copy: this file in the public GitHub repository (link returned HTTP 200 on 27 November 2026). The conversation was recorded through a local run; AI availability on the hosted site is checked separately.

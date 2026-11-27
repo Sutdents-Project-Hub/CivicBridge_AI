@@ -1,6 +1,6 @@
 # WAICY Demo 與英文答辯準備（草案）
 
-> 目前已實作本機UI、規則與真實OpenAI對話，12輪紀錄及截圖已存evidence/；尚未錄製影片或公開部署。時間長度需以最後官方決賽通知為準。
+> 目前已實作本機UI、規則與真實OpenAI對話，12輪紀錄及截圖已存evidence/；已有 Vercel 展示網址（公開 AI 對話尚待驗收），尚未錄製影片。官方 Guidebook 寫明入選隊伍為 3 分鐘簡報、3 分鐘 Demo、4 分鐘問答，仍以最後決賽通知為準；可用 [英文簡報](submission/LLM_High_CivicBridgeAI.pdf) 挑頁講解。
 
 ## Demo 前置資料
 
@@ -57,7 +57,7 @@
 6. 無key會顯示AI尚未啟用，傳送回503並保留輸入；這不是LLM Demo。現有本機key已實測，可實際追問；別人的checkout仍須自行配置。
 7. 對話匯出先本機人工檢查，勿把示範提示或browser mock當真實模型紀錄。
 
-簡報尚未製作，完整Bento風格見design-system.md。
+英文簡報見 [submission](submission/LLM_High_CivicBridgeAI.pdf)，建議簡報段落使用第 1、2、3、5、6、7、14、17、19 頁；Bento風格見design-system.md。
 
 ## 本次可直接引用的素材
 

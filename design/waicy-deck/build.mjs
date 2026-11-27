@@ -1,0 +1,161 @@
+// Builds the WAICY submission PDF from slides.mjs and checks the Bento layout rules.
+//   node design/waicy-deck/build.mjs                 -> docs/submission/LLM_High_CivicBridgeAI.pdf (public team.json only)
+//   node design/waicy-deck/build.mjs --desktop       -> also ~/Desktop copy, merged with team.local.json
+//   node design/waicy-deck/build.mjs --shots <dir>   -> also one PNG per slide for visual review
+import { createRequire } from "node:module";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { slides } from "./slides.mjs";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = resolve(here, "../..");
+const require = createRequire(join(root, "web/package.json"));
+const { chromium } = require("@playwright/test");
+
+const args = process.argv.slice(2);
+const shotsDir = args.includes("--shots") ? resolve(args[args.indexOf("--shots") + 1]) : null;
+const PDF_NAME = "LLM_High_CivicBridgeAI.pdf";
+
+// Static weights embed as TrueType in the PDF; the variable font would become Type 3 outlines.
+const fontDir = join(root, "web/node_modules/geist/dist/fonts/geist-sans");
+const fontFaces = [
+  ["Regular", 400, "normal"],
+  ["Medium", 500, "normal"],
+  ["SemiBold", 600, "normal"],
+  ["Bold", 700, "normal"],
+  ["Italic", 400, "italic"],
+]
+  .map(([file, weight, style]) => {
+    const data = readFileSync(join(fontDir, `Geist-${file}.ttf`)).toString("base64");
+    return `@font-face{font-family:"Geist";src:url(data:font/ttf;base64,${data}) format("truetype");font-weight:${weight};font-style:${style}}`;
+  })
+  .join("\n");
+const css = readFileSync(join(here, "deck.css"), "utf8");
+const shot = (name) =>
+  `data:image/png;base64,${readFileSync(join(root, "docs/evidence/screenshots", name)).toString("base64")}`;
+const readJson = (file) => (existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {});
+const publicTeam = readJson(join(here, "team.json"));
+const localTeam = readJson(join(here, "team.local.json"));
+
+function render(team) {
+  const pages = slides({ team, shot });
+  const body = pages
+    .map((s, i) => `<section class="slide" id="${s.id}" aria-label="Slide ${i + 1}">${s.html.join("\n")}</section>`)
+    .join("\n");
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>CivicBridge AI · WAICY 2026 LLM &amp; AI Agent Track</title>
+<style>${fontFaces}
+${css}</style></head><body>${body}</body></html>`;
+}
+
+/** Runs in the page: returns every violation of the grid and Bento rules. */
+function audit() {
+  const issues = [];
+  const allowedHero = ["3x2", "3x3", "4x3", "4x4"];
+  for (const [index, slide] of [...document.querySelectorAll(".slide")].entries()) {
+    const where = `slide ${index + 1} (${slide.id})`;
+    const tiles = [...slide.querySelectorAll(":scope > .tile")];
+    const cells = new Map();
+    for (const tile of tiles) {
+      const [c, r, w, h] = ["c", "r", "w", "h"].map((k) => Number(tile.dataset[k]));
+      for (let x = c; x < c + w; x++)
+        for (let y = r; y < r + h; y++) {
+          const key = `${x},${y}`;
+          if (cells.has(key) || x > 6 || y > 4) issues.push(`${where}: grid overlap or overflow at ${key}`);
+          cells.set(key, true);
+        }
+    }
+    if (cells.size !== 24) issues.push(`${where}: grid covers ${cells.size}/24 cells`);
+    const sun = tiles.filter((t) => t.classList.contains("sun")).length;
+    const ink = tiles.filter((t) => t.classList.contains("ink")).length;
+    if (sun !== 1) issues.push(`${where}: ${sun} sunflower tiles`);
+    if (ink > 1) issues.push(`${where}: ${ink} ink tiles`);
+    // The closing slide uses the theme's 5x4 call-to-action tile.
+    const sizes = tiles.map((t) => `${t.dataset.w}x${t.dataset.h}`);
+    if (!sizes.some((s) => allowedHero.includes(s) || s === "5x4")) issues.push(`${where}: no hero tile (${sizes})`);
+
+    for (const [i, tile] of tiles.entries()) {
+      const box = tile.getBoundingClientRect();
+      const style = getComputedStyle(tile);
+      const inner = {
+        top: box.top + parseFloat(style.paddingTop) - 0.5,
+        left: box.left + parseFloat(style.paddingLeft) - 0.5,
+        right: box.right - parseFloat(style.paddingRight) + 0.5,
+        bottom: box.bottom - parseFloat(style.paddingBottom) + 0.5,
+      };
+      let worst = 0;
+      let culprit = "";
+      const note = (value, el, kind) => {
+        if (value > worst) {
+          worst = value;
+          culprit = `${kind} ${el.tagName.toLowerCase()}.${el.getAttribute("class") ?? ""} "${el.textContent.trim().slice(0, 40)}"`;
+        }
+      };
+      for (const el of tile.querySelectorAll("*")) {
+        if (el.closest("svg") && el.tagName.toLowerCase() !== "svg") continue;
+        const b = el.getBoundingClientRect();
+        if (!b.width && !b.height) continue;
+        note(Math.max(b.bottom - inner.bottom, b.right - inner.right, inner.top - b.top, inner.left - b.left), el, "bounds");
+        // Tight display numerals report glyph overhang as scroll height, so they are checked by bounds only.
+        const own = getComputedStyle(el);
+        const tight = parseFloat(own.lineHeight) < parseFloat(own.fontSize) * 1.1;
+        const clipped = el.scrollHeight - el.clientHeight;
+        if (!tight && el.clientHeight && clipped > 2 && own.display !== "inline" && !el.querySelector(".num"))
+          note(clipped, el, "clipped");
+      }
+      if (worst > 1) issues.push(`${where}: tile ${i + 1} (${tile.dataset.w}x${tile.dataset.h} at ${tile.dataset.c},${tile.dataset.r}) content exceeds its box by ${Math.round(worst)}px (${culprit})`);
+      // Flex children that were squeezed on top of each other.
+      const kids = [...tile.children].map((k) => k.getBoundingClientRect());
+      for (let k = 1; k < kids.length; k++)
+        if (style.flexDirection === "column" && kids[k].top < kids[k - 1].bottom - 1 && kids[k].height)
+          issues.push(`${where}: tile ${i + 1} blocks ${k} and ${k + 1} overlap`);
+    }
+
+    const walker = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!node.textContent.trim()) continue;
+      const el = node.parentElement;
+      let size = parseFloat(getComputedStyle(el).fontSize);
+      const svg = el.closest("svg");
+      if (svg) size *= svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+      if (size < 11.9) issues.push(`${where}: ${size.toFixed(1)}px text "${node.textContent.trim().slice(0, 40)}"`);
+    }
+  }
+  for (const img of document.images) if (!img.complete || !img.naturalWidth) issues.push(`broken image ${img.alt}`);
+  return issues;
+}
+
+const browser = await chromium.launch({ channel: "chrome" }).catch(() => chromium.launch());
+const buildDir = join(here, "output");
+mkdirSync(buildDir, { recursive: true });
+let failed = false;
+
+async function build(team, target, name) {
+  const html = join(buildDir, `${name}.html`);
+  writeFileSync(html, render(team));
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  await page.goto(pathToFileURL(html).href, { waitUntil: "load" });
+  await page.evaluate(() => document.fonts.ready);
+  const fontOk = await page.evaluate(() => document.fonts.check('600 20px "Geist"'));
+  const issues = await page.evaluate(audit);
+  if (!fontOk) issues.push("Geist font did not load");
+  const count = await page.locator(".slide").count();
+  if (shotsDir && name === "deck") {
+    mkdirSync(shotsDir, { recursive: true });
+    for (let i = 0; i < count; i++)
+      await page.locator(".slide").nth(i).screenshot({ path: join(shotsDir, `slide-${String(i + 1).padStart(2, "0")}.png`) });
+  }
+  mkdirSync(dirname(target), { recursive: true });
+  await page.pdf({ path: target, width: "1280px", height: "720px", printBackground: true, preferCSSPageSize: true });
+  await page.close();
+  console.log(`${target}\n  ${count} slides, ${(statSync(target).size / 1024).toFixed(0)} KB, ${issues.length} layout issue(s)`);
+  for (const issue of issues) console.log(`  - ${issue}`);
+  if (issues.length) failed = true;
+}
+
+await build(publicTeam, join(root, "docs/submission", PDF_NAME), "deck");
+if (args.includes("--desktop"))
+  await build({ ...publicTeam, ...localTeam }, join(homedir(), "Desktop", PDF_NAME), "deck-desktop");
+await browser.close();
+process.exitCode = failed ? 1 : 0;

@@ -48,6 +48,22 @@
 4. 社群觀點只能作背景，不應拿來當正式實驗效果的證據。
 5. LICENSE 由作品作者與學校／比賽／素材條款共同核對後再選；**目前未選定開源授權**。
 
+## 2026-11-27 英文簡報引用的國外研究與指引
+
+皆於 2026-11-27 讀取原始頁面或原始 PDF 後引用。
+
+| ID | 來源 | 簡報用到的內容 | 限制 |
+|---|---|---|---|
+| R01 | Dietz & Grimm (2023), [The State of Volunteer Engagement](https://dgi.umd.edu/sites/default/files/2026-08/The%20State%20of%20Volunteer%20Engagement%20ADA.docx.pdf), Do Good Institute | 46.8% CEO 認為招募志工是大問題（2003 年 29%）；技能 35.4%（2019 年 18%）；1,210 位領導者 | 美國；2003／2019 調查對象不限 CEO |
+| R02 | Kanemura (2023), [NCVO Time Well Spent 2023 §7](https://www.ncvo.org.uk/news-and-insights/news-index/time-well-spent-2023/volunteering-barriers-enablers/) | 看過但未參與者：時間 21%、無相符機會 14%、彈性不足 14%；樣本 7,006 | 大不列顛 |
+| R03 | Schlachter & Marshall (2024), [U.S. Census／AmeriCorps](https://www.census.gov/library/stories/2024/11/civic-engagement-and-volunteerism.html) | 正式志願服務率 23.2%（2021）、28.3%（2023）；2019 推算 30.0% | 美國 16 歲以上 |
+| R04 | [Statistics Canada, 2025-06-23](https://www150.statcan.gc.ca/n1/daily-quotidien/250623/dq250623b-eng.htm) | 正式志願服務率 41%（2018）→32%（2023） | 加拿大 15 歲以上、10 省 |
+| R05 | Xie et al. (2024), [TravelPlanner, PMLR 235](https://proceedings.mlr.press/v235/xie24j.html) | GPT-4 成功率 0.6% | 旅行規劃 benchmark |
+| R06 | [OWASP Top 10 for LLM Applications 2025](https://genai.owasp.org/llm-top-10/) | LLM01、LLM06、LLM09 名稱 | 設計回應不是安全認證 |
+| R07 | [UNICEF Guidance on AI and children v3.0](https://www.unicef.org/innocenti/reports/policy-guidance-ai-children) (2025) | 兒童安全、資料與隱私要求 | 僅讀網頁摘要，未讀完整 PDF |
+
+AmeriCorps 與 UNV／ILO 原站拒絕自動讀取，因此簡報不引用其頁面獨有的數字（含全球志願服務估計）。
+
 ## 來源待補工作
 
 - [ ] 調查志工參與障礙的同行評審或政府／學術實證文獻。
