@@ -1,15 +1,15 @@
 # WAICY 2026 LLM & AI Agent 英文簡報（正式 PDF 原始檔）
 
-成品：[docs/submission/LLM_High_CivicBridgeAI.pdf](../../docs/submission/LLM_High_CivicBridgeAI.pdf)，24 頁、16:9、英文、可點擊連結。版面依 [設計系統](../../docs/design-system.md) 的 Bento 原始 prompt。
+成品有兩份：[公開版](../../docs/submission/LLM_High_CivicBridgeAI.pdf) 27 頁；`--desktop` 匯出的**送件版** 28 頁（多封面成員與團隊分工頁）。16:9、英文、可點擊連結。版面依 [設計系統](../../docs/design-system.md) 的 Bento 原始 prompt。
 
 ## 重新產生
 
-需要先在 `web/` 執行 `pnpm install --frozen-lockfile`（取得 Playwright 與 Geist），並安裝 Google Chrome。於 repository 根目錄執行：
+需要先在 `web/` 執行 `pnpm install --frozen-lockfile`（取得 Playwright、tsx 與 Geist），並安裝 Google Chrome。於 repository 根目錄執行：
 
 ```sh
 node design/waicy-deck/build.mjs              # 更新 docs/submission/ 的公開版 PDF
 node design/waicy-deck/build.mjs --desktop    # 另存一份到 ~/Desktop
-node design/waicy-deck/build.mjs --shots /tmp/slides   # 逐頁 PNG 供人工檢視
+node design/waicy-deck/build.mjs --shots <目錄>   # 逐頁 PNG 供人工檢視（加 --desktop 時輸出送件版畫面）
 ```
 
 建置會自動檢查：6×4 網格剛好填滿、每頁只有一塊向日葵黃、最多一塊墨黑、有主磚、文字不小於 14px、內容未超出磚塊、字體與圖片載入。任一項不符會列出頁碼並以失敗碼結束。這些是版面檢查；對齊、留白與內容正確性仍要逐頁看圖並對照來源。
@@ -28,10 +28,12 @@ node design/waicy-deck/build.mjs --shots /tmp/slides   # 逐頁 PNG 供人工檢
 
 ## 學生與團隊資料
 
-- `team.json`：進 Git 的公開版欄位，預設全空。空白時封面顯示「To be added」標籤。
-- `team.local.json`：選填、已被 `.gitignore` 忽略，欄位相同；只套用到 `--desktop` 匯出的版本。
-- Repository 是公開的。姓名、學校等資料要放進公開版之前，需先取得本人（未成年者含監護人）同意。
-- `inspiration` 會取代第 3 頁的設計動機文字；`contributions` 會出現在第 21 頁（請控制在兩行內）。不可代學生編寫。
+- `team.json`：進 Git 的公開版欄位，只放隊名；`members` 保持空陣列，公開版因此沒有團隊頁。
+- `team.local.json`：已被 `.gitignore` 忽略，只套用到 `--desktop` 版本。`members` 恰好兩筆時才出現封面成員卡與團隊頁，每筆欄位為 `name`、`grade`、`role`、`photo`（相對本資料夾）、`covers`（4 項）。
+- 照片原檔與裁切結果放在 `private/`（Git 忽略）。重裁：`swift design/waicy-deck/portraits.swift <原檔> <輸出.jpg> ...`。
+- Repository 是公開的。姓名、照片、Email、學校、電話不得進 Git；送件版不放 Email、學校、隊號與電話（使用者指示）。
+- 團隊頁寫的是簡報、Demo 與問答的**負責範圍**，不是「誰寫了哪段程式」；學生須能解說自己的部分。沒有發生過的貢獻不可寫入。
+- `inspiration`（選填）會取代第 4 頁的設計動機文字，不可代學生編寫。
 
 ## 檔案
 
@@ -41,28 +43,39 @@ node design/waicy-deck/build.mjs --shots /tmp/slides   # 逐頁 PNG 供人工檢
 | `deck.css` | Bento 版面與字級 |
 | `build.mjs` | 產生 HTML、版面檢查、輸出 PDF |
 | `session.mjs` | 把網站匯出的對話轉成逐字稿與簡報資料 |
+| `catalogue.mts` | 建置時讀取 app 的英文活動目錄（第 6 頁） |
+| `portraits.swift` | 以臉部定位把成員照片裁成一致版面並移除中繼資料（macOS） |
+| `qr.swift`、`qr-site.svg` | 公開網站 QR code 的產生器（含解碼驗證）與成品 |
 | `capture.mjs`、`recapture-profile.mjs` | 操作公開站並產生截圖（`capture.mjs` 會呼叫模型；已有紀錄時拒絕覆寫） |
 | `output/` | 暫存 HTML（Git 忽略） |
 
 ## 頁面與證據對照
 
+第 1–26 頁兩版相同；第 27 頁團隊頁只在送件版，公開版的 References 是第 27 頁。
+
 | 頁 | 段落 | 主要來源 |
 |---:|---|---|
-| 1 | 封面與連結 | README、部署文件 |
-| 2 | Motivation | Do Good Institute 2023、NCVO 2023、U.S. Census／AmeriCorps 2024、Statistics Canada 2025 |
-| 3 | Problem statement | project-overview.md、TravelPlanner 2024、OWASP 2025、UNICEF 2025 |
-| 4–5 | Service、Advisor design | web/lib、walkthrough 第 1 輪、prompt v5 |
-| 6 | Users 與追問原文 | requirements.md、persona-conversations.json、user-testing-final.json |
-| 7 | Personalisation | persona-conversations.json；高中生以 rules v3 重算（eligible 2、needs_info 1、blocked 9）；截圖 14 |
-| 8–12 | 使用者操作五步 | walkthrough/ 的公開站截圖與紀錄 |
-| 13 | Chat history／chatbot | walkthrough/session.json，或隊伍匯出的 team-session/ |
-| 14 | 迭代流程與數量 | waicy-evidence-and-iteration.md、browser-check-v1／v3.json、model-baseline.json |
-| 15 | Prompt | live/prompt-advisor-v2.txt 至 v5.txt（字數以空白分詞） |
-| 16 | v3／v4 原文與六題摘要 | live/paired-v3-v4.json（建置時讀檔）、paired-comparison.en.md |
-| 17 | 錯誤分析 | user-testing-initial／final、inspector-review.md |
-| 18–19 | 對照實驗 | model-baseline.json、rule-evaluation-v3.json（建置時讀檔） |
-| 20–23 | 原創性、限制、未來、結論 | decisions／research-ethics／security 文件；未來事項皆為規劃 |
-| 24 | References | sources-and-licenses.md |
+| 1 | 封面、成員（送件版）與連結 | README、部署文件、team.local.json |
+| 2 | 一頁總覽、QR、跳頁 | 其他頁面摘要；數字同第 21 頁 |
+| 3 | Motivation | Do Good Institute 2023、NCVO 2023、U.S. Census／AmeriCorps 2024、Statistics Canada 2025 |
+| 4 | Problem statement | project-overview.md、TravelPlanner 2024、OWASP 2025、UNICEF 2025 |
+| 5 | Specific AI service | web/lib、walkthrough 第 1 輪 |
+| 6 | 活動目錄與七種硬性檢查 | web/data/opportunities.ts（建置時讀取）、web/lib/domain/matching.ts |
+| 7–8 | Advisor design、系統 prompt 與第 1 輪結果 | web/lib/server/chat.ts、prompt v5（建置時比對引句）、walkthrough/raw.json |
+| 9 | Users 與追問原文 | requirements.md、persona-conversations.json、user-testing-final.json |
+| 10 | Personalisation | persona-conversations.json；高中生以 rules v3 重算（eligible 2、needs_info 1、blocked 9）；截圖 14 |
+| 11–15 | 使用者操作五步 | walkthrough/ 的公開站截圖與紀錄 |
+| 16 | Chat history／chatbot | walkthrough/session.json，或隊伍匯出的 team-session/ |
+| 17 | 迭代流程與數量 | waicy-evidence-and-iteration.md、browser-check-v1／v3.json、model-baseline.json |
+| 18 | Prompt 修訂 | live/prompt-advisor-v2.txt 至 v5.txt（字數以空白分詞）、profile-evidence.ts |
+| 19 | v3／v4 原文與六題摘要 | live/paired-v3-v4.json（建置時讀檔）、paired-comparison.en.md |
+| 20 | 錯誤分析 | user-testing-initial／final、inspector-review.md |
+| 21–22 | 對照實驗 | model-baseline.json、rule-evaluation-v3.json（建置時讀檔） |
+| 23–26 | 原創性、限制、未來、結論 | decisions／research-ethics／security 文件、web/lib/domain/schema.ts（無姓名與性別欄位）；未來事項皆為規劃 |
+| 27 | 團隊與分工（送件版） | team.local.json |
+| 28 | References | sources-and-licenses.md |
+
+模型只回傳資料（資料草稿、要追問的欄位、意圖、活動與規則 ID）；使用者看到的回覆全部由伺服器以固定文字組成（chat.ts）。改寫頁面時不可寫成模型自行撰寫問題或回覆。
 
 ## 引用數字時的限制
 

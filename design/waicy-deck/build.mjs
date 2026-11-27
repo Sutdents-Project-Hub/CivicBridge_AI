@@ -1,7 +1,8 @@
 // Builds the WAICY submission PDF from slides.mjs and checks the Bento layout rules.
 //   node design/waicy-deck/build.mjs                 -> docs/submission/LLM_High_CivicBridgeAI.pdf (public team.json only)
 //   node design/waicy-deck/build.mjs --desktop       -> also ~/Desktop copy, merged with team.local.json
-//   node design/waicy-deck/build.mjs --shots <dir>   -> also one PNG per slide for visual review
+//   node design/waicy-deck/build.mjs --shots <dir>   -> also one PNG per slide (of the Desktop version with --desktop)
+import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -19,21 +20,30 @@ const shotsDir = args.includes("--shots") ? resolve(args[args.indexOf("--shots")
 const PDF_NAME = "LLM_High_CivicBridgeAI.pdf";
 
 // Static weights embed as TrueType in the PDF; the variable font would become Type 3 outlines.
-const fontDir = join(root, "web/node_modules/geist/dist/fonts/geist-sans");
+const fontDir = join(root, "web/node_modules/geist/dist/fonts");
 const fontFaces = [
-  ["Regular", 400, "normal"],
-  ["Medium", 500, "normal"],
-  ["SemiBold", 600, "normal"],
-  ["Bold", 700, "normal"],
-  ["Italic", 400, "italic"],
+  ["Geist", "geist-sans/Geist-Regular", 400, "normal"],
+  ["Geist", "geist-sans/Geist-Medium", 500, "normal"],
+  ["Geist", "geist-sans/Geist-SemiBold", 600, "normal"],
+  ["Geist", "geist-sans/Geist-Bold", 700, "normal"],
+  ["Geist", "geist-sans/Geist-Italic", 400, "italic"],
+  ["Geist Mono", "geist-mono/GeistMono-Regular", 400, "normal"],
+  ["Geist Mono", "geist-mono/GeistMono-SemiBold", 600, "normal"],
 ]
-  .map(([file, weight, style]) => {
-    const data = readFileSync(join(fontDir, `Geist-${file}.ttf`)).toString("base64");
-    return `@font-face{font-family:"Geist";src:url(data:font/ttf;base64,${data}) format("truetype");font-weight:${weight};font-style:${style}}`;
+  .map(([family, file, weight, style]) => {
+    const data = readFileSync(join(fontDir, `${file}.ttf`)).toString("base64");
+    return `@font-face{font-family:"${family}";src:url(data:font/ttf;base64,${data}) format("truetype");font-weight:${weight};font-style:${style}}`;
   })
   .join("\n");
 const css = readFileSync(join(here, "deck.css"), "utf8");
 const shot = (name) => `data:image/png;base64,${readFileSync(join(root, "docs/evidence", name)).toString("base64")}`;
+// Member photos live in the gitignored private/ folder and are named in team.local.json.
+const photo = (file) => `data:image/jpeg;base64,${readFileSync(join(here, file)).toString("base64")}`;
+const qr = readFileSync(join(here, "qr-site.svg"), "utf8");
+const prompt = readFileSync(join(root, "docs/evidence/live/prompt-advisor-v5.txt"), "utf8");
+const catalogue = JSON.parse(
+  execFileSync(join(root, "web/node_modules/.bin/tsx"), [join(here, "catalogue.mts")], { cwd: join(root, "web"), encoding: "utf8" }),
+);
 const readJson = (file) => (existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {});
 const publicTeam = readJson(join(here, "team.json"));
 const localTeam = readJson(join(here, "team.local.json"));
@@ -48,7 +58,7 @@ const session = readJson(sessionFile);
 const walkthrough = readJson(evidence("walkthrough/raw.json"));
 
 function render(team) {
-  const pages = slides({ team, shot, paired, session, baseline, ruleRun, walkthrough });
+  const pages = slides({ team, shot, photo, qr, catalogue, paired, session, baseline, ruleRun, walkthrough, prompt });
   const body = pages
     .map((s, i) => `<section class="slide" id="${s.id}" aria-label="Slide ${i + 1}">${s.html.join("\n")}</section>`)
     .join("\n");
@@ -116,7 +126,7 @@ function audit() {
       }
       if (worst > 1) issues.push(`${where}: tile ${i + 1} (${tile.dataset.w}x${tile.dataset.h} at ${tile.dataset.c},${tile.dataset.r}) content exceeds its box by ${Math.round(worst)}px (${culprit})`);
       // Flex children that were squeezed on top of each other.
-      const kids = [...tile.children].map((k) => k.getBoundingClientRect());
+      const kids = [...tile.children].filter((k) => getComputedStyle(k).position !== "absolute").map((k) => k.getBoundingClientRect());
       for (let k = 1; k < kids.length; k++)
         if (style.flexDirection === "column" && kids[k].top < kids[k - 1].bottom - 1 && kids[k].height)
           issues.push(`${where}: tile ${i + 1} blocks ${k} and ${k + 1} overlap`);
@@ -147,11 +157,11 @@ async function build(team, target, name) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   await page.goto(pathToFileURL(html).href, { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
-  const fontOk = await page.evaluate(() => document.fonts.check('600 20px "Geist"'));
+  const fontOk = await page.evaluate(() => document.fonts.check('600 20px "Geist"') && document.fonts.check('400 14px "Geist Mono"'));
   const issues = await page.evaluate(audit);
   if (!fontOk) issues.push("Geist font did not load");
   const count = await page.locator(".slide").count();
-  if (shotsDir && name === "deck") {
+  if (shotsDir && name === (args.includes("--desktop") ? "deck-desktop" : "deck")) {
     mkdirSync(shotsDir, { recursive: true });
     for (let i = 0; i < count; i++)
       await page.locator(".slide").nth(i).screenshot({ path: join(shotsDir, `slide-${String(i + 1).padStart(2, "0")}.png`) });

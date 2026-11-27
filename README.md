@@ -69,13 +69,13 @@ pnpm start
 
 ## WAICY 英文簡報 PDF
 
-[docs/submission/LLM_High_CivicBridgeAI.pdf](docs/submission/LLM_High_CivicBridgeAI.pdf)（24 頁，依官方 LLM & AI Agent 賽道段落編排，含五步使用者操作流程與同模型對照實驗，主要背景數據為國外調查）。原始檔、重建指令與來源對照見 [design/waicy-deck](design/waicy-deck/README.md)：
+[docs/submission/LLM_High_CivicBridgeAI.pdf](docs/submission/LLM_High_CivicBridgeAI.pdf)（公開版 27 頁，依官方 LLM & AI Agent 賽道段落編排，含一頁總覽、活動規則、系統 prompt 解析、五步使用者操作流程與同模型對照實驗，主要背景數據為國外調查）。原始檔、重建指令與來源對照見 [design/waicy-deck](design/waicy-deck/README.md)：
 
 ```sh
 node design/waicy-deck/build.mjs --desktop
 ```
 
-學生姓名、年級、指導者等尚未提供，封面保留「To be added」標籤。
+本 repository 公開，版本控制內的 PDF 只含隊名 The Bridge Builders。成員姓名、年級與照片放在 Git 忽略的本機檔案，只進入 `--desktop` 匯出的 28 頁正式送件版。
 
 ## 專案與文件
 
