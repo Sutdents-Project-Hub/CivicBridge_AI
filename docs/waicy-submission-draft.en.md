@@ -11,7 +11,7 @@ We refined the system prompt from version 2 to version 5, kept the failures we f
 ## Links for the submission
 
 - PDF: [submission/LLM_High_CivicBridgeAI.pdf](submission/LLM_High_CivicBridgeAI.pdf)
-- Chatbot: https://civicbridge-volunteer.vercel.app (AI replies must be verified after the production key is set)
+- Chatbot: https://civicbridge-volunteer.vercel.app (status reports the AI as configured at 13:22 on 27 November; a real conversation on the public site is still to be verified)
 - Chat history: https://github.com/Sutdents-Project-Hub/CivicBridge_AI/blob/main/docs/evidence/final-chat.en.md
 
 ## Information the team still has to supply

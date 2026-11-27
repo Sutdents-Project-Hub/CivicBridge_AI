@@ -16,12 +16,12 @@
 
 ## 報名前優先完成
 
-1. 在 Vercel 設定專用 OpenAI 金鑰並重新部署，再以非開發者／無痕視窗測完整AI、額度及手機流程。已有[公開網址](https://civicbridge-volunteer.vercel.app)，但 AI 尚未通過公開驗收。
+1. 以非開發者／無痕視窗在[公開網址](https://civicbridge-volunteer.vercel.app)測完整AI、額度及手機流程。金鑰狀態顯示已設定，但 AI 回覆尚未通過公開驗收。
 2. 請老師或公益工作者實際核對合成規則與至少六個固定案例，留下日期、角色、不同意之處與修改；尚未取得就明說，不補造簽名或樣本數。
 3. 由學生確認自己的實際貢獻、引用與AI協助範圍，能解釋為何unknown不放行，以及模型理解錯誤和server guard錯誤的差別。
 4. [英文簡報 PDF](submission/LLM_High_CivicBridgeAI.pdf) 已產出並連到公開的[對話紀錄](evidence/final-chat.en.md)。仍需：學生通讀並能解釋每一頁、補團隊資料、由學生本人在公開網站重做至少 10 輪對話。使用者負責正式提交；本次未送件。
 
-**2026-11-27 公開站狀態：** `/api/status` 回報 `aiConfigured: false`。評審目前無法與公開網站的 AI 對話，這是送件前第一優先。
+**2026-11-27 公開站狀態：** 13:22 的 `/api/status` 回報 `aiConfigured: true`（稍早 13:00 左右為 `false`）。尚未在公開站實際送出對話，送件前第一優先是用無痕視窗完成至少 10 輪並保存紀錄。
 5. 依[官方提交頁](https://www.waicy.org/2026-submission/)再核對欄位、截止及共享權限，保留正式成功回條。
 
 ## 賽後改善順序

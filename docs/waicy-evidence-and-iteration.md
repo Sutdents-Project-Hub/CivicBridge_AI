@@ -15,7 +15,7 @@
 - 產出 [20 頁英文 PDF](submission/LLM_High_CivicBridgeAI.pdf)；原始檔與頁面來源對照見 [design/waicy-deck](../design/waicy-deck/README.md)。版面檢查 0 項問題，另逐頁人工看圖；PDF 內 23 個不重複連結在產出當下回 HTTP 200。
 - 補存 [prompt v2](evidence/live/prompt-advisor-v2.txt)（取自 commit 8fbae8d）與 [prompt v4](evidence/live/prompt-advisor-v4.txt)（取自 10 筆 provider capture 的 instructions），與既有 v3、v5 組成完整版本序列。
 - `pnpm test` 同日重跑 90/90。高中生確認檔案以 rules v3 重算：eligible 2（SYN-B 40、SYN-F 0）、needs_info 1（SYN-I）、blocked 9；沒有模型呼叫。
-- 公開站唯讀檢查：首頁、`/api/status`、`/api/opportunities` 回 200；`aiConfigured:false`、`publicAiEnabled:true`。沒有對公開站送出聊天請求。
+- 公開站唯讀檢查：13:00 左右首頁、`/api/status`、`/api/opportunities` 回 200，`aiConfigured:false`、`publicAiEnabled:true`；13:22（commit f51dd79 的 Vercel 部署成功後）`aiConfigured:true`、模型 gpt-5.4-mini、prompt v5、rules v3。沒有對公開站送出聊天請求，公開站 AI 回覆仍未驗收。
 - 本次沒有新增 OpenAI 呼叫，上列 57 次紀錄不變。
 
 ## 可直接用於 PDF 的資料

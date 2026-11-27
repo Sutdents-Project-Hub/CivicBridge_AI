@@ -65,7 +65,7 @@ pnpm start
 
 [公開展示網址](https://civicbridge-volunteer.vercel.app) · [建置、環境變數與驗收](docs/deployment.md)
 
-2026-11-27 唯讀檢查：首頁與 `/api/status` 回 HTTP 200，但 `aiConfigured` 為 `false`，公開網站當時無法進行 AI 對話。送件前須在 Vercel 設定金鑰、重新部署並實際對話驗收。
+2026-11-27 唯讀檢查：13:00 左右 `/api/status` 的 `aiConfigured` 為 `false`；13:22（commit `f51dd79` 部署成功後）首頁回 HTTP 200，`aiConfigured` 與 `publicAiEnabled` 皆為 `true`。這只代表設定存在，公開站的實際 AI 回覆尚未驗收；送件前須以虛構角色實際對話確認。
 
 ## WAICY 英文簡報 PDF
 
