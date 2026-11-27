@@ -39,7 +39,7 @@
 
 請先閱讀 AGENTS.md、README.md 及 docs/implementation-roadmap.md；本次只實作 M0「建立可執行 Next.js skeleton」，保留已建立的 docs/，以 web/ 為框架根目錄，不產生多一層 web/<project>，使用適用的官方 initializer 與 TypeScript/pnpm；實際測試 lint/typecheck/build，若 test 尚未存在則明說；同步更新相關 README 和執行事實。不進入媒合功能、外部模型、部署或 GitHub push。
 
-目前M0/M1/M3已本機完成；M2待真實模型驗收、M4待模型對照、M5待部署與交件授權。下一步請勿以手寫或mock紀錄補充真實對話。
+目前M0/M1/M2/M3已本機完成；M4已有合成規則、同模型候選比較與最終12輪紀錄，待獨立人工評估；M5待部署與交件授權。下一步請勿以手寫或mock紀錄補充真實對話。
 
 ## Git / Commit 指示
 

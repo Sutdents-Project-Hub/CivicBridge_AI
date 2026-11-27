@@ -18,7 +18,7 @@ export const availabilitySchema = z
   })
   .strict()
   .refine((v) => v.startLocal < v.endLocal, "結束時刻必須晚於開始時刻");
-export const profileSchema = z
+export const profileOutputSchema = z
   .object({
     age: z.number().int().min(1).max(120).nullable(),
     skills: z.array(text).max(20),
@@ -43,9 +43,13 @@ export const profileSchema = z
     supervision: z.enum(["confirmed", "unavailable", "unknown"]),
     location: text.nullable(),
     travelConfirmed: z.boolean().nullable(),
+    travelLocations: z.array(text).max(10),
     confirmed: z.boolean(),
   })
   .strict();
+export const profileSchema = profileOutputSchema.extend({
+  travelLocations: profileOutputSchema.shape.travelLocations.default([]),
+});
 export const emptyProfile: VolunteerProfile = {
   age: null,
   skills: [],
@@ -57,6 +61,7 @@ export const emptyProfile: VolunteerProfile = {
   supervision: "unknown",
   location: null,
   travelConfirmed: null,
+  travelLocations: [],
   confirmed: false,
 };
 const instant = z

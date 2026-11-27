@@ -25,9 +25,11 @@
 
 ## 2026-11-27 已實作與限制
 
-- server-only OpenAI、store:false、25秒timeout、0自動retry、2,200輸出token；24KB串流輸入限制、16則／12,000字元、同源檢查。
+- server-only OpenAI、store:false、30秒 timeout、SDK retry 0；GPT-5/6 最多 4,096 輸出 tokens、其他模型 2,200；24KB 串流輸入限制、16 則／12,000 字元、同源檢查。
 - production預設AI關閉；每process每分鐘／總數／並發保護，無跨instance持久費用上限。
 - 匿名verified證照一律降級，自述確認不提升權限；confirmed profile不被模型改寫。
 - 訊息與檔案只存在分頁記憶體，UI沒有持久化或自動公開。匯出不是自動去識別，先提醒人工檢查；公開Demo仍只使用虛構案例。
 - 未提供真實姓名／電話的自動偵測、全面內容過濾或零供應商保留保證。不得把這些當已完成安全能力。
 - AI回應等待中不能解鎖檔案，資料修改亦使舊回應失效，避免舊confirmed回覆蓋過新草稿。
+- profile evidence 僅採最新使用者回合明確、非疑問／假設／不確定／撤回的原文；任意歷史引用不更新硬條件。旅行確認需明確城市與可前往陳述，居住或偏好地點不等於交通承諾。
+- provider evidence capture 預設關閉；僅 development 且明確設定 `CIVICBRIDGE_CAPTURE_SYNTHETIC_EVIDENCE=true` 時保存合成 request/result，不含 headers/key；production 不執行該保存路徑。不可因此改用真實個資測試。

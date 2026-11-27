@@ -1,0 +1,26 @@
+{
+  "executedAt": "2026-11-27T04:17:22.083Z",
+  "kind": "live_model_compatibility_probe",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "id": "resp_00669f0e5fd53b08016b090450a5b887d0ace2551e8d1a45a1",
+  "status": "completed",
+  "reasoningEffort": "low",
+  "latencyMs": 1985,
+  "output": "{\"age\":16,\"skill\":\"Python\",\"needsExactDate\":false}",
+  "usage": {
+    "input_tokens": 41,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 79,
+    "output_tokens_details": {
+      "reasoning_tokens": 58
+    },
+    "total_tokens": 120
+  }
+}

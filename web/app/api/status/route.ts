@@ -2,11 +2,13 @@ import { FIXTURE_VERSION } from "../../../data/opportunities";
 import { RULE_VERSION } from "../../../lib/domain/matching";
 import { PROMPT_VERSION, modelName } from "../../../lib/server/chat";
 import { json } from "../../../lib/server/http";
+import { reasoningEffort } from "../../../lib/server/model";
 export async function GET() {
   const configured = !!process.env.OPENAI_API_KEY?.trim();
   return json({
     aiConfigured: configured,
     model: configured ? modelName() : null,
+    reasoningEffort: configured ? reasoningEffort() : null,
     promptVersion: PROMPT_VERSION,
     ruleVersion: RULE_VERSION,
     fixtureVersion: FIXTURE_VERSION,

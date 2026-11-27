@@ -5,7 +5,7 @@ import type {
   ScoreBreakdown,
   VolunteerProfile,
 } from "./types";
-export const RULE_VERSION = "rules-2026-11-27-v2";
+export const RULE_VERSION = "rules-2026-11-27-v3";
 const normalize = (s: string) => s.trim().toLocaleLowerCase();
 // Explicit aliases only: auditable vocabulary mapping, not unverified embedding claims.
 const aliases: Record<string, string> = {
@@ -25,7 +25,13 @@ const aliases: Record<string, string> = {
   accessibility: "可及性",
   "community companionship": "社區陪伴",
   taipei: "台北",
+  "taipei city": "台北",
+  台北市: "台北",
+  臺北: "台北",
+  臺北市: "台北",
   "new taipei": "新北",
+  "new taipei city": "新北",
+  新北市: "新北",
   remote: "遠距",
   online: "線上",
   care: "照護",
@@ -151,20 +157,26 @@ export function evaluateOpportunity(
           ? "合成情境自述有組織監督；非真實核准"
           : "未成年組織監督尚未確認或無法提供",
     );
-  if (o.venueType === "onsite")
+  if (o.venueType === "onsite") {
+    const cityConfirmed =
+      profile.travelConfirmed === true &&
+      profile.travelLocations.some(
+        (city) => canonical(city) === canonical(o.locationText),
+      );
     add(
       "travel",
-      profile.travelConfirmed === null
-        ? "unknown"
-        : profile.travelConfirmed
+      profile.travelConfirmed === false
+        ? "fail"
+        : cityConfirmed
           ? "pass"
-          : "fail",
-      profile.travelConfirmed === null
-        ? "請確認活動地點與交通可到場"
-        : profile.travelConfirmed
-          ? "自述可完整到場，仍需本人核對"
-          : "已確認無法到場",
+          : "unknown",
+      profile.travelConfirmed === false
+        ? "自述無法參加實體活動"
+        : cityConfirmed
+          ? `自述可前往${o.locationText}，仍需本人核對個別場地`
+          : `請確認是否可在完整活動時段前往${o.locationText}的場地`,
     );
+  }
   const eligibility = checks.some((c) => c.status === "fail")
     ? "blocked"
     : checks.some((c) => c.status === "unknown")

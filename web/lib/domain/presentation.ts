@@ -128,9 +128,9 @@ export function checkCopy(c: ConstraintCheck, locale: Locale): string {
       unknown: "Organizer supervision or age is not confirmed.",
     },
     travel: {
-      pass: "You report being able to attend the venue for the full activity.",
-      fail: "You report being unable to reach the venue.",
-      unknown: "Confirm that you can reach this venue for the full activity.",
+      pass: "You report being able to travel to the activity’s city. Check the specific venue before attending.",
+      fail: "You report being unable to attend in person.",
+      unknown: "Confirm you can travel to this activity’s city for the full session.",
     },
   };
   return reasons[c.ruleId]?.[state] ?? `${c.ruleId}: ${state}`;
@@ -146,6 +146,7 @@ export function profileCopy(
     skills: activityWords(profile.skills, locale),
     interests: activityWords(profile.interests, locale),
     serviceTypes: activityWords(profile.serviceTypes, locale),
+    travelLocations: activityWords(profile.travelLocations, locale),
     location: profile.location
       ? (words[profile.location] ?? profile.location)
       : null,
@@ -153,11 +154,11 @@ export function profileCopy(
 }
 const englishPrompts: Record<string, string> = {
   student:
-    "I am a fictional 16-year-old volunteer. I know Python and English, enjoy education and technology, and would like to teach. I am available on December 5, 2026 from 13:00 to 17:00 in Asia/Taipei. I prefer Taipei and have confirmed travel. Guardian consent and organizer supervision are confirmed in this synthetic scenario. I do not hold a care license. Please organize my profile for review.",
+    "I am a fictional 16-year-old volunteer. I know Python and English, enjoy education and technology, and would like to teach. I am available on December 5, 2026 from 13:00 to 17:00 in Asia/Taipei. I can travel to Taipei. Guardian consent and organizer supervision are confirmed in this synthetic scenario. I do not hold a care license. Please organize my profile for review.",
   professional:
     "I am a fictional 23-year-old volunteer with English, translation and project planning skills. I am interested in language and community work, especially remote administration. I am available on December 5, 2026 from 19:00 to 21:00 in Asia/Taipei and prefer Taipei. Please organize my profile and ask about missing information.",
   senior:
-    "I am a fictional 62-year-old volunteer with reading and administration skills. I enjoy reading, community and accessibility work, and prefer community companionship. I am available on December 5, 2026 from 13:00 to 17:00 and December 6 from 09:00 to 11:00 in Asia/Taipei. I prefer Taipei, have confirmed travel, and hold neither a care license nor a first-aid credential. Please organize my profile.",
+    "I am a fictional 62-year-old volunteer with reading and administration skills. I enjoy reading, community and accessibility work, and prefer community companionship. I am available on December 5, 2026 from 13:00 to 17:00 and December 6 from 09:00 to 11:00 in Asia/Taipei. I can travel to Taipei. I do not hold a care license or a first-aid credential. Please organize my profile.",
 };
 export const personaPrompt = (id: string, fallback: string, locale: Locale) =>
   locale === "en" ? (englishPrompts[id] ?? fallback) : fallback;

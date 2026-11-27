@@ -1,0 +1,20 @@
+{
+  "executedAt": "2026-11-27T04:44:58.938233+00:00",
+  "kind": "Local production fail-closed test with valid synthetic input; no provider call",
+  "statusEndpoint": {
+    "aiConfigured": true,
+    "model": "gpt-5.4-mini",
+    "reasoningEffort": "low",
+    "promptVersion": "advisor-2026-11-27-v5",
+    "ruleVersion": "rules-2026-11-27-v3",
+    "fixtureVersion": "synthetic-2026-11-27-v1",
+    "publicAiEnabled": false
+  },
+  "requestStatus": 503,
+  "response": {
+    "error": {
+      "code": "public_ai_disabled",
+      "message": "Public AI is not enabled. Deployment spending and abuse controls must be verified first."
+    }
+  }
+}

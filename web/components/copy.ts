@@ -89,7 +89,7 @@ export const copy = {
       "請確認年齡、日期及完整時段是否有效；開始時間須早於結束時間，資格代碼不可留白或重複。",
     error: "暫時無法完成，請稍後再試；你填寫的資料仍保留。",
     demoMessage: "示範提示",
-    apiMessage: "OpenAI 回覆",
+    apiMessage: "AI 輔助建議",
     self: "你的描述",
     aiOnly: "AI 只整理與追問，不做資格批准",
     noMatchesYet: "確認檔案後，查看逐項媒合結果",
@@ -250,7 +250,7 @@ export const copy = {
     error:
       "We could not complete this request. Please retry. Your information has been kept.",
     demoMessage: "Demo notice",
-    apiMessage: "OpenAI reply",
+    apiMessage: "AI-assisted guidance",
     self: "Your message",
     aiOnly: "AI extracts and asks; it does not approve",
     noMatchesYet: "Confirm your profile to see each check",
@@ -302,7 +302,7 @@ export const copy = {
       ],
       [
         "Claims need evidence",
-        "Automated tests, live model tests and real user research are recorded separately. Deployment, final conversations and Baseline comparisons remain unverified until completed.",
+      "Automated tests, live model conversations and research with real people are recorded separately. Current evidence uses fictional profiles; public deployment and research with real volunteers remain pending.",
       ],
     ],
   },

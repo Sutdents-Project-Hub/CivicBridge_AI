@@ -35,7 +35,7 @@
 
 ## CivicBridge 公開展示的待驗收事項
 
-目前已有可運作的本機Next.js與OpenAI串接程式，但沒有真實模型驗收、公開URL或部署平台；本文件**不是已部署證明**。
+目前已有可運作的本機Next.js與OpenAI串接程式，已完成合成案例的真實模型驗收，但沒有公開URL或部署平台；本文件**不是已部署證明**。
 
 1. 確認正式 platform、帳戶與預算，實作前依使用者授權決定是否建立遠端資源。
 2. 正式 build directory 應對應 web/ component，不建立 web/<repo>/ 子目錄。依實際 platform 驗證 Node 版本、install/build/start script、runtime 與地域。

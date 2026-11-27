@@ -1,6 +1,6 @@
 # CivicBridge AI｜docs 文件導覽
 
-> 此目錄為規劃與驗收的唯一主要入口。2026-11-27 初始化；尚未完成產品功能或實驗。
+> 此目錄為規劃與驗收入口。2026-11-27 已完成本機產品、真實 OpenAI 對話與合成工程評估；尚未公開部署或正式送件。
 
 ## 專案與工程
 
@@ -26,7 +26,7 @@
 | 文件 | 內容 |
 |---|---|
 | [evaluation-plan.md](evaluation-plan.md) | RQ、Baseline、指標與公平比較 |
-| [test-cases.md](test-cases.md) | 20 個預期案例（尚未跑測） |
+| [test-cases.md](test-cases.md) | 需求案例、單元與實測證據對照 |
 | [waicy-evidence-and-iteration.md](waicy-evidence-and-iteration.md) | Prompt 版本、實驗、錯誤、真實對話記錄模板 |
 | [waicy-rubric-and-submission.md](waicy-rubric-and-submission.md) | 官方分數、資料與交件檢查 |
 | [competition.md](competition.md) | 競賽展示摘要 |
@@ -47,4 +47,8 @@
 
 - [網站與簡報視覺規範](design-system.md)：使用者原始Bento prompt，這次未製作簡報。
 - [實測與未完成驗收](waicy-evidence-and-iteration.md)：單元、API mock、規則對照、瀏覽器與真實模型邊界。
-- [合成規則原始結果](evidence/rule-evaluation-v2.json)：20組事先固定案例，未獨立人工標註，無LLM呼叫。
+- [合成規則原始結果](evidence/rule-evaluation-v3.json)：20組事先固定案例，未獨立人工標註，無LLM呼叫。
+
+- [PDF 截圖素材](evidence/screenshots/README.md)：真實操作畫面、模型／輪次與使用限制。
+- [最終英文對話](evidence/final-chat.en.md)：12 輪原文與 raw JSON。
+- [就緒度與評分](waicy-readiness-review.md)：依七項 rubric 自評及尚待人工完成事項。

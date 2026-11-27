@@ -1,0 +1,22 @@
+{
+  "executedAt": "2026-11-27T04:44:42.727232+00:00",
+  "kind": "First local guard-test request; the test harness supplied an invalid empty profile, so validation ran before the public AI guard",
+  "request": {
+    "locale": "en",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Synthetic production guard test"
+      }
+    ],
+    "profile": {}
+  },
+  "requestStatus": 400,
+  "response": {
+    "error": {
+      "code": "validation_error",
+      "message": "Check the message, profile fields, dates and full time intervals."
+    }
+  },
+  "resolution": "Retested with the saved valid synthetic profile; production-guard.json records public_ai_disabled 503. No application code change or provider call."
+}

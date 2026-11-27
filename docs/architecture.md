@@ -1,6 +1,6 @@
 # CivicBridge AI｜系統架構與元件邊界
 
-> 已實作2026-11-27：Next.js16.4.6，單一web/與四個Route Handlers；OpenAI Responses擷取與對話意圖→Zod→人工確認→三態規則→排序。尚未真實模型驗收／部署。
+> 已實作2026-11-27：Next.js 16.4.6 單一 `web/`，含四個 Route Handlers；OpenAI Responses structured extraction／intent→Zod 與最新原文證據檢查→使用者確認→三態規則→排序。合成資料上的多輪真實 API 對話已完成並留存；沒有真實志工／人工品質研究，也未部署。
 
 ## 設計原則
 
@@ -17,11 +17,11 @@ flowchart LR
  U[志工／評審瀏覽器] --> UI[Next.js Web UI]
  UI --> API[Server-side Route Handlers]
  API --> PARSE[OpenAI 擷取／意圖／引用]
- PARSE --> VALIDATE[Schema Validator]
+ PARSE --> VALIDATE[Schema + 最新原文證據驗證]
  VALIDATE --> RULES[Hard Constraint Engine]
  FIX[合成活動 JSON / fixtureVersion] --> RULES
  RULES --> SCORE[Eligibility + Ranking]
- SCORE --> EXPLAIN[依模型選題以規則安全呈現]
+ SCORE --> EXPLAIN[依模型意圖選題，由伺服器按規則呈現]
  EXPLAIN --> API
  API --> UI
  UI -. 人工審核 .-> HUMAN[志工／組織負責人]
@@ -35,7 +35,7 @@ flowchart LR
 - `web/app/`：App Router 頁面、Route Handlers。
 - `web/components/`：可存取性的聊天欄、媒合卡、資料確認表。
 - `web/lib/domain/`：Volunteer、Opportunity、ConstraintCheck 定義及決定性檢查。
-- `web/lib/server/`：OpenAI Responses、Prompt、結構化解析、引用驗證、安全文字呈現、同源與限額。
+- `web/lib/server/`：OpenAI Responses、Prompt、model/fallback、結構化解析、最新原文 profile evidence 驗證、安全文字呈現、同源與 process-local 限額。
 - `web/data/`：合成且版本化的公益活動。
 - `web/tests/`：單元、整合與回歸測試。
 
@@ -48,7 +48,7 @@ flowchart LR
 3. 已確認欄位 → 比對當前合成活動清單（固定版本）。
 4. 每活動分別執行 age、availability、credential 等 rule checks。
 5. eligible 才計排序；blocked 顯示失敗理由；needs_info 顯示待補資訊。
-6. 模型只選擇對話意圖與既存活動／規則引用；伺服器重算checks並安全呈現解釋，不使用自由文字放行。
+6. 模型提供結構化意圖、引用與欄位草稿；伺服器只接受最新使用者訊息中明確原文支持的檔案變更，重算 checks 並依規則產生對話文字。AI-assisted guidance 是模型理解／選題加伺服器呈現，不是整篇自由生成。
 7. 志工查看結果；如涉及實際活動由組織核對資格與批准。
 
 ## 正確性與故障處理
@@ -57,7 +57,7 @@ flowchart LR
 - LLM 輸出格式錯誤、超時或超出額度：不返回未驗證推薦；提供合理錯誤說明。
 - 活動資料取消／過期／來源未核：不能產生正式可報名推薦。
 - AI 文字與 engine 結果衝突：保留 engine 事實，記錄模型錯誤供迭代研究。
-- 所有測試需保存 model ID、Prompt hash、fixture version 和 rule version。
+- 回應 meta 記錄實際 model snapshot、response ID、reasoning effort、usage、prompt hash、attempts/fallback、prompt/schema/profile-evidence/rule/fixture versions。測試與真實呼叫證據各自標記，不以版本欄位推論品質。
 
 ## 本機與正式部署邊界
 

@@ -17,6 +17,7 @@ export type VolunteerProfile = {
   supervision: "confirmed" | "unavailable" | "unknown";
   location: string | null;
   travelConfirmed: boolean | null;
+  travelLocations: string[];
   confirmed: boolean;
 };
 export type Opportunity = {

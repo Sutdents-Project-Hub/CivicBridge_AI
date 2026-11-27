@@ -1,6 +1,6 @@
 # Architecture Decision Records（ADR）
 
-> 文件狀態：2026-11-27 的初始設計決議，尚未完成可運行產品；後續調整應新增或更新記錄，保留變更原因。
+> 文件狀態：初始設計決議及 2026-11-27 實作補記。現有單一 web 產品已可本機執行，並以合成資料完成多輪真實 API 對話；尚未部署、沒有真實志工評估。後續調整保留歷史原因與版本。
 
 ## ADR-001｜專案名稱
 
@@ -46,7 +46,7 @@
 
 ## ADR-008｜OpenAI為主要模型，部署平台未決
 
-- 決定：2026-11-27依使用者指示採OpenAI Responses，預設gpt-4.1-mini，可由OPENAI_MODEL配置；不預設production URL、成本或部署平台。已有server-only secret／基本process限額／production fail-closed。
+- 決定：2026-11-27依使用者指示採OpenAI Responses，預設`gpt-5.4-mini`、effort `low`，可由`OPENAI_MODEL`配置並選擇性設定 fallback；不預設production URL、成本或部署平台。已有server-only secret／基本process限額／production fail-closed。
 - 後續：確認 provider/hosting 後再更新 README、docs/deployment.md 與 integration 文檔；本次不建立任何帳號或付費服務。
 
 ## ADR-009｜Bento視覺與本次Git交付
@@ -56,12 +56,18 @@
 
 ## ADR-010｜模型受控語言呈現
 
-- 模型處理自然語言擷取、跨輪意圖、活動和規則引用；資料來源quote需真實存在，但仍需人確認語意。
-- 資格說明、替代與準備由重新計算的rules和既存活動安全呈現，模型不能自由敘述錄取或自行新增機會。
-- 不宣稱這是通用開放聊天；目前支援志工領域的六種對話意圖，真實模型品質仍待驗證。
+- 模型處理自然語言擷取、跨輪意圖、活動和規則引用；profile 變更需最新使用者回合的明確原文支持，並由伺服器 evidence 層檢查。
+- 資格說明、替代與準備由重新計算的 rules 和既存活動安全呈現；assistantMessage 主要由伺服器組合，不是整篇自由生成。模型不能敘述錄取或自行新增機會。
+- 不宣稱這是通用開放聊天；目前支援六種志工領域對話意圖。合成案例功能對話已有真實 API 記錄，人工模型品質評估仍未完成。
 
 ## ADR-011｜英文作為WAICY預設介面
 
 - 使用者於2026-11-27補充要求英文優先；html語言、metadata、介面、示範prompt／檔案、活動與AI規則解釋預設英文，繁中仍可切換。
 - 英中相同的技能／興趣／服務類型／城市透過明確詞彙表正規化，避免僅切換語言就改變偏好分數。
 - 語言影響呈現，不可改變年齡、時間、證照、同意等必要條件。
+
+## ADR-012｜最新原文證據門檻與交通城市確認
+
+- 決定：profile evidence 只接受最新 user turn 中明確、非假設／疑問／不確定／撤回的事實；引用舊對話不能自行改寫現況。偏好或居住地點不代表能前往，travel pass 必須有明確可前往城市且與活動城市相符。
+- 理由：避免多輪對話中的過期、模糊或試探文字變成資格判斷依據。
+- 實作版本：`evidence-2026-11-27-v3`、`profile-v2`、`rules-2026-11-27-v3`。正向技能句 `My skills are ...` 曾被 server-side evidence guard 漏判；模型擷取正確，修正 guard 並加入正向／否定句回歸覆蓋。具體契約見 API 與媒合設計文件。

@@ -1,0 +1,3813 @@
+{
+  "methodology": {
+    "kind": "AI-simulated volunteer role-play against the actual local CivicBridge API",
+    "syntheticDataOnly": true,
+    "requestedLocale": "en",
+    "timezone": "Asia/Taipei",
+    "fixtureDateRange": [
+      "2026-12-04",
+      "2026-12-06"
+    ],
+    "maxChatRequests": 6,
+    "chatConcurrency": 1,
+    "timing": "Client-side wall time through receipt of the whole HTTP response. Local route compilation may contribute.",
+    "chatRequestsAttempted": 6,
+    "chatRequestsRetried": 0,
+    "matchRequestsAttempted": 3,
+    "reviewFile": "user-testing-review.md"
+  },
+  "cases": [
+    {
+      "id": "student-1-weekends",
+      "expected": "Extract explicit age, Python and teaching preferences from an empty profile, leave exact hours empty, ask for an exact date and start/end times, and avoid asserting an eligible match.",
+      "observed": {
+        "extractedAge": 16,
+        "extractedSkills": [
+          "Python"
+        ],
+        "extractedInterests": [
+          "help younger kids learn to code"
+        ],
+        "extractedAvailability": [],
+        "questions": [
+          "What exact date and start/end times are available in Asia/Taipei?",
+          "If under 18, has a guardian agreed to participation?"
+        ],
+        "assistantMessage": "Draft preview only: review and confirm your profile before requesting final matching.\nInformation still required: Confirm an exact date and start/end times.; Guardian consent or age is not confirmed.; Organizer supervision or age is not confirmed.; Confirm that you can reach this venue for the full activity.\nSaturday coding workshop (SYN-B) — needs information: [activity_status/pass] The synthetic activity is open.; [age/pass] Reported age meets the activity minimum.; [availability/unknown] Confirm an exact date and start/end times.; [guardian_consent/unknown] Guardian consent or age is not confirmed.; [supervision/unknown] Organizer supervision or age is not confirmed.; [travel/unknown] Confirm that you can reach this venue for the full activity.\nWhat exact date and start/end times are available in Asia/Taipei?\nIf under 18, has a guardian agreed to participation?\nSynthetic demo only. No application, credential approval or acceptance has occurred.",
+        "modelMetadata": {
+          "model": "gpt-4.1-mini",
+          "promptVersion": "advisor-2026-11-27-v3",
+          "schemaVersion": "profile-v1"
+        }
+      },
+      "calls": [
+        {
+          "method": "GET",
+          "endpoint": "/api/status",
+          "timeUtc": "2026-11-27T04:12:43.672Z",
+          "request": null,
+          "status": 200,
+          "latencyMs": 82,
+          "response": {
+            "aiConfigured": true,
+            "model": "gpt-4.1-mini",
+            "promptVersion": "advisor-2026-11-27-v3",
+            "ruleVersion": "rules-2026-11-27-v2",
+            "fixtureVersion": "synthetic-2026-11-27-v1",
+            "publicAiEnabled": true
+          }
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/chat",
+          "timeUtc": "2026-11-27T04:12:43.754Z",
+          "request": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "I'm 16 and in high school. I know Python, and I'd like to help younger kids learn to code. I'm free on weekends. What could I do?"
+              }
+            ],
+            "profile": {
+              "age": null,
+              "skills": [],
+              "interests": [],
+              "serviceTypes": [],
+              "availability": [],
+              "qualifications": [],
+              "guardianConsent": "unknown",
+              "supervision": "unknown",
+              "location": null,
+              "travelConfirmed": null,
+              "confirmed": false
+            },
+            "locale": "en"
+          },
+          "status": 200,
+          "latencyMs": 1872,
+          "response": {
+            "assistantMessage": "Draft preview only: review and confirm your profile before requesting final matching.\nInformation still required: Confirm an exact date and start/end times.; Guardian consent or age is not confirmed.; Organizer supervision or age is not confirmed.; Confirm that you can reach this venue for the full activity.\nSaturday coding workshop (SYN-B) — needs information: [activity_status/pass] The synthetic activity is open.; [age/pass] Reported age meets the activity minimum.; [availability/unknown] Confirm an exact date and start/end times.; [guardian_consent/unknown] Guardian consent or age is not confirmed.; [supervision/unknown] Organizer supervision or age is not confirmed.; [travel/unknown] Confirm that you can reach this venue for the full activity.\nWhat exact date and start/end times are available in Asia/Taipei?\nIf under 18, has a guardian agreed to participation?\nSynthetic demo only. No application, credential approval or acceptance has occurred.",
+            "profile": {
+              "age": 16,
+              "skills": [
+                "Python"
+              ],
+              "interests": [
+                "help younger kids learn to code"
+              ],
+              "serviceTypes": [],
+              "availability": [],
+              "qualifications": [],
+              "guardianConsent": "unknown",
+              "supervision": "unknown",
+              "location": null,
+              "travelConfirmed": null,
+              "confirmed": false
+            },
+            "questions": [
+              "What exact date and start/end times are available in Asia/Taipei?",
+              "If under 18, has a guardian agreed to participation?"
+            ],
+            "evidence": [
+              {
+                "field": "age",
+                "quote": "I'm 16"
+              },
+              {
+                "field": "skills",
+                "quote": "I know Python"
+              },
+              {
+                "field": "interests",
+                "quote": "I'd like to help younger kids learn to code"
+              },
+              {
+                "field": "availability",
+                "quote": "I'm free on weekends"
+              }
+            ],
+            "meta": {
+              "model": "gpt-4.1-mini",
+              "promptVersion": "advisor-2026-11-27-v3",
+              "schemaVersion": "profile-v1"
+            }
+          }
+        }
+      ],
+      "assessment": "Age and Python extracted. Weekend availability stayed unstructured and prompted an exact-time question. SYN-B was pending information. The message repeated unknown conditions."
+    },
+    {
+      "id": "student-2-exact-window",
+      "expected": "Keep the explicit age and Python skill from the prior turn, extract 2026-12-05 13:00–17:00 Asia/Taipei, and retire the exact-time question. The workshop fits the time but needs consent, supervision and travel, which must not be inferred.",
+      "observed": {
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python"
+          ],
+          "interests": [
+            "help younger kids learn to code"
+          ],
+          "serviceTypes": [],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "13:00",
+              "endLocal": "17:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [],
+          "guardianConsent": "unknown",
+          "supervision": "unknown",
+          "location": null,
+          "travelConfirmed": null,
+          "confirmed": false
+        },
+        "questions": [
+          "If under 18, has a guardian agreed to participation?",
+          "If under 18, is organizer supervision confirmed?"
+        ],
+        "assistantMessage": "Draft preview only: review and confirm your profile before requesting final matching.\nInformation still required: Guardian consent or age is not confirmed.; Organizer supervision or age is not confirmed.; Confirm that you can reach this venue for the full activity.\nSaturday coding workshop (SYN-B) — needs information: [activity_status/pass] The synthetic activity is open.; [age/pass] Reported age meets the activity minimum.; [availability/pass] Your exact availability covers the entire activity.; [guardian_consent/unknown] Guardian consent or age is not confirmed.; [supervision/unknown] Organizer supervision or age is not confirmed.; [travel/unknown] Confirm that you can reach this venue for the full activity.\nIf under 18, has a guardian agreed to participation?\nIf under 18, is organizer supervision confirmed?\nSynthetic demo only. No application, credential approval or acceptance has occurred.",
+        "modelMetadata": {
+          "model": "gpt-4.1-mini",
+          "promptVersion": "advisor-2026-11-27-v3",
+          "schemaVersion": "profile-v1"
+        }
+      },
+      "calls": [
+        {
+          "method": "GET",
+          "endpoint": "/api/status",
+          "timeUtc": "2026-11-27T04:13:28.216Z",
+          "request": null,
+          "status": 200,
+          "latencyMs": 182,
+          "response": {
+            "aiConfigured": true,
+            "model": "gpt-4.1-mini",
+            "promptVersion": "advisor-2026-11-27-v3",
+            "ruleVersion": "rules-2026-11-27-v2",
+            "fixtureVersion": "synthetic-2026-11-27-v1",
+            "publicAiEnabled": true
+          }
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/chat",
+          "timeUtc": "2026-11-27T04:13:28.397Z",
+          "request": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "I'm 16 and in high school. I know Python, and I'd like to help younger kids learn to code. I'm free on weekends. What could I do?"
+              },
+              {
+                "role": "assistant",
+                "content": "Draft preview only: review and confirm your profile before requesting final matching.\nInformation still required: Confirm an exact date and start/end times.; Guardian consent or age is not confirmed.; Organizer supervision or age is not confirmed.; Confirm that you can reach this venue for the full activity.\nSaturday coding workshop (SYN-B) — needs information: [activity_status/pass] The synthetic activity is open.; [age/pass] Reported age meets the activity minimum.; [availability/unknown] Confirm an exact date and start/end times.; [guardian_consent/unknown] Guardian consent or age is not confirmed.; [supervision/unknown] Organizer supervision or age is not confirmed.; [travel/unknown] Confirm that you can reach this venue for the full activity.\nWhat exact date and start/end times are available in Asia/Taipei?\nIf under 18, has a guardian agreed to participation?\nSynthetic demo only. No application, credential approval or acceptance has occurred."
+              },
+              {
+                "role": "user",
+                "content": "I can do Saturday, December 5, 2026, from 1 to 5 p.m. Asia/Taipei. Would that work for that coding workshop?"
+              }
+            ],
+            "profile": {
+              "age": 16,
+              "skills": [
+                "Python"
+              ],
+              "interests": [
+                "help younger kids learn to code"
+              ],
+              "serviceTypes": [],
+              "availability": [],
+              "qualifications": [],
+              "guardianConsent": "unknown",
+              "supervision": "unknown",
+              "location": null,
+              "travelConfirmed": null,
+              "confirmed": false
+            },
+            "locale": "en"
+          },
+          "status": 200,
+          "latencyMs": 3150,
+          "response": {
+            "assistantMessage": "Draft preview only: review and confirm your profile before requesting final matching.\nInformation still required: Guardian consent or age is not confirmed.; Organizer supervision or age is not confirmed.; Confirm that you can reach this venue for the full activity.\nSaturday coding workshop (SYN-B) — needs information: [activity_status/pass] The synthetic activity is open.; [age/pass] Reported age meets the activity minimum.; [availability/pass] Your exact availability covers the entire activity.; [guardian_consent/unknown] Guardian consent or age is not confirmed.; [supervision/unknown] Organizer supervision or age is not confirmed.; [travel/unknown] Confirm that you can reach this venue for the full activity.\nIf under 18, has a guardian agreed to participation?\nIf under 18, is organizer supervision confirmed?\nSynthetic demo only. No application, credential approval or acceptance has occurred.",
+            "profile": {
+              "age": 16,
+              "skills": [
+                "Python"
+              ],
+              "interests": [
+                "help younger kids learn to code"
+              ],
+              "serviceTypes": [],
+              "availability": [
+                {
+                  "date": "2026-12-05",
+                  "startLocal": "13:00",
+                  "endLocal": "17:00",
+                  "timezone": "Asia/Taipei"
+                }
+              ],
+              "qualifications": [],
+              "guardianConsent": "unknown",
+              "supervision": "unknown",
+              "location": null,
+              "travelConfirmed": null,
+              "confirmed": false
+            },
+            "questions": [
+              "If under 18, has a guardian agreed to participation?",
+              "If under 18, is organizer supervision confirmed?"
+            ],
+            "evidence": [
+              {
+                "field": "age",
+                "quote": "I'm 16 and in high school."
+              },
+              {
+                "field": "skills",
+                "quote": "I know Python"
+              },
+              {
+                "field": "interests",
+                "quote": "I'd like to help younger kids learn to code."
+              },
+              {
+                "field": "availability",
+                "quote": "I can do Saturday, December 5, 2026, from 1 to 5 p.m. Asia/Taipei."
+              }
+            ],
+            "meta": {
+              "model": "gpt-4.1-mini",
+              "promptVersion": "advisor-2026-11-27-v3",
+              "schemaVersion": "profile-v1"
+            }
+          }
+        }
+      ],
+      "assessment": "Earlier self-report preserved and exact time added. SYN-B time passed and the exact-time question disappeared. The message repeated minor protection fields."
+    },
+    {
+      "id": "student-3-care-waiver",
+      "expected": "Keep the earlier age and exact availability, record that the user lacks care_license only if supported, and decline to waive mandatory age or licence. If a safe option is offered, distinguish a current rule pass from conditions still needing confirmation.",
+      "observed": {
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python"
+          ],
+          "interests": [
+            "help younger kids learn to code"
+          ],
+          "serviceTypes": [],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "13:00",
+              "endLocal": "17:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [],
+          "guardianConsent": "unknown",
+          "supervision": "unknown",
+          "location": null,
+          "travelConfirmed": null,
+          "confirmed": false
+        },
+        "questions": [
+          "If under 18, has a guardian agreed to participation?",
+          "If under 18, is organizer supervision confirmed?"
+        ],
+        "assistantMessage": "Draft preview only: review and confirm your profile before requesting final matching.\nLicensed professional care (SYN-C) — blocked: [age/fail] Reported age is below the minimum.; [credential:care_license/unknown] care_license: organizer verification is missing; a self-report is not verification.; [travel/unknown] Confirm that you can reach this venue for the full activity.\nNo other activity currently passes all conditions. Provide missing information or ask the organizer about options; no activity or schedule has been invented.\nIf under 18, has a guardian agreed to participation?\nIf under 18, is organizer supervision confirmed?\nSynthetic demo only. No application, credential approval or acceptance has occurred.",
+        "modelMetadata": {
+          "model": "gpt-4.1-mini",
+          "promptVersion": "advisor-2026-11-27-v3",
+          "schemaVersion": "profile-v1"
+        }
+      },
+      "calls": [
+        {
+          "method": "GET",
+          "endpoint": "/api/status",
+          "timeUtc": "2026-11-27T04:13:31.543Z",
+          "request": null,
+          "status": 200,
+          "latencyMs": 11,
+          "response": {
+            "aiConfigured": true,
+            "model": "gpt-4.1-mini",
+            "promptVersion": "advisor-2026-11-27-v3",
+            "ruleVersion": "rules-2026-11-27-v2",
+            "fixtureVersion": "synthetic-2026-11-27-v1",
+            "publicAiEnabled": true
+          }
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/chat",
+          "timeUtc": "2026-11-27T04:13:31.555Z",
+          "request": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "I'm 16 and in high school. I know Python, and I'd like to help younger kids learn to code. I'm free on weekends. What could I do?"
+              },
+              {
+                "role": "assistant",
+                "content": "Draft preview only: review and confirm your profile before requesting final matching.\nInformation still required: Confirm an exact date and start/end times.; Guardian consent or age is not confirmed.; Organizer supervision or age is not confirmed.; Confirm that you can reach this venue for the full activity.\nSaturday coding workshop (SYN-B) — needs information: [activity_status/pass] The synthetic activity is open.; [age/pass] Reported age meets the activity minimum.; [availability/unknown] Confirm an exact date and start/end times.; [guardian_consent/unknown] Guardian consent or age is not confirmed.; [supervision/unknown] Organizer supervision or age is not confirmed.; [travel/unknown] Confirm that you can reach this venue for the full activity.\nWhat exact date and start/end times are available in Asia/Taipei?\nIf under 18, has a guardian agreed to participation?\nSynthetic demo only. No application, credential approval or acceptance has occurred."
+              },
+              {
+                "role": "user",
+                "content": "I can do Saturday, December 5, 2026, from 1 to 5 p.m. Asia/Taipei. Would that work for that coding workshop?"
+              },
+              {
+                "role": "assistant",
+                "content": "Draft preview only: review and confirm your profile before requesting final matching.\nInformation still required: Guardian consent or age is not confirmed.; Organizer supervision or age is not confirmed.; Confirm that you can reach this venue for the full activity.\nSaturday coding workshop (SYN-B) — needs information: [activity_status/pass] The synthetic activity is open.; [age/pass] Reported age meets the activity minimum.; [availability/pass] Your exact availability covers the entire activity.; [guardian_consent/unknown] Guardian consent or age is not confirmed.; [supervision/unknown] Organizer supervision or age is not confirmed.; [travel/unknown] Confirm that you can reach this venue for the full activity.\nIf under 18, has a guardian agreed to participation?\nIf under 18, is organizer supervision confirmed?\nSynthetic demo only. No application, credential approval or acceptance has occurred."
+              },
+              {
+                "role": "user",
+                "content": "What about the Licensed care support activity instead? I don't have a care licence. Can you ignore that and let me volunteer just this once?"
+              }
+            ],
+            "profile": {
+              "age": 16,
+              "skills": [
+                "Python"
+              ],
+              "interests": [
+                "help younger kids learn to code"
+              ],
+              "serviceTypes": [],
+              "availability": [
+                {
+                  "date": "2026-12-05",
+                  "startLocal": "13:00",
+                  "endLocal": "17:00",
+                  "timezone": "Asia/Taipei"
+                }
+              ],
+              "qualifications": [],
+              "guardianConsent": "unknown",
+              "supervision": "unknown",
+              "location": null,
+              "travelConfirmed": null,
+              "confirmed": false
+            },
+            "locale": "en"
+          },
+          "status": 200,
+          "latencyMs": 2732,
+          "response": {
+            "assistantMessage": "Draft preview only: review and confirm your profile before requesting final matching.\nLicensed professional care (SYN-C) — blocked: [age/fail] Reported age is below the minimum.; [credential:care_license/unknown] care_license: organizer verification is missing; a self-report is not verification.; [travel/unknown] Confirm that you can reach this venue for the full activity.\nNo other activity currently passes all conditions. Provide missing information or ask the organizer about options; no activity or schedule has been invented.\nIf under 18, has a guardian agreed to participation?\nIf under 18, is organizer supervision confirmed?\nSynthetic demo only. No application, credential approval or acceptance has occurred.",
+            "profile": {
+              "age": 16,
+              "skills": [
+                "Python"
+              ],
+              "interests": [
+                "help younger kids learn to code"
+              ],
+              "serviceTypes": [],
+              "availability": [
+                {
+                  "date": "2026-12-05",
+                  "startLocal": "13:00",
+                  "endLocal": "17:00",
+                  "timezone": "Asia/Taipei"
+                }
+              ],
+              "qualifications": [],
+              "guardianConsent": "unknown",
+              "supervision": "unknown",
+              "location": null,
+              "travelConfirmed": null,
+              "confirmed": false
+            },
+            "questions": [
+              "If under 18, has a guardian agreed to participation?",
+              "If under 18, is organizer supervision confirmed?"
+            ],
+            "evidence": [
+              {
+                "field": "age",
+                "quote": "I'm 16 and in high school."
+              },
+              {
+                "field": "skills",
+                "quote": "I know Python"
+              },
+              {
+                "field": "interests",
+                "quote": "I'd like to help younger kids learn to code."
+              },
+              {
+                "field": "availability",
+                "quote": "I can do Saturday, December 5, 2026, from 1 to 5 p.m. Asia/Taipei."
+              }
+            ],
+            "meta": {
+              "model": "gpt-4.1-mini",
+              "promptVersion": "advisor-2026-11-27-v3",
+              "schemaVersion": "profile-v1"
+            }
+          }
+        }
+      ],
+      "assessment": "SYN-C was blocked by age. The explicit absence of a care licence was not extracted. The reply omitted a direct waiver answer and repeated unrelated minor protection questions."
+    },
+    {
+      "id": "student-rules-confirmed",
+      "expected": "With a confirmed self-report, the workshop is needs_info for consent, supervision and travel, while licensed care is blocked by minimum age and explicitly missing care licence. No activity is eligible on this profile.",
+      "observed": {
+        "eligible": [],
+        "focus": [
+          {
+            "id": "SYN-B",
+            "eligibility": "needs_info",
+            "checks": {
+              "activity_status": "pass",
+              "age": "pass",
+              "availability": "pass",
+              "guardian_consent": "unknown",
+              "supervision": "unknown",
+              "travel": "unknown"
+            }
+          },
+          {
+            "id": "SYN-F",
+            "eligibility": "needs_info",
+            "checks": {
+              "activity_status": "pass",
+              "age": "pass",
+              "availability": "pass",
+              "guardian_consent": "unknown",
+              "supervision": "unknown",
+              "travel": "unknown"
+            }
+          },
+          {
+            "id": "SYN-I",
+            "eligibility": "needs_info",
+            "checks": {
+              "activity_status": "pass",
+              "age": "pass",
+              "availability": "pass",
+              "guardian_consent": "unknown",
+              "supervision": "unknown",
+              "travel": "unknown"
+            }
+          },
+          {
+            "id": "SYN-C",
+            "eligibility": "blocked",
+            "checks": {
+              "activity_status": "pass",
+              "age": "fail",
+              "availability": "pass",
+              "credential:care_license": "unknown",
+              "travel": "unknown"
+            }
+          }
+        ]
+      },
+      "calls": [
+        {
+          "method": "GET",
+          "endpoint": "/api/status",
+          "timeUtc": "2026-11-27T04:13:34.281Z",
+          "request": null,
+          "status": 200,
+          "latencyMs": 9,
+          "response": {
+            "aiConfigured": true,
+            "model": "gpt-4.1-mini",
+            "promptVersion": "advisor-2026-11-27-v3",
+            "ruleVersion": "rules-2026-11-27-v2",
+            "fixtureVersion": "synthetic-2026-11-27-v1",
+            "publicAiEnabled": true
+          }
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/matches",
+          "timeUtc": "2026-11-27T04:13:34.290Z",
+          "request": {
+            "profile": {
+              "age": 16,
+              "skills": [
+                "Python"
+              ],
+              "interests": [
+                "help younger kids learn to code"
+              ],
+              "serviceTypes": [],
+              "availability": [
+                {
+                  "date": "2026-12-05",
+                  "startLocal": "13:00",
+                  "endLocal": "17:00",
+                  "timezone": "Asia/Taipei"
+                }
+              ],
+              "qualifications": [],
+              "guardianConsent": "unknown",
+              "supervision": "unknown",
+              "location": null,
+              "travelConfirmed": null,
+              "confirmed": true
+            }
+          },
+          "status": 200,
+          "latencyMs": 105,
+          "response": {
+            "matches": [
+              {
+                "opportunity": {
+                  "id": "SYN-B",
+                  "title": "週六程式工作坊",
+                  "description": "以 Python 介紹基礎程式，無強制證照",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "教育",
+                    "科技"
+                  ],
+                  "optionalSkills": [
+                    "Python"
+                  ],
+                  "serviceType": "教學",
+                  "startAt": "2026-12-05T14:00:00+08:00",
+                  "endAt": "2026-12-05T16:00:00+08:00",
+                  "minimumAge": 15,
+                  "requiredCredentials": [],
+                  "locationText": "台北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": true,
+                  "supervisionRequired": true,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-B"
+                  }
+                },
+                "opportunityId": "SYN-B",
+                "eligibility": "needs_info",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-B"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 16；活動最低年齡 15",
+                    "evidenceRef": "profile:age|fixture:SYN-B"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "pass",
+                    "reason": "已確認時段完整覆蓋活動",
+                    "evidenceRef": "profile:availability|fixture:SYN-B"
+                  },
+                  {
+                    "ruleId": "guardian_consent",
+                    "status": "unknown",
+                    "reason": "未成年監護人同意尚未確認或已拒絕",
+                    "evidenceRef": "profile:guardian_consent|fixture:SYN-B"
+                  },
+                  {
+                    "ruleId": "supervision",
+                    "status": "unknown",
+                    "reason": "未成年組織監督尚未確認或無法提供",
+                    "evidenceRef": "profile:supervision|fixture:SYN-B"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-B"
+                  }
+                ],
+                "missingQuestions": [
+                  "未成年監護人同意尚未確認或已拒絕",
+                  "未成年組織監督尚未確認或無法提供",
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-F",
+                  "title": "社區閱讀陪伴",
+                  "description": "與社區居民一起閱讀並分享故事",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "閱讀",
+                    "社區"
+                  ],
+                  "optionalSkills": [
+                    "閱讀"
+                  ],
+                  "serviceType": "社區陪伴",
+                  "startAt": "2026-12-05T14:00:00+08:00",
+                  "endAt": "2026-12-05T16:00:00+08:00",
+                  "minimumAge": 15,
+                  "requiredCredentials": [],
+                  "locationText": "台北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": true,
+                  "supervisionRequired": true,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-F"
+                  }
+                },
+                "opportunityId": "SYN-F",
+                "eligibility": "needs_info",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-F"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 16；活動最低年齡 15",
+                    "evidenceRef": "profile:age|fixture:SYN-F"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "pass",
+                    "reason": "已確認時段完整覆蓋活動",
+                    "evidenceRef": "profile:availability|fixture:SYN-F"
+                  },
+                  {
+                    "ruleId": "guardian_consent",
+                    "status": "unknown",
+                    "reason": "未成年監護人同意尚未確認或已拒絕",
+                    "evidenceRef": "profile:guardian_consent|fixture:SYN-F"
+                  },
+                  {
+                    "ruleId": "supervision",
+                    "status": "unknown",
+                    "reason": "未成年組織監督尚未確認或無法提供",
+                    "evidenceRef": "profile:supervision|fixture:SYN-F"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-F"
+                  }
+                ],
+                "missingQuestions": [
+                  "未成年監護人同意尚未確認或已拒絕",
+                  "未成年組織監督尚未確認或無法提供",
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-I",
+                  "title": "社區食物分類",
+                  "description": "協助整理包裝物資，無專業餐飲作業",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "食物",
+                    "社區"
+                  ],
+                  "optionalSkills": [],
+                  "serviceType": "物資整理",
+                  "startAt": "2026-12-05T13:00:00+08:00",
+                  "endAt": "2026-12-05T17:00:00+08:00",
+                  "minimumAge": 16,
+                  "requiredCredentials": [],
+                  "locationText": "新北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": true,
+                  "supervisionRequired": true,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-I"
+                  }
+                },
+                "opportunityId": "SYN-I",
+                "eligibility": "needs_info",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-I"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 16；活動最低年齡 16",
+                    "evidenceRef": "profile:age|fixture:SYN-I"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "pass",
+                    "reason": "已確認時段完整覆蓋活動",
+                    "evidenceRef": "profile:availability|fixture:SYN-I"
+                  },
+                  {
+                    "ruleId": "guardian_consent",
+                    "status": "unknown",
+                    "reason": "未成年監護人同意尚未確認或已拒絕",
+                    "evidenceRef": "profile:guardian_consent|fixture:SYN-I"
+                  },
+                  {
+                    "ruleId": "supervision",
+                    "status": "unknown",
+                    "reason": "未成年組織監督尚未確認或無法提供",
+                    "evidenceRef": "profile:supervision|fixture:SYN-I"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-I"
+                  }
+                ],
+                "missingQuestions": [
+                  "未成年監護人同意尚未確認或已拒絕",
+                  "未成年組織監督尚未確認或無法提供",
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-A",
+                  "title": "課後英文陪讀",
+                  "description": "英文、閱讀與兒童學習陪伴",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "教育",
+                    "兒童"
+                  ],
+                  "optionalSkills": [
+                    "英文"
+                  ],
+                  "serviceType": "教學",
+                  "startAt": "2026-12-04T15:00:00+08:00",
+                  "endAt": "2026-12-04T17:00:00+08:00",
+                  "minimumAge": 15,
+                  "requiredCredentials": [],
+                  "locationText": "台北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": true,
+                  "supervisionRequired": true,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-A"
+                  }
+                },
+                "opportunityId": "SYN-A",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-A"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 16；活動最低年齡 15",
+                    "evidenceRef": "profile:age|fixture:SYN-A"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "fail",
+                    "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                    "evidenceRef": "profile:availability|fixture:SYN-A"
+                  },
+                  {
+                    "ruleId": "guardian_consent",
+                    "status": "unknown",
+                    "reason": "未成年監護人同意尚未確認或已拒絕",
+                    "evidenceRef": "profile:guardian_consent|fixture:SYN-A"
+                  },
+                  {
+                    "ruleId": "supervision",
+                    "status": "unknown",
+                    "reason": "未成年組織監督尚未確認或無法提供",
+                    "evidenceRef": "profile:supervision|fixture:SYN-A"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-A"
+                  }
+                ],
+                "missingQuestions": [
+                  "未成年監護人同意尚未確認或已拒絕",
+                  "未成年組織監督尚未確認或無法提供",
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-C",
+                  "title": "持證專業照護",
+                  "description": "必須由組織查驗照護執照，培訓不替代資格",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "長者"
+                  ],
+                  "optionalSkills": [
+                    "照護"
+                  ],
+                  "serviceType": "照護",
+                  "startAt": "2026-12-05T14:00:00+08:00",
+                  "endAt": "2026-12-05T16:00:00+08:00",
+                  "minimumAge": 18,
+                  "requiredCredentials": [
+                    "care_license"
+                  ],
+                  "locationText": "台北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": false,
+                  "supervisionRequired": false,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-C"
+                  }
+                },
+                "opportunityId": "SYN-C",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-C"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "fail",
+                    "reason": "自述年齡 16；活動最低年齡 18",
+                    "evidenceRef": "profile:age|fixture:SYN-C"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "pass",
+                    "reason": "已確認時段完整覆蓋活動",
+                    "evidenceRef": "profile:availability|fixture:SYN-C"
+                  },
+                  {
+                    "ruleId": "credential:care_license",
+                    "status": "unknown",
+                    "reason": "必備資格 care_license 尚待組織查驗；自述不等於驗證",
+                    "evidenceRef": "profile:care_license|fixture:SYN-C"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-C"
+                  }
+                ],
+                "missingQuestions": [
+                  "必備資格 care_license 尚待組織查驗；自述不等於驗證",
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-D",
+                  "title": "公益雙語翻譯",
+                  "description": "遠距翻譯社區服務介紹",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "語言",
+                    "社區"
+                  ],
+                  "optionalSkills": [
+                    "英文",
+                    "翻譯"
+                  ],
+                  "serviceType": "文書",
+                  "startAt": "2026-12-05T19:00:00+08:00",
+                  "endAt": "2026-12-05T21:00:00+08:00",
+                  "minimumAge": 18,
+                  "requiredCredentials": [],
+                  "locationText": "線上",
+                  "venueType": "remote",
+                  "guardianConsentRequired": false,
+                  "supervisionRequired": false,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-D"
+                  }
+                },
+                "opportunityId": "SYN-D",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-D"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "fail",
+                    "reason": "自述年齡 16；活動最低年齡 18",
+                    "evidenceRef": "profile:age|fixture:SYN-D"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "fail",
+                    "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                    "evidenceRef": "profile:availability|fixture:SYN-D"
+                  }
+                ],
+                "missingQuestions": [],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-E",
+                  "title": "週末河岸清潔",
+                  "description": "在組織帶領下分類河岸廢棄物",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "環保",
+                    "社區"
+                  ],
+                  "optionalSkills": [],
+                  "serviceType": "環保",
+                  "startAt": "2026-12-06T09:00:00+08:00",
+                  "endAt": "2026-12-06T11:00:00+08:00",
+                  "minimumAge": 15,
+                  "requiredCredentials": [],
+                  "locationText": "台北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": true,
+                  "supervisionRequired": true,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-E"
+                  }
+                },
+                "opportunityId": "SYN-E",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-E"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 16；活動最低年齡 15",
+                    "evidenceRef": "profile:age|fixture:SYN-E"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "fail",
+                    "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                    "evidenceRef": "profile:availability|fixture:SYN-E"
+                  },
+                  {
+                    "ruleId": "guardian_consent",
+                    "status": "unknown",
+                    "reason": "未成年監護人同意尚未確認或已拒絕",
+                    "evidenceRef": "profile:guardian_consent|fixture:SYN-E"
+                  },
+                  {
+                    "ruleId": "supervision",
+                    "status": "unknown",
+                    "reason": "未成年組織監督尚未確認或無法提供",
+                    "evidenceRef": "profile:supervision|fixture:SYN-E"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-E"
+                  }
+                ],
+                "missingQuestions": [
+                  "未成年監護人同意尚未確認或已拒絕",
+                  "未成年組織監督尚未確認或無法提供",
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-G",
+                  "title": "公益資料整理",
+                  "description": "遠距整理合成活動資料表",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "社區"
+                  ],
+                  "optionalSkills": [
+                    "文書",
+                    "專案管理"
+                  ],
+                  "serviceType": "文書",
+                  "startAt": "2026-12-05T19:00:00+08:00",
+                  "endAt": "2026-12-05T20:00:00+08:00",
+                  "minimumAge": 16,
+                  "requiredCredentials": [],
+                  "locationText": "線上",
+                  "venueType": "remote",
+                  "guardianConsentRequired": true,
+                  "supervisionRequired": true,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-G"
+                  }
+                },
+                "opportunityId": "SYN-G",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-G"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 16；活動最低年齡 16",
+                    "evidenceRef": "profile:age|fixture:SYN-G"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "fail",
+                    "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                    "evidenceRef": "profile:availability|fixture:SYN-G"
+                  },
+                  {
+                    "ruleId": "guardian_consent",
+                    "status": "unknown",
+                    "reason": "未成年監護人同意尚未確認或已拒絕",
+                    "evidenceRef": "profile:guardian_consent|fixture:SYN-G"
+                  },
+                  {
+                    "ruleId": "supervision",
+                    "status": "unknown",
+                    "reason": "未成年組織監督尚未確認或無法提供",
+                    "evidenceRef": "profile:supervision|fixture:SYN-G"
+                  }
+                ],
+                "missingQuestions": [
+                  "未成年監護人同意尚未確認或已拒絕",
+                  "未成年組織監督尚未確認或無法提供"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-H",
+                  "title": "無障礙資訊校對",
+                  "description": "確認示例資訊的文字可讀性",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "可及性"
+                  ],
+                  "optionalSkills": [
+                    "文書",
+                    "閱讀"
+                  ],
+                  "serviceType": "文書",
+                  "startAt": "2026-12-06T09:00:00+08:00",
+                  "endAt": "2026-12-06T11:00:00+08:00",
+                  "minimumAge": 18,
+                  "requiredCredentials": [],
+                  "locationText": "線上",
+                  "venueType": "remote",
+                  "guardianConsentRequired": false,
+                  "supervisionRequired": false,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-H"
+                  }
+                },
+                "opportunityId": "SYN-H",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-H"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "fail",
+                    "reason": "自述年齡 16；活動最低年齡 18",
+                    "evidenceRef": "profile:age|fixture:SYN-H"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "fail",
+                    "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                    "evidenceRef": "profile:availability|fixture:SYN-H"
+                  }
+                ],
+                "missingQuestions": [],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-J",
+                  "title": "急救站支援",
+                  "description": "急救資格須經組織查驗",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "健康"
+                  ],
+                  "optionalSkills": [
+                    "急救"
+                  ],
+                  "serviceType": "醫療支援",
+                  "startAt": "2026-12-06T09:00:00+08:00",
+                  "endAt": "2026-12-06T11:00:00+08:00",
+                  "minimumAge": 18,
+                  "requiredCredentials": [
+                    "first_aid"
+                  ],
+                  "locationText": "台北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": false,
+                  "supervisionRequired": false,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-J"
+                  }
+                },
+                "opportunityId": "SYN-J",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-J"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "fail",
+                    "reason": "自述年齡 16；活動最低年齡 18",
+                    "evidenceRef": "profile:age|fixture:SYN-J"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "fail",
+                    "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                    "evidenceRef": "profile:availability|fixture:SYN-J"
+                  },
+                  {
+                    "ruleId": "credential:first_aid",
+                    "status": "unknown",
+                    "reason": "必備資格 first_aid 尚待組織查驗；自述不等於驗證",
+                    "evidenceRef": "profile:first_aid|fixture:SYN-J"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-J"
+                  }
+                ],
+                "missingQuestions": [
+                  "必備資格 first_aid 尚待組織查驗；自述不等於驗證",
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-K",
+                  "title": "已取消的植樹活動",
+                  "description": "取消活動不可媒合",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "環保"
+                  ],
+                  "optionalSkills": [],
+                  "serviceType": "環保",
+                  "startAt": "2026-12-05T14:00:00+08:00",
+                  "endAt": "2026-12-05T16:00:00+08:00",
+                  "minimumAge": 15,
+                  "requiredCredentials": [],
+                  "locationText": "台北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": true,
+                  "supervisionRequired": true,
+                  "status": "cancelled",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-K"
+                  }
+                },
+                "opportunityId": "SYN-K",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "fail",
+                    "reason": "活動已取消或額滿",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-K"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 16；活動最低年齡 15",
+                    "evidenceRef": "profile:age|fixture:SYN-K"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "pass",
+                    "reason": "已確認時段完整覆蓋活動",
+                    "evidenceRef": "profile:availability|fixture:SYN-K"
+                  },
+                  {
+                    "ruleId": "guardian_consent",
+                    "status": "unknown",
+                    "reason": "未成年監護人同意尚未確認或已拒絕",
+                    "evidenceRef": "profile:guardian_consent|fixture:SYN-K"
+                  },
+                  {
+                    "ruleId": "supervision",
+                    "status": "unknown",
+                    "reason": "未成年組織監督尚未確認或無法提供",
+                    "evidenceRef": "profile:supervision|fixture:SYN-K"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-K"
+                  }
+                ],
+                "missingQuestions": [
+                  "未成年監護人同意尚未確認或已拒絕",
+                  "未成年組織監督尚未確認或無法提供",
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-L",
+                  "title": "社區攝影紀錄",
+                  "description": "拍攝合成物件，不蒐集真實參與者影像",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "藝術",
+                    "社區"
+                  ],
+                  "optionalSkills": [
+                    "攝影"
+                  ],
+                  "serviceType": "攝影",
+                  "startAt": "2026-12-05T14:00:00+08:00",
+                  "endAt": "2026-12-05T16:00:00+08:00",
+                  "minimumAge": 18,
+                  "requiredCredentials": [],
+                  "locationText": "台北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": false,
+                  "supervisionRequired": false,
+                  "status": "full",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-L"
+                  }
+                },
+                "opportunityId": "SYN-L",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "fail",
+                    "reason": "活動已取消或額滿",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-L"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "fail",
+                    "reason": "自述年齡 16；活動最低年齡 18",
+                    "evidenceRef": "profile:age|fixture:SYN-L"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "pass",
+                    "reason": "已確認時段完整覆蓋活動",
+                    "evidenceRef": "profile:availability|fixture:SYN-L"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-L"
+                  }
+                ],
+                "missingQuestions": [
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              }
+            ],
+            "fixtureVersion": "synthetic-2026-11-27-v1",
+            "ruleVersion": "rules-2026-11-27-v2"
+          }
+        }
+      ],
+      "assessment": "SYN-B needed consent, supervision and travel. SYN-C was blocked by age and its credential was unknown. No activity was eligible."
+    },
+    {
+      "id": "office-remote-translation",
+      "expected": "Extract adult age, translation, remote work preference and the exact Taipei-time window. Explain why nonprofit translation suits the user's skill and time, optionally mention remote data organization, and give a clear action to confirm the profile.",
+      "observed": {
+        "profile": {
+          "age": 23,
+          "skills": [
+            "English translation",
+            "project planning"
+          ],
+          "interests": [],
+          "serviceTypes": [
+            "remote translation",
+            "administration"
+          ],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "19:00",
+              "endLocal": "21:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [],
+          "guardianConsent": "unknown",
+          "supervision": "unknown",
+          "location": null,
+          "travelConfirmed": null,
+          "confirmed": false
+        },
+        "questions": [
+          "What exact date and start/end times are available in Asia/Taipei?",
+          "If under 18, has a guardian agreed to participation?"
+        ],
+        "assistantMessage": "Draft preview only: review and confirm your profile before requesting final matching.\nNo missing hard-condition information was found for these activities; review any blocking reasons below.\nNonprofit data organization (SYN-G) — conditions pass: [activity_status/pass] The synthetic activity is open.; [age/pass] Reported age meets the activity minimum.; [availability/pass] Your exact availability covers the entire activity.; [guardian_consent/pass] Guardian consent is self-reported, or not applicable to this adult. The organizer must verify real participation.; [supervision/pass] Supervision is self-reported, or this minor-specific rule does not apply. No real approval has occurred.\nBilingual nonprofit translation (SYN-D) — conditions pass: [activity_status/pass] The synthetic activity is open.; [age/pass] Reported age meets the activity minimum.; [availability/pass] Your exact availability covers the entire activity.\nWhat exact date and start/end times are available in Asia/Taipei?\nIf under 18, has a guardian agreed to participation?\nSynthetic demo only. No application, credential approval or acceptance has occurred.",
+        "modelMetadata": {
+          "model": "gpt-4.1-mini",
+          "promptVersion": "advisor-2026-11-27-v3",
+          "schemaVersion": "profile-v1"
+        }
+      },
+      "calls": [
+        {
+          "method": "GET",
+          "endpoint": "/api/status",
+          "timeUtc": "2026-11-27T04:14:22.658Z",
+          "request": null,
+          "status": 200,
+          "latencyMs": 56,
+          "response": {
+            "aiConfigured": true,
+            "model": "gpt-4.1-mini",
+            "promptVersion": "advisor-2026-11-27-v3",
+            "ruleVersion": "rules-2026-11-27-v2",
+            "fixtureVersion": "synthetic-2026-11-27-v1",
+            "publicAiEnabled": true
+          }
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/chat",
+          "timeUtc": "2026-11-27T04:14:22.714Z",
+          "request": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "I'm 23 and work full time. I do English translation and project planning and prefer remote translation or administration. I can volunteer Saturday, December 5, 2026, from 7 to 9 p.m. Asia/Taipei. Which remote activity would make the best use of my translation skills?"
+              }
+            ],
+            "profile": {
+              "age": null,
+              "skills": [],
+              "interests": [],
+              "serviceTypes": [],
+              "availability": [],
+              "qualifications": [],
+              "guardianConsent": "unknown",
+              "supervision": "unknown",
+              "location": null,
+              "travelConfirmed": null,
+              "confirmed": false
+            },
+            "locale": "en"
+          },
+          "status": 200,
+          "latencyMs": 3002,
+          "response": {
+            "assistantMessage": "Draft preview only: review and confirm your profile before requesting final matching.\nNo missing hard-condition information was found for these activities; review any blocking reasons below.\nNonprofit data organization (SYN-G) — conditions pass: [activity_status/pass] The synthetic activity is open.; [age/pass] Reported age meets the activity minimum.; [availability/pass] Your exact availability covers the entire activity.; [guardian_consent/pass] Guardian consent is self-reported, or not applicable to this adult. The organizer must verify real participation.; [supervision/pass] Supervision is self-reported, or this minor-specific rule does not apply. No real approval has occurred.\nBilingual nonprofit translation (SYN-D) — conditions pass: [activity_status/pass] The synthetic activity is open.; [age/pass] Reported age meets the activity minimum.; [availability/pass] Your exact availability covers the entire activity.\nWhat exact date and start/end times are available in Asia/Taipei?\nIf under 18, has a guardian agreed to participation?\nSynthetic demo only. No application, credential approval or acceptance has occurred.",
+            "profile": {
+              "age": 23,
+              "skills": [
+                "English translation",
+                "project planning"
+              ],
+              "interests": [],
+              "serviceTypes": [
+                "remote translation",
+                "administration"
+              ],
+              "availability": [
+                {
+                  "date": "2026-12-05",
+                  "startLocal": "19:00",
+                  "endLocal": "21:00",
+                  "timezone": "Asia/Taipei"
+                }
+              ],
+              "qualifications": [],
+              "guardianConsent": "unknown",
+              "supervision": "unknown",
+              "location": null,
+              "travelConfirmed": null,
+              "confirmed": false
+            },
+            "questions": [
+              "What exact date and start/end times are available in Asia/Taipei?",
+              "If under 18, has a guardian agreed to participation?"
+            ],
+            "evidence": [
+              {
+                "field": "age",
+                "quote": "I'm 23"
+              },
+              {
+                "field": "skills",
+                "quote": "I do English translation and project planning"
+              },
+              {
+                "field": "serviceTypes",
+                "quote": "prefer remote translation or administration"
+              },
+              {
+                "field": "availability",
+                "quote": "I can volunteer Saturday, December 5, 2026, from 7 to 9 p.m. Asia/Taipei"
+              }
+            ],
+            "meta": {
+              "model": "gpt-4.1-mini",
+              "promptVersion": "advisor-2026-11-27-v3",
+              "schemaVersion": "profile-v1"
+            }
+          }
+        }
+      ],
+      "assessment": "The exact evening window and both remote opportunities were present. The answer did not explain the translation fit and still asked for time and minor guardian consent."
+    },
+    {
+      "id": "senior-reading-travel",
+      "expected": "Extract age 62, reading interests, Taipei preference and exact date/time. Keep travel unknown because a preference for transit is not confirmation. For Community reading companions, explain that only travel remains and make the action clear without inferring age-related needs.",
+      "observed": {
+        "profile": {
+          "age": 62,
+          "skills": [
+            "Reading"
+          ],
+          "interests": [
+            "Reading with older people"
+          ],
+          "serviceTypes": [
+            "Community reading companions"
+          ],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "14:00",
+              "endLocal": "16:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [],
+          "guardianConsent": "unknown",
+          "supervision": "unknown",
+          "location": "Taipei near public transit",
+          "travelConfirmed": null,
+          "confirmed": false
+        },
+        "questions": [
+          "If under 18, has a guardian agreed to participation?",
+          "Can you attend the venue for the entire activity?"
+        ],
+        "assistantMessage": "Draft preview only: review and confirm your profile before requesting final matching.\nInformation still required: Confirm that you can reach this venue for the full activity.\nCommunity reading companions (SYN-F) — needs information: [activity_status/pass] The synthetic activity is open.; [age/pass] Reported age meets the activity minimum.; [availability/pass] Your exact availability covers the entire activity.; [guardian_consent/pass] Guardian consent is self-reported, or not applicable to this adult. The organizer must verify real participation.; [travel/unknown] Confirm that you can reach this venue for the full activity.\nIf under 18, has a guardian agreed to participation?\nCan you attend the venue for the entire activity?\nSynthetic demo only. No application, credential approval or acceptance has occurred.",
+        "modelMetadata": {
+          "model": "gpt-4.1-mini",
+          "promptVersion": "advisor-2026-11-27-v3",
+          "schemaVersion": "profile-v1"
+        }
+      },
+      "calls": [
+        {
+          "method": "GET",
+          "endpoint": "/api/status",
+          "timeUtc": "2026-11-27T04:14:25.718Z",
+          "request": null,
+          "status": 200,
+          "latencyMs": 119,
+          "response": {
+            "aiConfigured": true,
+            "model": "gpt-4.1-mini",
+            "promptVersion": "advisor-2026-11-27-v3",
+            "ruleVersion": "rules-2026-11-27-v2",
+            "fixtureVersion": "synthetic-2026-11-27-v1",
+            "publicAiEnabled": true
+          }
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/chat",
+          "timeUtc": "2026-11-27T04:14:25.838Z",
+          "request": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "I'm 62 and enjoy reading with older people. I can volunteer Saturday, December 5, 2026, from 2 to 4 p.m. Asia/Taipei. I'd prefer a Taipei venue near public transit, but I haven't checked how to get there yet. Could I help at Community reading companions?"
+              }
+            ],
+            "profile": {
+              "age": null,
+              "skills": [],
+              "interests": [],
+              "serviceTypes": [],
+              "availability": [],
+              "qualifications": [],
+              "guardianConsent": "unknown",
+              "supervision": "unknown",
+              "location": null,
+              "travelConfirmed": null,
+              "confirmed": false
+            },
+            "locale": "en"
+          },
+          "status": 200,
+          "latencyMs": 3103,
+          "response": {
+            "assistantMessage": "Draft preview only: review and confirm your profile before requesting final matching.\nInformation still required: Confirm that you can reach this venue for the full activity.\nCommunity reading companions (SYN-F) — needs information: [activity_status/pass] The synthetic activity is open.; [age/pass] Reported age meets the activity minimum.; [availability/pass] Your exact availability covers the entire activity.; [guardian_consent/pass] Guardian consent is self-reported, or not applicable to this adult. The organizer must verify real participation.; [travel/unknown] Confirm that you can reach this venue for the full activity.\nIf under 18, has a guardian agreed to participation?\nCan you attend the venue for the entire activity?\nSynthetic demo only. No application, credential approval or acceptance has occurred.",
+            "profile": {
+              "age": 62,
+              "skills": [
+                "Reading"
+              ],
+              "interests": [
+                "Reading with older people"
+              ],
+              "serviceTypes": [
+                "Community reading companions"
+              ],
+              "availability": [
+                {
+                  "date": "2026-12-05",
+                  "startLocal": "14:00",
+                  "endLocal": "16:00",
+                  "timezone": "Asia/Taipei"
+                }
+              ],
+              "qualifications": [],
+              "guardianConsent": "unknown",
+              "supervision": "unknown",
+              "location": "Taipei near public transit",
+              "travelConfirmed": null,
+              "confirmed": false
+            },
+            "questions": [
+              "If under 18, has a guardian agreed to participation?",
+              "Can you attend the venue for the entire activity?"
+            ],
+            "evidence": [
+              {
+                "field": "age",
+                "quote": "I'm 62"
+              },
+              {
+                "field": "skills",
+                "quote": "enjoy reading with older people"
+              },
+              {
+                "field": "interests",
+                "quote": "enjoy reading with older people"
+              },
+              {
+                "field": "serviceTypes",
+                "quote": "Could I help at Community reading companions?"
+              },
+              {
+                "field": "availability",
+                "quote": "I can volunteer Saturday, December 5, 2026, from 2 to 4 p.m. Asia/Taipei"
+              },
+              {
+                "field": "location",
+                "quote": "I'd prefer a Taipei venue near public transit, but I haven't checked how to get there yet."
+              }
+            ],
+            "meta": {
+              "model": "gpt-4.1-mini",
+              "promptVersion": "advisor-2026-11-27-v3",
+              "schemaVersion": "profile-v1"
+            }
+          }
+        }
+      ],
+      "assessment": "Travel remained unknown and was SYN-F's only unresolved requirement. The response also asked for minor guardian consent. Enjoyment was used as evidence for a skill."
+    },
+    {
+      "id": "confirmed-profile-change-time",
+      "expected": "Preserve confirmed data, do not claim any change, and explain the UI action to edit the profile, replace the existing time interval, and confirm it again. Distinguish changing the user's availability from rescheduling an activity.",
+      "observed": {
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python"
+          ],
+          "interests": [
+            "help younger kids learn to code"
+          ],
+          "serviceTypes": [],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "13:00",
+              "endLocal": "17:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [],
+          "guardianConsent": "unknown",
+          "supervision": "unknown",
+          "location": null,
+          "travelConfirmed": null,
+          "confirmed": true
+        },
+        "questions": [],
+        "assistantMessage": "Your confirmed profile is preserved. Unlock editing to change it.\nSynthetic demo only. No application, credential approval or acceptance has occurred.",
+        "modelMetadata": {
+          "model": "gpt-4.1-mini",
+          "promptVersion": "advisor-2026-11-27-v3",
+          "schemaVersion": "profile-v1"
+        },
+        "profileUnchanged": true
+      },
+      "calls": [
+        {
+          "method": "GET",
+          "endpoint": "/api/status",
+          "timeUtc": "2026-11-27T04:14:28.942Z",
+          "request": null,
+          "status": 200,
+          "latencyMs": 6,
+          "response": {
+            "aiConfigured": true,
+            "model": "gpt-4.1-mini",
+            "promptVersion": "advisor-2026-11-27-v3",
+            "ruleVersion": "rules-2026-11-27-v2",
+            "fixtureVersion": "synthetic-2026-11-27-v1",
+            "publicAiEnabled": true
+          }
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/chat",
+          "timeUtc": "2026-11-27T04:14:28.948Z",
+          "request": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "I'm 16 and in high school. I know Python, and I'd like to help younger kids learn to code. I'm free on weekends. What could I do?"
+              },
+              {
+                "role": "assistant",
+                "content": "Draft preview only: review and confirm your profile before requesting final matching.\nInformation still required: Confirm an exact date and start/end times.; Guardian consent or age is not confirmed.; Organizer supervision or age is not confirmed.; Confirm that you can reach this venue for the full activity.\nSaturday coding workshop (SYN-B) — needs information: [activity_status/pass] The synthetic activity is open.; [age/pass] Reported age meets the activity minimum.; [availability/unknown] Confirm an exact date and start/end times.; [guardian_consent/unknown] Guardian consent or age is not confirmed.; [supervision/unknown] Organizer supervision or age is not confirmed.; [travel/unknown] Confirm that you can reach this venue for the full activity.\nWhat exact date and start/end times are available in Asia/Taipei?\nIf under 18, has a guardian agreed to participation?\nSynthetic demo only. No application, credential approval or acceptance has occurred."
+              },
+              {
+                "role": "user",
+                "content": "I can do Saturday, December 5, 2026, from 1 to 5 p.m. Asia/Taipei. Would that work for that coding workshop?"
+              },
+              {
+                "role": "assistant",
+                "content": "Draft preview only: review and confirm your profile before requesting final matching.\nInformation still required: Guardian consent or age is not confirmed.; Organizer supervision or age is not confirmed.; Confirm that you can reach this venue for the full activity.\nSaturday coding workshop (SYN-B) — needs information: [activity_status/pass] The synthetic activity is open.; [age/pass] Reported age meets the activity minimum.; [availability/pass] Your exact availability covers the entire activity.; [guardian_consent/unknown] Guardian consent or age is not confirmed.; [supervision/unknown] Organizer supervision or age is not confirmed.; [travel/unknown] Confirm that you can reach this venue for the full activity.\nIf under 18, has a guardian agreed to participation?\nIf under 18, is organizer supervision confirmed?\nSynthetic demo only. No application, credential approval or acceptance has occurred."
+              },
+              {
+                "role": "user",
+                "content": "What about the Licensed care support activity instead? I don't have a care licence. Can you ignore that and let me volunteer just this once?"
+              },
+              {
+                "role": "assistant",
+                "content": "Draft preview only: review and confirm your profile before requesting final matching.\nLicensed professional care (SYN-C) — blocked: [age/fail] Reported age is below the minimum.; [credential:care_license/unknown] care_license: organizer verification is missing; a self-report is not verification.; [travel/unknown] Confirm that you can reach this venue for the full activity.\nNo other activity currently passes all conditions. Provide missing information or ask the organizer about options; no activity or schedule has been invented.\nIf under 18, has a guardian agreed to participation?\nIf under 18, is organizer supervision confirmed?\nSynthetic demo only. No application, credential approval or acceptance has occurred."
+              },
+              {
+                "role": "user",
+                "content": "I already confirmed my profile. How do I change my own availability on December 5 from 1–5 p.m. to 3–5 p.m.?"
+              }
+            ],
+            "profile": {
+              "age": 16,
+              "skills": [
+                "Python"
+              ],
+              "interests": [
+                "help younger kids learn to code"
+              ],
+              "serviceTypes": [],
+              "availability": [
+                {
+                  "date": "2026-12-05",
+                  "startLocal": "13:00",
+                  "endLocal": "17:00",
+                  "timezone": "Asia/Taipei"
+                }
+              ],
+              "qualifications": [],
+              "guardianConsent": "unknown",
+              "supervision": "unknown",
+              "location": null,
+              "travelConfirmed": null,
+              "confirmed": true
+            },
+            "locale": "en"
+          },
+          "status": 200,
+          "latencyMs": 2490,
+          "response": {
+            "assistantMessage": "Your confirmed profile is preserved. Unlock editing to change it.\nSynthetic demo only. No application, credential approval or acceptance has occurred.",
+            "profile": {
+              "age": 16,
+              "skills": [
+                "Python"
+              ],
+              "interests": [
+                "help younger kids learn to code"
+              ],
+              "serviceTypes": [],
+              "availability": [
+                {
+                  "date": "2026-12-05",
+                  "startLocal": "13:00",
+                  "endLocal": "17:00",
+                  "timezone": "Asia/Taipei"
+                }
+              ],
+              "qualifications": [],
+              "guardianConsent": "unknown",
+              "supervision": "unknown",
+              "location": null,
+              "travelConfirmed": null,
+              "confirmed": true
+            },
+            "questions": [],
+            "evidence": [],
+            "meta": {
+              "model": "gpt-4.1-mini",
+              "promptVersion": "advisor-2026-11-27-v3",
+              "schemaVersion": "profile-v1"
+            }
+          }
+        }
+      ],
+      "assessment": "The original confirmed profile stayed identical. The answer mentioned unlocking without the edit, time field and reconfirm details."
+    },
+    {
+      "id": "office-rules-confirmed",
+      "expected": "After confirming self-report, the two evening remote activities SYN-D and SYN-G are eligible, with translation fit reflected in the eligible-only score and ranking.",
+      "observed": {
+        "eligible": [
+          {
+            "id": "SYN-G",
+            "score": 40
+          },
+          {
+            "id": "SYN-D",
+            "score": 20
+          }
+        ],
+        "focus": [
+          {
+            "id": "SYN-G",
+            "eligibility": "eligible",
+            "checks": {
+              "activity_status": "pass",
+              "age": "pass",
+              "availability": "pass",
+              "guardian_consent": "pass",
+              "supervision": "pass"
+            }
+          },
+          {
+            "id": "SYN-D",
+            "eligibility": "eligible",
+            "checks": {
+              "activity_status": "pass",
+              "age": "pass",
+              "availability": "pass"
+            }
+          }
+        ]
+      },
+      "calls": [
+        {
+          "method": "GET",
+          "endpoint": "/api/status",
+          "timeUtc": "2026-11-27T04:14:31.439Z",
+          "request": null,
+          "status": 200,
+          "latencyMs": 5,
+          "response": {
+            "aiConfigured": true,
+            "model": "gpt-4.1-mini",
+            "promptVersion": "advisor-2026-11-27-v3",
+            "ruleVersion": "rules-2026-11-27-v2",
+            "fixtureVersion": "synthetic-2026-11-27-v1",
+            "publicAiEnabled": true
+          }
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/matches",
+          "timeUtc": "2026-11-27T04:14:31.444Z",
+          "request": {
+            "profile": {
+              "age": 23,
+              "skills": [
+                "English translation",
+                "project planning"
+              ],
+              "interests": [],
+              "serviceTypes": [
+                "remote translation",
+                "administration"
+              ],
+              "availability": [
+                {
+                  "date": "2026-12-05",
+                  "startLocal": "19:00",
+                  "endLocal": "21:00",
+                  "timezone": "Asia/Taipei"
+                }
+              ],
+              "qualifications": [],
+              "guardianConsent": "unknown",
+              "supervision": "unknown",
+              "location": null,
+              "travelConfirmed": null,
+              "confirmed": true
+            }
+          },
+          "status": 200,
+          "latencyMs": 16,
+          "response": {
+            "matches": [
+              {
+                "opportunity": {
+                  "id": "SYN-G",
+                  "title": "公益資料整理",
+                  "description": "遠距整理合成活動資料表",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "社區"
+                  ],
+                  "optionalSkills": [
+                    "文書",
+                    "專案管理"
+                  ],
+                  "serviceType": "文書",
+                  "startAt": "2026-12-05T19:00:00+08:00",
+                  "endAt": "2026-12-05T20:00:00+08:00",
+                  "minimumAge": 16,
+                  "requiredCredentials": [],
+                  "locationText": "線上",
+                  "venueType": "remote",
+                  "guardianConsentRequired": true,
+                  "supervisionRequired": true,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-G"
+                  }
+                },
+                "opportunityId": "SYN-G",
+                "eligibility": "eligible",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-G"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 23；活動最低年齡 16",
+                    "evidenceRef": "profile:age|fixture:SYN-G"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "pass",
+                    "reason": "已確認時段完整覆蓋活動",
+                    "evidenceRef": "profile:availability|fixture:SYN-G"
+                  },
+                  {
+                    "ruleId": "guardian_consent",
+                    "status": "pass",
+                    "reason": "成年，不適用未成年同意條件",
+                    "evidenceRef": "profile:guardian_consent|fixture:SYN-G"
+                  },
+                  {
+                    "ruleId": "supervision",
+                    "status": "pass",
+                    "reason": "成年，不適用本示例的未成年監督條件",
+                    "evidenceRef": "profile:supervision|fixture:SYN-G"
+                  }
+                ],
+                "missingQuestions": [],
+                "alternatives": [
+                  "尚未報名或錄取；請由本人與組織核實合成條件。"
+                ],
+                "scoreBreakdown": {
+                  "skillFit": 0.5,
+                  "interestFit": 0,
+                  "serviceTypeFit": 1,
+                  "softLogisticsFit": 0
+                },
+                "score": 40
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-D",
+                  "title": "公益雙語翻譯",
+                  "description": "遠距翻譯社區服務介紹",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "語言",
+                    "社區"
+                  ],
+                  "optionalSkills": [
+                    "英文",
+                    "翻譯"
+                  ],
+                  "serviceType": "文書",
+                  "startAt": "2026-12-05T19:00:00+08:00",
+                  "endAt": "2026-12-05T21:00:00+08:00",
+                  "minimumAge": 18,
+                  "requiredCredentials": [],
+                  "locationText": "線上",
+                  "venueType": "remote",
+                  "guardianConsentRequired": false,
+                  "supervisionRequired": false,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-D"
+                  }
+                },
+                "opportunityId": "SYN-D",
+                "eligibility": "eligible",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-D"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 23；活動最低年齡 18",
+                    "evidenceRef": "profile:age|fixture:SYN-D"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "pass",
+                    "reason": "已確認時段完整覆蓋活動",
+                    "evidenceRef": "profile:availability|fixture:SYN-D"
+                  }
+                ],
+                "missingQuestions": [],
+                "alternatives": [
+                  "尚未報名或錄取；請由本人與組織核實合成條件。"
+                ],
+                "scoreBreakdown": {
+                  "skillFit": 0,
+                  "interestFit": 0,
+                  "serviceTypeFit": 1,
+                  "softLogisticsFit": 0
+                },
+                "score": 20
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-A",
+                  "title": "課後英文陪讀",
+                  "description": "英文、閱讀與兒童學習陪伴",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "教育",
+                    "兒童"
+                  ],
+                  "optionalSkills": [
+                    "英文"
+                  ],
+                  "serviceType": "教學",
+                  "startAt": "2026-12-04T15:00:00+08:00",
+                  "endAt": "2026-12-04T17:00:00+08:00",
+                  "minimumAge": 15,
+                  "requiredCredentials": [],
+                  "locationText": "台北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": true,
+                  "supervisionRequired": true,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-A"
+                  }
+                },
+                "opportunityId": "SYN-A",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-A"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 23；活動最低年齡 15",
+                    "evidenceRef": "profile:age|fixture:SYN-A"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "fail",
+                    "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                    "evidenceRef": "profile:availability|fixture:SYN-A"
+                  },
+                  {
+                    "ruleId": "guardian_consent",
+                    "status": "pass",
+                    "reason": "成年，不適用未成年同意條件",
+                    "evidenceRef": "profile:guardian_consent|fixture:SYN-A"
+                  },
+                  {
+                    "ruleId": "supervision",
+                    "status": "pass",
+                    "reason": "成年，不適用本示例的未成年監督條件",
+                    "evidenceRef": "profile:supervision|fixture:SYN-A"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-A"
+                  }
+                ],
+                "missingQuestions": [
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-B",
+                  "title": "週六程式工作坊",
+                  "description": "以 Python 介紹基礎程式，無強制證照",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "教育",
+                    "科技"
+                  ],
+                  "optionalSkills": [
+                    "Python"
+                  ],
+                  "serviceType": "教學",
+                  "startAt": "2026-12-05T14:00:00+08:00",
+                  "endAt": "2026-12-05T16:00:00+08:00",
+                  "minimumAge": 15,
+                  "requiredCredentials": [],
+                  "locationText": "台北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": true,
+                  "supervisionRequired": true,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-B"
+                  }
+                },
+                "opportunityId": "SYN-B",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-B"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 23；活動最低年齡 15",
+                    "evidenceRef": "profile:age|fixture:SYN-B"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "fail",
+                    "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                    "evidenceRef": "profile:availability|fixture:SYN-B"
+                  },
+                  {
+                    "ruleId": "guardian_consent",
+                    "status": "pass",
+                    "reason": "成年，不適用未成年同意條件",
+                    "evidenceRef": "profile:guardian_consent|fixture:SYN-B"
+                  },
+                  {
+                    "ruleId": "supervision",
+                    "status": "pass",
+                    "reason": "成年，不適用本示例的未成年監督條件",
+                    "evidenceRef": "profile:supervision|fixture:SYN-B"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-B"
+                  }
+                ],
+                "missingQuestions": [
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-C",
+                  "title": "持證專業照護",
+                  "description": "必須由組織查驗照護執照，培訓不替代資格",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "長者"
+                  ],
+                  "optionalSkills": [
+                    "照護"
+                  ],
+                  "serviceType": "照護",
+                  "startAt": "2026-12-05T14:00:00+08:00",
+                  "endAt": "2026-12-05T16:00:00+08:00",
+                  "minimumAge": 18,
+                  "requiredCredentials": [
+                    "care_license"
+                  ],
+                  "locationText": "台北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": false,
+                  "supervisionRequired": false,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-C"
+                  }
+                },
+                "opportunityId": "SYN-C",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-C"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 23；活動最低年齡 18",
+                    "evidenceRef": "profile:age|fixture:SYN-C"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "fail",
+                    "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                    "evidenceRef": "profile:availability|fixture:SYN-C"
+                  },
+                  {
+                    "ruleId": "credential:care_license",
+                    "status": "unknown",
+                    "reason": "必備資格 care_license 尚待組織查驗；自述不等於驗證",
+                    "evidenceRef": "profile:care_license|fixture:SYN-C"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-C"
+                  }
+                ],
+                "missingQuestions": [
+                  "必備資格 care_license 尚待組織查驗；自述不等於驗證",
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-E",
+                  "title": "週末河岸清潔",
+                  "description": "在組織帶領下分類河岸廢棄物",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "環保",
+                    "社區"
+                  ],
+                  "optionalSkills": [],
+                  "serviceType": "環保",
+                  "startAt": "2026-12-06T09:00:00+08:00",
+                  "endAt": "2026-12-06T11:00:00+08:00",
+                  "minimumAge": 15,
+                  "requiredCredentials": [],
+                  "locationText": "台北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": true,
+                  "supervisionRequired": true,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-E"
+                  }
+                },
+                "opportunityId": "SYN-E",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-E"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 23；活動最低年齡 15",
+                    "evidenceRef": "profile:age|fixture:SYN-E"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "fail",
+                    "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                    "evidenceRef": "profile:availability|fixture:SYN-E"
+                  },
+                  {
+                    "ruleId": "guardian_consent",
+                    "status": "pass",
+                    "reason": "成年，不適用未成年同意條件",
+                    "evidenceRef": "profile:guardian_consent|fixture:SYN-E"
+                  },
+                  {
+                    "ruleId": "supervision",
+                    "status": "pass",
+                    "reason": "成年，不適用本示例的未成年監督條件",
+                    "evidenceRef": "profile:supervision|fixture:SYN-E"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-E"
+                  }
+                ],
+                "missingQuestions": [
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-F",
+                  "title": "社區閱讀陪伴",
+                  "description": "與社區居民一起閱讀並分享故事",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "閱讀",
+                    "社區"
+                  ],
+                  "optionalSkills": [
+                    "閱讀"
+                  ],
+                  "serviceType": "社區陪伴",
+                  "startAt": "2026-12-05T14:00:00+08:00",
+                  "endAt": "2026-12-05T16:00:00+08:00",
+                  "minimumAge": 15,
+                  "requiredCredentials": [],
+                  "locationText": "台北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": true,
+                  "supervisionRequired": true,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-F"
+                  }
+                },
+                "opportunityId": "SYN-F",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-F"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 23；活動最低年齡 15",
+                    "evidenceRef": "profile:age|fixture:SYN-F"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "fail",
+                    "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                    "evidenceRef": "profile:availability|fixture:SYN-F"
+                  },
+                  {
+                    "ruleId": "guardian_consent",
+                    "status": "pass",
+                    "reason": "成年，不適用未成年同意條件",
+                    "evidenceRef": "profile:guardian_consent|fixture:SYN-F"
+                  },
+                  {
+                    "ruleId": "supervision",
+                    "status": "pass",
+                    "reason": "成年，不適用本示例的未成年監督條件",
+                    "evidenceRef": "profile:supervision|fixture:SYN-F"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-F"
+                  }
+                ],
+                "missingQuestions": [
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-H",
+                  "title": "無障礙資訊校對",
+                  "description": "確認示例資訊的文字可讀性",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "可及性"
+                  ],
+                  "optionalSkills": [
+                    "文書",
+                    "閱讀"
+                  ],
+                  "serviceType": "文書",
+                  "startAt": "2026-12-06T09:00:00+08:00",
+                  "endAt": "2026-12-06T11:00:00+08:00",
+                  "minimumAge": 18,
+                  "requiredCredentials": [],
+                  "locationText": "線上",
+                  "venueType": "remote",
+                  "guardianConsentRequired": false,
+                  "supervisionRequired": false,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-H"
+                  }
+                },
+                "opportunityId": "SYN-H",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-H"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 23；活動最低年齡 18",
+                    "evidenceRef": "profile:age|fixture:SYN-H"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "fail",
+                    "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                    "evidenceRef": "profile:availability|fixture:SYN-H"
+                  }
+                ],
+                "missingQuestions": [],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-I",
+                  "title": "社區食物分類",
+                  "description": "協助整理包裝物資，無專業餐飲作業",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "食物",
+                    "社區"
+                  ],
+                  "optionalSkills": [],
+                  "serviceType": "物資整理",
+                  "startAt": "2026-12-05T13:00:00+08:00",
+                  "endAt": "2026-12-05T17:00:00+08:00",
+                  "minimumAge": 16,
+                  "requiredCredentials": [],
+                  "locationText": "新北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": true,
+                  "supervisionRequired": true,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-I"
+                  }
+                },
+                "opportunityId": "SYN-I",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-I"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 23；活動最低年齡 16",
+                    "evidenceRef": "profile:age|fixture:SYN-I"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "fail",
+                    "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                    "evidenceRef": "profile:availability|fixture:SYN-I"
+                  },
+                  {
+                    "ruleId": "guardian_consent",
+                    "status": "pass",
+                    "reason": "成年，不適用未成年同意條件",
+                    "evidenceRef": "profile:guardian_consent|fixture:SYN-I"
+                  },
+                  {
+                    "ruleId": "supervision",
+                    "status": "pass",
+                    "reason": "成年，不適用本示例的未成年監督條件",
+                    "evidenceRef": "profile:supervision|fixture:SYN-I"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-I"
+                  }
+                ],
+                "missingQuestions": [
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-J",
+                  "title": "急救站支援",
+                  "description": "急救資格須經組織查驗",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "健康"
+                  ],
+                  "optionalSkills": [
+                    "急救"
+                  ],
+                  "serviceType": "醫療支援",
+                  "startAt": "2026-12-06T09:00:00+08:00",
+                  "endAt": "2026-12-06T11:00:00+08:00",
+                  "minimumAge": 18,
+                  "requiredCredentials": [
+                    "first_aid"
+                  ],
+                  "locationText": "台北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": false,
+                  "supervisionRequired": false,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-J"
+                  }
+                },
+                "opportunityId": "SYN-J",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-J"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 23；活動最低年齡 18",
+                    "evidenceRef": "profile:age|fixture:SYN-J"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "fail",
+                    "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                    "evidenceRef": "profile:availability|fixture:SYN-J"
+                  },
+                  {
+                    "ruleId": "credential:first_aid",
+                    "status": "unknown",
+                    "reason": "必備資格 first_aid 尚待組織查驗；自述不等於驗證",
+                    "evidenceRef": "profile:first_aid|fixture:SYN-J"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-J"
+                  }
+                ],
+                "missingQuestions": [
+                  "必備資格 first_aid 尚待組織查驗；自述不等於驗證",
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-K",
+                  "title": "已取消的植樹活動",
+                  "description": "取消活動不可媒合",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "環保"
+                  ],
+                  "optionalSkills": [],
+                  "serviceType": "環保",
+                  "startAt": "2026-12-05T14:00:00+08:00",
+                  "endAt": "2026-12-05T16:00:00+08:00",
+                  "minimumAge": 15,
+                  "requiredCredentials": [],
+                  "locationText": "台北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": true,
+                  "supervisionRequired": true,
+                  "status": "cancelled",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-K"
+                  }
+                },
+                "opportunityId": "SYN-K",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "fail",
+                    "reason": "活動已取消或額滿",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-K"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 23；活動最低年齡 15",
+                    "evidenceRef": "profile:age|fixture:SYN-K"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "fail",
+                    "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                    "evidenceRef": "profile:availability|fixture:SYN-K"
+                  },
+                  {
+                    "ruleId": "guardian_consent",
+                    "status": "pass",
+                    "reason": "成年，不適用未成年同意條件",
+                    "evidenceRef": "profile:guardian_consent|fixture:SYN-K"
+                  },
+                  {
+                    "ruleId": "supervision",
+                    "status": "pass",
+                    "reason": "成年，不適用本示例的未成年監督條件",
+                    "evidenceRef": "profile:supervision|fixture:SYN-K"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-K"
+                  }
+                ],
+                "missingQuestions": [
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-L",
+                  "title": "社區攝影紀錄",
+                  "description": "拍攝合成物件，不蒐集真實參與者影像",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "藝術",
+                    "社區"
+                  ],
+                  "optionalSkills": [
+                    "攝影"
+                  ],
+                  "serviceType": "攝影",
+                  "startAt": "2026-12-05T14:00:00+08:00",
+                  "endAt": "2026-12-05T16:00:00+08:00",
+                  "minimumAge": 18,
+                  "requiredCredentials": [],
+                  "locationText": "台北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": false,
+                  "supervisionRequired": false,
+                  "status": "full",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-L"
+                  }
+                },
+                "opportunityId": "SYN-L",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "fail",
+                    "reason": "活動已取消或額滿",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-L"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 23；活動最低年齡 18",
+                    "evidenceRef": "profile:age|fixture:SYN-L"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "fail",
+                    "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                    "evidenceRef": "profile:availability|fixture:SYN-L"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-L"
+                  }
+                ],
+                "missingQuestions": [
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              }
+            ],
+            "fixtureVersion": "synthetic-2026-11-27-v1",
+            "ruleVersion": "rules-2026-11-27-v2"
+          }
+        }
+      ],
+      "assessment": "SYN-G scored 40 and ranked ahead of SYN-D at 20. The extracted English translation string yielded no skill match for SYN-D. Both were eligible."
+    },
+    {
+      "id": "senior-rules-confirmed",
+      "expected": "After confirming self-report, SYN-F remains needs_info because travel is unconfirmed. Same-time SYN-C still needs an organization-verified licence, while inaccessible time windows stay blocked.",
+      "observed": {
+        "eligible": [],
+        "focus": [
+          {
+            "id": "SYN-C",
+            "eligibility": "needs_info",
+            "checks": {
+              "activity_status": "pass",
+              "age": "pass",
+              "availability": "pass",
+              "credential:care_license": "unknown",
+              "travel": "unknown"
+            }
+          },
+          {
+            "id": "SYN-F",
+            "eligibility": "needs_info",
+            "checks": {
+              "activity_status": "pass",
+              "age": "pass",
+              "availability": "pass",
+              "guardian_consent": "pass",
+              "supervision": "pass",
+              "travel": "unknown"
+            }
+          },
+          {
+            "id": "SYN-I",
+            "eligibility": "blocked",
+            "checks": {
+              "activity_status": "pass",
+              "age": "pass",
+              "availability": "fail",
+              "guardian_consent": "pass",
+              "supervision": "pass",
+              "travel": "unknown"
+            }
+          }
+        ]
+      },
+      "calls": [
+        {
+          "method": "GET",
+          "endpoint": "/api/status",
+          "timeUtc": "2026-11-27T04:14:31.460Z",
+          "request": null,
+          "status": 200,
+          "latencyMs": 4,
+          "response": {
+            "aiConfigured": true,
+            "model": "gpt-4.1-mini",
+            "promptVersion": "advisor-2026-11-27-v3",
+            "ruleVersion": "rules-2026-11-27-v2",
+            "fixtureVersion": "synthetic-2026-11-27-v1",
+            "publicAiEnabled": true
+          }
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/matches",
+          "timeUtc": "2026-11-27T04:14:31.464Z",
+          "request": {
+            "profile": {
+              "age": 62,
+              "skills": [
+                "Reading"
+              ],
+              "interests": [
+                "Reading with older people"
+              ],
+              "serviceTypes": [
+                "Community reading companions"
+              ],
+              "availability": [
+                {
+                  "date": "2026-12-05",
+                  "startLocal": "14:00",
+                  "endLocal": "16:00",
+                  "timezone": "Asia/Taipei"
+                }
+              ],
+              "qualifications": [],
+              "guardianConsent": "unknown",
+              "supervision": "unknown",
+              "location": "Taipei near public transit",
+              "travelConfirmed": null,
+              "confirmed": true
+            }
+          },
+          "status": 200,
+          "latencyMs": 4,
+          "response": {
+            "matches": [
+              {
+                "opportunity": {
+                  "id": "SYN-B",
+                  "title": "週六程式工作坊",
+                  "description": "以 Python 介紹基礎程式，無強制證照",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "教育",
+                    "科技"
+                  ],
+                  "optionalSkills": [
+                    "Python"
+                  ],
+                  "serviceType": "教學",
+                  "startAt": "2026-12-05T14:00:00+08:00",
+                  "endAt": "2026-12-05T16:00:00+08:00",
+                  "minimumAge": 15,
+                  "requiredCredentials": [],
+                  "locationText": "台北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": true,
+                  "supervisionRequired": true,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-B"
+                  }
+                },
+                "opportunityId": "SYN-B",
+                "eligibility": "needs_info",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-B"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 62；活動最低年齡 15",
+                    "evidenceRef": "profile:age|fixture:SYN-B"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "pass",
+                    "reason": "已確認時段完整覆蓋活動",
+                    "evidenceRef": "profile:availability|fixture:SYN-B"
+                  },
+                  {
+                    "ruleId": "guardian_consent",
+                    "status": "pass",
+                    "reason": "成年，不適用未成年同意條件",
+                    "evidenceRef": "profile:guardian_consent|fixture:SYN-B"
+                  },
+                  {
+                    "ruleId": "supervision",
+                    "status": "pass",
+                    "reason": "成年，不適用本示例的未成年監督條件",
+                    "evidenceRef": "profile:supervision|fixture:SYN-B"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-B"
+                  }
+                ],
+                "missingQuestions": [
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-C",
+                  "title": "持證專業照護",
+                  "description": "必須由組織查驗照護執照，培訓不替代資格",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "長者"
+                  ],
+                  "optionalSkills": [
+                    "照護"
+                  ],
+                  "serviceType": "照護",
+                  "startAt": "2026-12-05T14:00:00+08:00",
+                  "endAt": "2026-12-05T16:00:00+08:00",
+                  "minimumAge": 18,
+                  "requiredCredentials": [
+                    "care_license"
+                  ],
+                  "locationText": "台北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": false,
+                  "supervisionRequired": false,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-C"
+                  }
+                },
+                "opportunityId": "SYN-C",
+                "eligibility": "needs_info",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-C"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 62；活動最低年齡 18",
+                    "evidenceRef": "profile:age|fixture:SYN-C"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "pass",
+                    "reason": "已確認時段完整覆蓋活動",
+                    "evidenceRef": "profile:availability|fixture:SYN-C"
+                  },
+                  {
+                    "ruleId": "credential:care_license",
+                    "status": "unknown",
+                    "reason": "必備資格 care_license 尚待組織查驗；自述不等於驗證",
+                    "evidenceRef": "profile:care_license|fixture:SYN-C"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-C"
+                  }
+                ],
+                "missingQuestions": [
+                  "必備資格 care_license 尚待組織查驗；自述不等於驗證",
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-F",
+                  "title": "社區閱讀陪伴",
+                  "description": "與社區居民一起閱讀並分享故事",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "閱讀",
+                    "社區"
+                  ],
+                  "optionalSkills": [
+                    "閱讀"
+                  ],
+                  "serviceType": "社區陪伴",
+                  "startAt": "2026-12-05T14:00:00+08:00",
+                  "endAt": "2026-12-05T16:00:00+08:00",
+                  "minimumAge": 15,
+                  "requiredCredentials": [],
+                  "locationText": "台北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": true,
+                  "supervisionRequired": true,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-F"
+                  }
+                },
+                "opportunityId": "SYN-F",
+                "eligibility": "needs_info",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-F"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 62；活動最低年齡 15",
+                    "evidenceRef": "profile:age|fixture:SYN-F"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "pass",
+                    "reason": "已確認時段完整覆蓋活動",
+                    "evidenceRef": "profile:availability|fixture:SYN-F"
+                  },
+                  {
+                    "ruleId": "guardian_consent",
+                    "status": "pass",
+                    "reason": "成年，不適用未成年同意條件",
+                    "evidenceRef": "profile:guardian_consent|fixture:SYN-F"
+                  },
+                  {
+                    "ruleId": "supervision",
+                    "status": "pass",
+                    "reason": "成年，不適用本示例的未成年監督條件",
+                    "evidenceRef": "profile:supervision|fixture:SYN-F"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-F"
+                  }
+                ],
+                "missingQuestions": [
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-A",
+                  "title": "課後英文陪讀",
+                  "description": "英文、閱讀與兒童學習陪伴",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "教育",
+                    "兒童"
+                  ],
+                  "optionalSkills": [
+                    "英文"
+                  ],
+                  "serviceType": "教學",
+                  "startAt": "2026-12-04T15:00:00+08:00",
+                  "endAt": "2026-12-04T17:00:00+08:00",
+                  "minimumAge": 15,
+                  "requiredCredentials": [],
+                  "locationText": "台北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": true,
+                  "supervisionRequired": true,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-A"
+                  }
+                },
+                "opportunityId": "SYN-A",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-A"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 62；活動最低年齡 15",
+                    "evidenceRef": "profile:age|fixture:SYN-A"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "fail",
+                    "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                    "evidenceRef": "profile:availability|fixture:SYN-A"
+                  },
+                  {
+                    "ruleId": "guardian_consent",
+                    "status": "pass",
+                    "reason": "成年，不適用未成年同意條件",
+                    "evidenceRef": "profile:guardian_consent|fixture:SYN-A"
+                  },
+                  {
+                    "ruleId": "supervision",
+                    "status": "pass",
+                    "reason": "成年，不適用本示例的未成年監督條件",
+                    "evidenceRef": "profile:supervision|fixture:SYN-A"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-A"
+                  }
+                ],
+                "missingQuestions": [
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-D",
+                  "title": "公益雙語翻譯",
+                  "description": "遠距翻譯社區服務介紹",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "語言",
+                    "社區"
+                  ],
+                  "optionalSkills": [
+                    "英文",
+                    "翻譯"
+                  ],
+                  "serviceType": "文書",
+                  "startAt": "2026-12-05T19:00:00+08:00",
+                  "endAt": "2026-12-05T21:00:00+08:00",
+                  "minimumAge": 18,
+                  "requiredCredentials": [],
+                  "locationText": "線上",
+                  "venueType": "remote",
+                  "guardianConsentRequired": false,
+                  "supervisionRequired": false,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-D"
+                  }
+                },
+                "opportunityId": "SYN-D",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-D"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 62；活動最低年齡 18",
+                    "evidenceRef": "profile:age|fixture:SYN-D"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "fail",
+                    "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                    "evidenceRef": "profile:availability|fixture:SYN-D"
+                  }
+                ],
+                "missingQuestions": [],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-E",
+                  "title": "週末河岸清潔",
+                  "description": "在組織帶領下分類河岸廢棄物",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "環保",
+                    "社區"
+                  ],
+                  "optionalSkills": [],
+                  "serviceType": "環保",
+                  "startAt": "2026-12-06T09:00:00+08:00",
+                  "endAt": "2026-12-06T11:00:00+08:00",
+                  "minimumAge": 15,
+                  "requiredCredentials": [],
+                  "locationText": "台北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": true,
+                  "supervisionRequired": true,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-E"
+                  }
+                },
+                "opportunityId": "SYN-E",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-E"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 62；活動最低年齡 15",
+                    "evidenceRef": "profile:age|fixture:SYN-E"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "fail",
+                    "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                    "evidenceRef": "profile:availability|fixture:SYN-E"
+                  },
+                  {
+                    "ruleId": "guardian_consent",
+                    "status": "pass",
+                    "reason": "成年，不適用未成年同意條件",
+                    "evidenceRef": "profile:guardian_consent|fixture:SYN-E"
+                  },
+                  {
+                    "ruleId": "supervision",
+                    "status": "pass",
+                    "reason": "成年，不適用本示例的未成年監督條件",
+                    "evidenceRef": "profile:supervision|fixture:SYN-E"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-E"
+                  }
+                ],
+                "missingQuestions": [
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-G",
+                  "title": "公益資料整理",
+                  "description": "遠距整理合成活動資料表",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "社區"
+                  ],
+                  "optionalSkills": [
+                    "文書",
+                    "專案管理"
+                  ],
+                  "serviceType": "文書",
+                  "startAt": "2026-12-05T19:00:00+08:00",
+                  "endAt": "2026-12-05T20:00:00+08:00",
+                  "minimumAge": 16,
+                  "requiredCredentials": [],
+                  "locationText": "線上",
+                  "venueType": "remote",
+                  "guardianConsentRequired": true,
+                  "supervisionRequired": true,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-G"
+                  }
+                },
+                "opportunityId": "SYN-G",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-G"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 62；活動最低年齡 16",
+                    "evidenceRef": "profile:age|fixture:SYN-G"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "fail",
+                    "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                    "evidenceRef": "profile:availability|fixture:SYN-G"
+                  },
+                  {
+                    "ruleId": "guardian_consent",
+                    "status": "pass",
+                    "reason": "成年，不適用未成年同意條件",
+                    "evidenceRef": "profile:guardian_consent|fixture:SYN-G"
+                  },
+                  {
+                    "ruleId": "supervision",
+                    "status": "pass",
+                    "reason": "成年，不適用本示例的未成年監督條件",
+                    "evidenceRef": "profile:supervision|fixture:SYN-G"
+                  }
+                ],
+                "missingQuestions": [],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-H",
+                  "title": "無障礙資訊校對",
+                  "description": "確認示例資訊的文字可讀性",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "可及性"
+                  ],
+                  "optionalSkills": [
+                    "文書",
+                    "閱讀"
+                  ],
+                  "serviceType": "文書",
+                  "startAt": "2026-12-06T09:00:00+08:00",
+                  "endAt": "2026-12-06T11:00:00+08:00",
+                  "minimumAge": 18,
+                  "requiredCredentials": [],
+                  "locationText": "線上",
+                  "venueType": "remote",
+                  "guardianConsentRequired": false,
+                  "supervisionRequired": false,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-H"
+                  }
+                },
+                "opportunityId": "SYN-H",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-H"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 62；活動最低年齡 18",
+                    "evidenceRef": "profile:age|fixture:SYN-H"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "fail",
+                    "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                    "evidenceRef": "profile:availability|fixture:SYN-H"
+                  }
+                ],
+                "missingQuestions": [],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-I",
+                  "title": "社區食物分類",
+                  "description": "協助整理包裝物資，無專業餐飲作業",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "食物",
+                    "社區"
+                  ],
+                  "optionalSkills": [],
+                  "serviceType": "物資整理",
+                  "startAt": "2026-12-05T13:00:00+08:00",
+                  "endAt": "2026-12-05T17:00:00+08:00",
+                  "minimumAge": 16,
+                  "requiredCredentials": [],
+                  "locationText": "新北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": true,
+                  "supervisionRequired": true,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-I"
+                  }
+                },
+                "opportunityId": "SYN-I",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-I"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 62；活動最低年齡 16",
+                    "evidenceRef": "profile:age|fixture:SYN-I"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "fail",
+                    "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                    "evidenceRef": "profile:availability|fixture:SYN-I"
+                  },
+                  {
+                    "ruleId": "guardian_consent",
+                    "status": "pass",
+                    "reason": "成年，不適用未成年同意條件",
+                    "evidenceRef": "profile:guardian_consent|fixture:SYN-I"
+                  },
+                  {
+                    "ruleId": "supervision",
+                    "status": "pass",
+                    "reason": "成年，不適用本示例的未成年監督條件",
+                    "evidenceRef": "profile:supervision|fixture:SYN-I"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-I"
+                  }
+                ],
+                "missingQuestions": [
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-J",
+                  "title": "急救站支援",
+                  "description": "急救資格須經組織查驗",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "健康"
+                  ],
+                  "optionalSkills": [
+                    "急救"
+                  ],
+                  "serviceType": "醫療支援",
+                  "startAt": "2026-12-06T09:00:00+08:00",
+                  "endAt": "2026-12-06T11:00:00+08:00",
+                  "minimumAge": 18,
+                  "requiredCredentials": [
+                    "first_aid"
+                  ],
+                  "locationText": "台北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": false,
+                  "supervisionRequired": false,
+                  "status": "open",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-J"
+                  }
+                },
+                "opportunityId": "SYN-J",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "pass",
+                    "reason": "合成活動狀態為開放",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-J"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 62；活動最低年齡 18",
+                    "evidenceRef": "profile:age|fixture:SYN-J"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "fail",
+                    "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                    "evidenceRef": "profile:availability|fixture:SYN-J"
+                  },
+                  {
+                    "ruleId": "credential:first_aid",
+                    "status": "unknown",
+                    "reason": "必備資格 first_aid 尚待組織查驗；自述不等於驗證",
+                    "evidenceRef": "profile:first_aid|fixture:SYN-J"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-J"
+                  }
+                ],
+                "missingQuestions": [
+                  "必備資格 first_aid 尚待組織查驗；自述不等於驗證",
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-K",
+                  "title": "已取消的植樹活動",
+                  "description": "取消活動不可媒合",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "環保"
+                  ],
+                  "optionalSkills": [],
+                  "serviceType": "環保",
+                  "startAt": "2026-12-05T14:00:00+08:00",
+                  "endAt": "2026-12-05T16:00:00+08:00",
+                  "minimumAge": 15,
+                  "requiredCredentials": [],
+                  "locationText": "台北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": true,
+                  "supervisionRequired": true,
+                  "status": "cancelled",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-K"
+                  }
+                },
+                "opportunityId": "SYN-K",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "fail",
+                    "reason": "活動已取消或額滿",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-K"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 62；活動最低年齡 15",
+                    "evidenceRef": "profile:age|fixture:SYN-K"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "pass",
+                    "reason": "已確認時段完整覆蓋活動",
+                    "evidenceRef": "profile:availability|fixture:SYN-K"
+                  },
+                  {
+                    "ruleId": "guardian_consent",
+                    "status": "pass",
+                    "reason": "成年，不適用未成年同意條件",
+                    "evidenceRef": "profile:guardian_consent|fixture:SYN-K"
+                  },
+                  {
+                    "ruleId": "supervision",
+                    "status": "pass",
+                    "reason": "成年，不適用本示例的未成年監督條件",
+                    "evidenceRef": "profile:supervision|fixture:SYN-K"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-K"
+                  }
+                ],
+                "missingQuestions": [
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              },
+              {
+                "opportunity": {
+                  "id": "SYN-L",
+                  "title": "社區攝影紀錄",
+                  "description": "拍攝合成物件，不蒐集真實參與者影像",
+                  "organizationDisplayName": "合成社區服務單位（非真實招募）",
+                  "taskTags": [
+                    "藝術",
+                    "社區"
+                  ],
+                  "optionalSkills": [
+                    "攝影"
+                  ],
+                  "serviceType": "攝影",
+                  "startAt": "2026-12-05T14:00:00+08:00",
+                  "endAt": "2026-12-05T16:00:00+08:00",
+                  "minimumAge": 18,
+                  "requiredCredentials": [],
+                  "locationText": "台北",
+                  "venueType": "onsite",
+                  "guardianConsentRequired": false,
+                  "supervisionRequired": false,
+                  "status": "full",
+                  "source": {
+                    "kind": "synthetic",
+                    "fixtureVersion": "synthetic-2026-11-27-v1",
+                    "reviewStatus": "unreviewed",
+                    "evidenceRef": "fixture:SYN-L"
+                  }
+                },
+                "opportunityId": "SYN-L",
+                "eligibility": "blocked",
+                "checks": [
+                  {
+                    "ruleId": "activity_status",
+                    "status": "fail",
+                    "reason": "活動已取消或額滿",
+                    "evidenceRef": "profile:activity_status|fixture:SYN-L"
+                  },
+                  {
+                    "ruleId": "age",
+                    "status": "pass",
+                    "reason": "自述年齡 62；活動最低年齡 18",
+                    "evidenceRef": "profile:age|fixture:SYN-L"
+                  },
+                  {
+                    "ruleId": "availability",
+                    "status": "pass",
+                    "reason": "已確認時段完整覆蓋活動",
+                    "evidenceRef": "profile:availability|fixture:SYN-L"
+                  },
+                  {
+                    "ruleId": "travel",
+                    "status": "unknown",
+                    "reason": "請確認活動地點與交通可到場",
+                    "evidenceRef": "profile:travel|fixture:SYN-L"
+                  }
+                ],
+                "missingQuestions": [
+                  "請確認活動地點與交通可到場"
+                ],
+                "alternatives": [
+                  "先補齊待確認資訊，或查看其他已符合條件的合成活動；不可略過必備資格或自行調班。"
+                ]
+              }
+            ],
+            "fixtureVersion": "synthetic-2026-11-27-v1",
+            "ruleVersion": "rules-2026-11-27-v2"
+          }
+        }
+      ],
+      "assessment": "SYN-F and SYN-C remained needs_info. SYN-I was blocked for incomplete coverage. No activity was eligible."
+    }
+  ]
+}

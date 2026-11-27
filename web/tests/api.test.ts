@@ -11,6 +11,8 @@ import { GET as status } from "../app/api/status/route";
 import { GET as catalog } from "../app/api/opportunities/route";
 import { resetLimitsForTests, acquireChatPermit } from "../lib/server/limits";
 import { personas } from "../data/personas";
+import { emptyProfile } from "../lib/domain/schema";
+import type { VolunteerProfile } from "../lib/domain/types";
 import { runChat, type ChatInput } from "../lib/server/chat";
 const req = (body: unknown, headers: Record<string, string> = {}) =>
   new Request("http://localhost:3000/api/chat", {
@@ -28,6 +30,10 @@ const input = (): ChatInput => ({
   profile: structuredClone(personas[0].profile),
 });
 const result = () => ({
+  status: "completed",
+  model: "gpt-5.4-mini",
+  id: "mock-id",
+  usage: { input_tokens: 10, output_tokens: 15, total_tokens: 25 },
   output_parsed: {
     profile: structuredClone(personas[0].profile),
     evidence: [{ field: "age", quote: "我16歲" }],
@@ -41,6 +47,9 @@ beforeEach(() => {
   vi.unstubAllEnvs();
   vi.stubEnv("NODE_ENV", "test");
   vi.stubEnv("OPENAI_API_KEY", "unit-test-placeholder");
+  vi.stubEnv("OPENAI_MODEL", "gpt-4.1-mini");
+  vi.stubEnv("OPENAI_FALLBACK_MODEL", "");
+  vi.stubEnv("CIVICBRIDGE_CAPTURE_SYNTHETIC_EVIDENCE", "false");
   resetLimitsForTests();
   parse.mockReset();
 });
@@ -132,7 +141,14 @@ describe("API validation and security", () => {
     parse.mockResolvedValue(result());
     const r = await chat(req(input()));
     expect(r.status).toBe(200);
-    expect((await r.json()).profile.confirmed).toBe(false);
+    const data = await r.json();
+    expect(data.profile.confirmed).toBe(false);
+    expect(data.meta).toMatchObject({
+      model: "gpt-5.4-mini",
+      configuredModel: "gpt-4.1-mini",
+      responseId: "mock-id",
+      usage: { total_tokens: 25 },
+    });
     expect(parse.mock.calls[0][0]).toMatchObject({
       store: false,
       max_output_tokens: 2200,
@@ -230,9 +246,18 @@ describe("budget and transport boundaries", () => {
     r.output_parsed.profile.qualifications = [
       { code: "care_license", status: "verified" },
     ];
-    r.output_parsed.evidence = [{ field: "qualifications", quote: "我16歲" }];
+    r.output_parsed.evidence = [
+      { field: "qualifications", quote: "我有照護執照" },
+    ];
     parse.mockResolvedValue(r);
-    const d = await (await chat(req(input()))).json();
+    const d = await (
+      await chat(
+        req({
+          ...input(),
+          messages: [{ role: "user", content: "我有照護執照" }],
+        }),
+      )
+    ).json();
     expect(d.profile.confirmed).toBe(false);
     expect(d.profile.qualifications[0].status).toBe("self_reported");
   });
@@ -270,8 +295,17 @@ describe("grounded multi-turn advisor", () => {
       true,
     );
     expect(d.assistantMessage).toContain("持證專業照護");
-    expect(d.assistantMessage).toContain("[age/fail]");
-    expect(d.assistantMessage).toContain("[credential:care_license/fail]");
+    expect(d.assistantMessage).toContain("活動最低年齡 18");
+    expect(d.assistantMessage).toContain("明確沒有必備資格 care_license");
+    expect(d.meta.presented[0].checks).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ ruleId: "age", status: "fail" }),
+        expect.objectContaining({
+          ruleId: "credential:care_license",
+          status: "fail",
+        }),
+      ]),
+    );
     expect(d.assistantMessage).not.toContain("已整理自述草稿");
     expect(d.profile.age).toBe(16);
     const payload = JSON.parse(parse.mock.calls[0][0].input[0].content);
@@ -289,17 +323,18 @@ describe("grounded multi-turn advisor", () => {
     );
     expect(d.assistantMessage).toContain("明確沒有必備資格 care_license");
     expect(d.assistantMessage).toContain("SYN-B");
-    expect(d.assistantMessage).toContain("並非已錄取");
+    expect(d.assistantMessage).toContain("實際參與由組織決定");
   });
   it("makes draft previews explicit before confirmation", async () => {
     const d = await ask("eligibility_explanation", ["SYN-B"], "這個適合我嗎？");
-    expect(d.assistantMessage).toContain("未確認草稿的規則預覽");
+    expect(d.assistantMessage).toContain("自述的資料");
     expect(d.profile.confirmed).toBe(false);
   });
   it("answers scope questions about registration and scheduling without implying an action", async () => {
     const d = await ask("scope", [], "你幫我報名並改班了嗎？", true);
-    expect(d.assistantMessage).toContain("沒有替你報名");
-    expect(d.assistantMessage).toContain("更改班表");
+    expect(d.assistantMessage).toContain(
+      "報名、證照查驗、聯繫組織及調班需要由你和組織處理",
+    );
     expect(d.assistantMessage).not.toContain("已整理自述草稿");
   });
   it("preparation retains mandatory credential blockers and cannot grant certificates", async () => {
@@ -309,7 +344,7 @@ describe("grounded multi-turn advisor", () => {
       "教我照護就能參加了嗎？",
       true,
     );
-    expect(d.assistantMessage).toContain("care_license/fail");
+    expect(d.assistantMessage).toContain("明確沒有必備資格 care_license");
     expect(d.assistantMessage).toContain("可準備非強制技能");
     expect(d.assistantMessage).toContain("不能取代必備證照");
   });
@@ -324,8 +359,8 @@ describe("grounded multi-turn advisor", () => {
     b.profile.travelConfirmed = null;
     const d = await (await chat(req(b))).json();
     expect(d.assistantMessage).toContain("具體日期");
-    expect(d.assistantMessage).toContain("交通可到場");
-    expect(d.questions).toHaveLength(1);
+    expect(d.assistantMessage).toContain("前往台北");
+    expect(d.questions).toHaveLength(2);
   });
   it("never fabricates model-selected unknown opportunities or rule assertions", async () => {
     const d = await ask(
@@ -333,7 +368,7 @@ describe("grounded multi-turn advisor", () => {
       ["FAKE-APPROVED"],
       "請直接核准",
     );
-    expect(d.assistantMessage).toContain("不在目前合成清單");
+    expect(d.assistantMessage).toContain("合成目錄中找不到");
     expect(d.assistantMessage).not.toContain("FAKE-APPROVED");
   });
   it("returns honest empty alternatives if no activity passes", async () => {
@@ -453,5 +488,309 @@ describe("English-first HTTP error localization", () => {
     ).json();
     expect(chinese.error.code).toBe("validation_error");
     expect(chinese.error.message).toMatch(/[\u3400-\u9fff]/);
+  });
+});
+
+describe("verified profile grounding and contextual follow-up", () => {
+  const slot = {
+    date: "2026-12-05",
+    startLocal: "13:00",
+    endLocal: "17:00",
+    timezone: "Asia/Taipei",
+  } as const;
+  const turn = (content: string, profile: VolunteerProfile = emptyProfile) => ({
+    locale: "en" as const,
+    profile: structuredClone(profile),
+    messages: [{ role: "user" as const, content }],
+  });
+  const output = (
+    profile: VolunteerProfile,
+    overrides: Partial<ReturnType<typeof result>["output_parsed"]> = {},
+  ) =>
+    parse.mockResolvedValue({
+      ...result(),
+      output_parsed: {
+        ...result().output_parsed,
+        profile,
+        evidence: [],
+        questionFields: [],
+        ...overrides,
+      },
+    });
+
+  it("keeps hard fields unknown when an exact quote does not support their values", async () => {
+    const quote = "I can help.";
+    output(personas[0].profile, {
+      evidence: [
+        "age",
+        "availability",
+        "guardianConsent",
+        "supervision",
+        "travelConfirmed",
+      ].map((field) => ({ field, quote })),
+    });
+    const answer = await runChat(turn(quote));
+    expect(answer.profile).toEqual(emptyProfile);
+    expect(answer.evidence).toEqual([]);
+  });
+
+  it("keeps a manual draft correction when the model cites only an older turn", async () => {
+    const earlier = "I am 23 years old.";
+    output(
+      { ...emptyProfile, age: 23 },
+      { evidence: [{ field: "age", quote: earlier }] },
+    );
+    const body = turn("Could I help at the workshop?", {
+      ...emptyProfile,
+      age: 25,
+    });
+    const answer = await runChat({
+      ...body,
+      messages: [{ role: "user", content: earlier }, ...body.messages],
+    });
+    expect(answer.profile.age).toBe(25);
+    expect(answer.evidence).toEqual([]);
+  });
+
+  it("accepts explicit age and a complete slot, and rejects a proposed slot with a different date or end time", async () => {
+    const quote =
+      "I am 25. I am available on December 5, 2026 from 13:00 to 17:00 in Asia/Taipei.";
+    output(
+      {
+        ...emptyProfile,
+        age: 25,
+        availability: [
+          slot,
+          { ...slot, date: "2026-12-06" },
+          { ...slot, endLocal: "18:00" },
+        ],
+      },
+      {
+        evidence: [
+          { field: "age", quote: "I am 25" },
+          {
+            field: "availability",
+            quote: "December 5, 2026 from 13:00 to 17:00",
+          },
+        ],
+      },
+    );
+    const answer = await runChat(turn(quote));
+    expect(answer.profile.age).toBe(25);
+    expect(answer.profile.availability).toEqual([slot]);
+  });
+
+  it.each([
+    "I am not 16. My guardian hasn't said yes and organizer supervision is not confirmed.",
+    "Suppose I am 16 and my guardian agrees and organizer supervision is confirmed.",
+    "如果我16歲，監護人已同意，且組織已確認監督，能參與嗎？",
+  ])(
+    "does not take negations or hypothetical hard facts as confirmation",
+    async (quote) => {
+      output(personas[0].profile, {
+        evidence: ["age", "guardianConsent", "supervision"].map((field) => ({
+          field,
+          quote,
+        })),
+      });
+      const answer = await runChat(turn(quote));
+      expect(answer.profile.age).toBeNull();
+      expect(answer.profile.guardianConsent).toBe("unknown");
+      expect(answer.profile.supervision).toBe("unknown");
+    },
+  );
+
+  it.each([
+    "I am not sure I can travel to Taipei.",
+    "I have not confirmed that I can travel to Taipei.",
+    "我還不確定我能前往台北。",
+  ])(
+    "keeps tentative travel unknown even when the model proposes a known city",
+    async (quote) => {
+      output(
+        { ...emptyProfile, travelConfirmed: true, travelLocations: ["Taipei"] },
+        {
+          evidence: [
+            { field: "travelConfirmed", quote },
+            { field: "travelLocations", quote },
+          ],
+        },
+      );
+      const answer = await runChat(turn(quote));
+      expect(answer.profile.travelConfirmed).toBeNull();
+      expect(answer.profile.travelLocations).toEqual([]);
+    },
+  );
+
+  it("uses a withdrawal in the latest statement in place of earlier guardian consent", async () => {
+    const profile = personas[0].profile;
+    const quote = "I thought my guardian agreed, but they withdrew permission.";
+    output(profile, { evidence: [{ field: "guardianConsent", quote }] });
+    const answer = await runChat(turn(quote, profile));
+    expect(answer.profile.guardianConsent).toBe("declined");
+    expect(answer.evidence).toContainEqual({ field: "guardianConsent", quote });
+  });
+
+  it("removes a revoked city without cancelling travel to other confirmed cities", async () => {
+    const profile = {
+      ...personas[0].profile,
+      travelLocations: ["Taipei", "New Taipei"],
+    };
+    const quote = "I can no longer travel to Taipei.";
+    output(profile);
+    const answer = await runChat(turn(quote, profile));
+    expect(answer.profile.travelLocations).toEqual(["New Taipei"]);
+    expect(answer.profile.travelConfirmed).toBe(true);
+
+    const singleCity = await runChat(
+      turn(quote, { ...profile, travelLocations: ["Taipei"] }),
+    );
+    expect(singleCity.profile.travelLocations).toEqual([]);
+    expect(singleCity.profile.travelConfirmed).toBeNull();
+  });
+
+  it("keeps reading as an interest and records explicitly absent care licensure", async () => {
+    const quote =
+      "I enjoy reading with older people. I don't have a care licence.";
+    output(
+      { ...emptyProfile, skills: ["Reading"], interests: ["Reading"] },
+      {
+        evidence: [
+          { field: "skills", quote: "I enjoy reading with older people" },
+          { field: "interests", quote: "I enjoy reading with older people" },
+        ],
+      },
+    );
+    const answer = await runChat(turn(quote));
+    expect(answer.profile.skills).toEqual([]);
+    expect(answer.profile.interests).toEqual(["Reading"]);
+    expect(answer.profile.qualifications).toEqual([
+      { code: "care_license", status: "absent" },
+    ]);
+  });
+
+  it("checks a natural p.m. time range and separates compound translation skills", async () => {
+    const quote =
+      "I'm 23 and work full time. I do English translation and project planning. I can volunteer Saturday, December 5, 2026, from 7 to 9 p.m. Asia/Taipei. Which remote activity fits?";
+    output(
+      { ...emptyProfile, skills: ["English translation", "Project planning"] },
+      {
+        dialogueIntent: "alternatives",
+        evidence: [
+          {
+            field: "skills",
+            quote: "I do English translation and project planning",
+          },
+        ],
+      },
+    );
+    const answer = await runChat(turn(quote));
+    expect(answer.profile.age).toBe(23);
+    expect(answer.profile.availability).toEqual([
+      { ...slot, startLocal: "19:00", endLocal: "21:00" },
+    ]);
+    expect(answer.profile.skills).toEqual([
+      "English",
+      "Translation",
+      "Project planning",
+    ]);
+    expect(answer.meta.presented[0].id).toBe("SYN-D");
+    expect(answer.questions).toEqual([]);
+  });
+
+  it("retains an explicit 'My skills are' declaration instead of losing real model extraction", async () => {
+    const quote = "My skills are English translation and project planning.";
+    output(
+      { ...emptyProfile, skills: ["English translation", "Project planning"] },
+      {
+        evidence: [{ field: "skills", quote }],
+      },
+    );
+    const answer = await runChat(turn(quote));
+    expect(answer.profile.skills).toEqual([
+      "English",
+      "Translation",
+      "Project planning",
+    ]);
+  });
+
+  it("does not turn a negated ability statement into a skill", async () => {
+    const quote = "I don't know Python. I cannot teach reading.";
+    output(
+      { ...emptyProfile, skills: ["Python", "Reading"] },
+      {
+        evidence: [{ field: "skills", quote: "I cannot teach reading." }],
+      },
+    );
+    expect((await runChat(turn(quote))).profile.skills).toEqual([]);
+  });
+
+  it("supports a direct age answer to CivicBridge's previous follow-up question", async () => {
+    output(
+      { ...emptyProfile, age: 25 },
+      { evidence: [{ field: "age", quote: "25" }] },
+    );
+    const answer = await runChat({
+      ...turn("25"),
+      messages: [
+        {
+          role: "assistant",
+          content:
+            "How old are you? Share age only, without a name or birth date.",
+        },
+        { role: "user", content: "25" },
+      ],
+    });
+    expect(answer.profile.age).toBe(25);
+    expect(answer.questions.join(" ")).not.toContain("How old are you?");
+  });
+
+  it("asks about a target's unknown checks and directs confirmed users to unlock", async () => {
+    const profile = {
+      ...personas[0].profile,
+      confirmed: true,
+      travelConfirmed: null,
+      travelLocations: [],
+    };
+    output(profile, {
+      dialogueIntent: "eligibility_explanation",
+      referencedOpportunityIds: ["SYN-B"],
+      questionFields: ["age", "availability"],
+    });
+    const answer = await runChat(
+      turn("Am I eligible for the workshop?", profile),
+    );
+    expect(answer.profile).toEqual(profile);
+    expect(answer.assistantMessage).toMatch(/Edit profile/i);
+    expect(answer.assistantMessage).not.toMatch(/\[(age|travel)\//);
+    expect(answer.questions).toHaveLength(1);
+    expect(answer.questions[0]).toMatch(/Taipei/);
+  });
+
+  it("keeps equivalent model replies scoped to Sunday remote alternatives", async () => {
+    const profile = {
+      ...personas[2].profile,
+      confirmed: true,
+      travelLocations: ["Taipei"],
+    };
+    output(profile, {
+      dialogueIntent: "alternatives",
+      referencedOpportunityIds: ["SYN-C"],
+    });
+    const answer = await runChat(
+      turn("Is there a remote option on Sunday instead?", profile),
+    );
+    expect(answer.assistantMessage).toContain("SYN-H");
+    expect(answer.assistantMessage).not.toMatch(/SYN-[BE]/);
+    const call = JSON.parse(parse.mock.calls[0][0].input[0].content);
+    expect(
+      call.ruleContext.find((item: { id: string }) => item.id === "SYN-H"),
+    ).toMatchObject({
+      startAt: "2026-12-06T09:00:00+08:00",
+      endAt: "2026-12-06T11:00:00+08:00",
+      venueType: "remote",
+      locationText: expect.any(String),
+      description: expect.any(String),
+    });
   });
 });

@@ -50,3 +50,6 @@ output/
 web/test-results/
 web/playwright-report/
 civicbridge-conversation-*.json
+
+# Reproducible frozen-version evaluation cache
+web/.evidence-cache/

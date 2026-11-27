@@ -54,22 +54,24 @@ function BridgeMark({ large = false }: { large?: boolean }) {
   return (
     <svg
       className={large ? "bridge-mark large" : "bridge-mark"}
-      viewBox="0 0 100 64"
+      viewBox="0 0 64 52"
       fill="none"
       aria-hidden="true"
     >
       <path
-        d="M6 53V31C6 18 16 8 29 8s23 10 23 23v22M48 53V31C48 18 58 8 71 8s23 10 23 23v22M6 53h88"
-        stroke="currentColor"
-        strokeWidth="8"
-        strokeLinecap="round"
-      />
-      <path
-        d="M29 34v19M71 34v19"
+        d="M10 40v-6C10 20.75 19.85 10 32 10s22 10.75 22 24v6"
         stroke="currentColor"
         strokeWidth="6"
         strokeLinecap="round"
       />
+      <path
+        d="M20 40h24M32 12v28"
+        stroke="currentColor"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
+      <circle cx="10" cy="40" r="6" fill="currentColor" />
+      <circle cx="54" cy="40" r="6" fill="currentColor" />
     </svg>
   );
 }
@@ -123,8 +125,8 @@ export default function CivicBridge() {
     [filter, setFilter] = useState<MatchCandidate["eligibility"]>("eligible");
   const [activePersona, setActivePersona] = useState<string | null>(null),
     [detail, setDetail] = useState<Opportunity | null>(null);
-  const [questions, setQuestions] = useState<string[]>([]),
-    [profileError, setProfileError] = useState("");
+  const [profileError, setProfileError] = useState("");
+  const profileRef = useRef<HTMLElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null),
     resultsRef = useRef<HTMLElement>(null),
     workspaceRef = useRef<HTMLElement>(null);
@@ -174,7 +176,6 @@ export default function CivicBridge() {
     setProfile({ ...profileCopy(p.profile, locale), confirmed: false });
     setMatches(null);
     setError("");
-    setQuestions([]);
     setProfileError("");
     setMessages([
       {
@@ -197,7 +198,6 @@ export default function CivicBridge() {
     setProfile(structuredClone(emptyProfile));
     setMessages([]);
     setMatches(null);
-    setQuestions([]);
     setError("");
     setProfileError("");
     setInput("");
@@ -247,9 +247,11 @@ export default function CivicBridge() {
           evidence: data.evidence,
         },
       ]);
-      setQuestions(data.questions || []);
     } catch (e) {
       if (epoch.current === request) {
+        setMessages((messages) =>
+          messages.filter((message) => message !== turn),
+        );
         setError(e instanceof Error ? e.message : t.error);
         setInput(content);
       }
@@ -269,6 +271,11 @@ export default function CivicBridge() {
       ),
       serviceTypes: listText(
         String(form.get("serviceTypes") ?? profile.serviceTypes.join(",")),
+      ),
+      travelLocations: listText(
+        String(
+          form.get("travelLocations") ?? profile.travelLocations.join(","),
+        ),
       ),
       confirmed: true,
     };
@@ -296,7 +303,11 @@ export default function CivicBridge() {
       setFilter(
         data.matches.some((m: MatchCandidate) => m.eligibility === "eligible")
           ? "eligible"
-          : "needs_info",
+          : data.matches.some(
+                (m: MatchCandidate) => m.eligibility === "needs_info",
+              )
+            ? "needs_info"
+            : "blocked",
       );
       setTimeout(() => {
         resultsRef.current?.scrollIntoView({
@@ -547,13 +558,33 @@ export default function CivicBridge() {
                       </div>
                     )}
                   </div>
-                  {questions.length > 0 && (
-                    <div className="followups">
-                      {questions.map((q) => (
-                        <p key={q}>{q}</p>
-                      ))}
-                    </div>
-                  )}
+                  {messages.some((m) => m.source === "openai") &&
+                    !profile.confirmed && (
+                      <div className="profile-next-step">
+                        <button
+                          className="button secondary-button"
+                          disabled={frozen}
+                          onClick={() => {
+                            profileRef.current?.scrollIntoView({
+                              behavior: "smooth",
+                              block: "start",
+                            });
+                            document
+                              .getElementById("age")
+                              ?.focus({ preventScroll: true });
+                          }}
+                        >
+                          {locale === "en"
+                            ? "Review extracted profile"
+                            : "檢查擷取的檔案"}
+                        </button>
+                        <span>
+                          {locale === "en"
+                            ? "You confirm the details before matching."
+                            : "由你確認資料後再媒合。"}
+                        </span>
+                      </div>
+                    )}
                   {!aiReady && (
                     <div className="config-notice">
                       <ShieldCheck size={16} aria-hidden="true" />
@@ -631,7 +662,7 @@ export default function CivicBridge() {
                       ))}
                     </div>
                   </section>
-                  <section className="tile profile-tile">
+                  <section className="tile profile-tile" ref={profileRef}>
                     <div className="profile-heading">
                       <h3>{t.profile}</h3>
                       <span className="profile-state">
@@ -639,7 +670,10 @@ export default function CivicBridge() {
                       </span>
                     </div>
                     <form onSubmit={confirmProfile}>
-                      <fieldset disabled={frozen || profile.confirmed}>
+                      <fieldset
+                        disabled={frozen || profile.confirmed}
+                        hidden={profile.confirmed}
+                      >
                         <div className="field">
                           <label htmlFor="age">{t.age}</label>
                           <input
@@ -838,6 +872,33 @@ export default function CivicBridge() {
                             <option value="false">{t.no}</option>
                           </select>
                         </div>
+                        <div className="field">
+                          <label htmlFor="travelLocations">
+                            {locale === "en"
+                              ? "Cities I can reach"
+                              : "可確認到場的城市"}
+                          </label>
+                          <input
+                            id="travelLocations"
+                            name="travelLocations"
+                            key={profile.travelLocations.join("|")}
+                            defaultValue={activityWords(
+                              profile.travelLocations,
+                              locale,
+                            ).join(", ")}
+                            placeholder="Taipei, New Taipei"
+                            onBlur={(e) =>
+                              changeProfile({
+                                travelLocations: listText(e.target.value),
+                              })
+                            }
+                          />
+                          <p className="field-hint">
+                            {locale === "en"
+                              ? "Only confirm places you can reach for the full activity. A preferred city alone is not a travel confirmation."
+                              : "僅確認能完整到場的城市；偏好地點不等於已確認交通。"}
+                          </p>
+                        </div>
                         <details className="credential-details">
                           <summary>
                             {t.qualifications}
@@ -936,6 +997,71 @@ export default function CivicBridge() {
                           </button>
                         </details>
                       </fieldset>
+                      {profile.confirmed && (
+                        <dl className="confirmed-profile-summary">
+                          <div>
+                            <dt>{t.age}</dt>
+                            <dd>{profile.age ?? t.unknown}</dd>
+                          </div>
+                          <div>
+                            <dt>{t.skills}</dt>
+                            <dd>{profile.skills.join(", ") || t.unknown}</dd>
+                          </div>
+                          <div>
+                            <dt>{t.date}</dt>
+                            <dd>
+                              {profile.availability
+                                .map(
+                                  (a) =>
+                                    `${a.date} · ${a.startLocal}–${a.endLocal}`,
+                                )
+                                .join(" / ") || t.unknown}
+                              <small>Asia/Taipei · UTC+8</small>
+                            </dd>
+                          </div>
+                          <div>
+                            <dt>
+                              {locale === "en"
+                                ? "Reachable cities"
+                                : "可到城市"}
+                            </dt>
+                            <dd>
+                              {activityWords(
+                                profile.travelLocations,
+                                locale,
+                              ).join(", ") || t.unknown}
+                            </dd>
+                          </div>
+                          <div>
+                            <dt>{t.guardian}</dt>
+                            <dd>
+                              {profile.age !== null && profile.age >= 18
+                                ? locale === "en"
+                                  ? "Not applicable (adult)"
+                                  : "成年，不適用"
+                                : profile.guardianConsent === "confirmed"
+                                  ? t.yes
+                                  : profile.guardianConsent === "declined"
+                                    ? t.no
+                                    : t.unknown}
+                            </dd>
+                          </div>
+                          <div>
+                            <dt>{t.qualifications}</dt>
+                            <dd>
+                              {profile.qualifications.length
+                                ? profile.qualifications
+                                    .map(
+                                      (q) =>
+                                        `${q.code.replaceAll("_", " ")}: ${q.status === "absent" ? t.absent : q.status === "unknown" ? t.unknown : t.selfReported}`,
+                                    )
+                                    .join("; ")
+                                : t.unknown}
+                              <small>{t.credentialHint}</small>
+                            </dd>
+                          </div>
+                        </dl>
+                      )}
                       {profileError && (
                         <p className="error-message" role="alert">
                           {profileError}

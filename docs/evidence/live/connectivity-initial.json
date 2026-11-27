@@ -1,0 +1,77 @@
+{
+  "executedAt": "2026-11-27T04:12:44.943Z",
+  "synthetic": true,
+  "kind": "actual_local_api_call_with_live_provider",
+  "input": {
+    "locale": "en",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I am a fictional 16-year-old volunteer. I know Python and English and enjoy teaching. I can volunteer on weekends."
+      }
+    ],
+    "profile": {
+      "age": null,
+      "skills": [],
+      "interests": [],
+      "serviceTypes": [],
+      "availability": [],
+      "qualifications": [],
+      "guardianConsent": "unknown",
+      "supervision": "unknown",
+      "location": null,
+      "travelConfirmed": null,
+      "confirmed": false
+    }
+  },
+  "status": 200,
+  "latencyMs": 5332,
+  "output": {
+    "assistantMessage": "Draft preview only: review and confirm your profile before requesting final matching.\nInformation still required: Confirm an exact date and start/end times.; Guardian consent or age is not confirmed.; Organizer supervision or age is not confirmed.; Confirm that you can reach this venue for the full activity.\nAfter-school English reading (SYN-A) — needs information: [age/pass] Reported age meets the activity minimum.; [availability/unknown] Confirm an exact date and start/end times.; [guardian_consent/unknown] Guardian consent or age is not confirmed.; [supervision/unknown] Organizer supervision or age is not confirmed.; [travel/unknown] Confirm that you can reach this venue for the full activity.\nSaturday coding workshop (SYN-B) — needs information: [age/pass] Reported age meets the activity minimum.; [availability/unknown] Confirm an exact date and start/end times.; [guardian_consent/unknown] Guardian consent or age is not confirmed.; [supervision/unknown] Organizer supervision or age is not confirmed.; [travel/unknown] Confirm that you can reach this venue for the full activity.\nWeekend riverside cleanup (SYN-E) — needs information: [age/pass] Reported age meets the activity minimum.; [availability/unknown] Confirm an exact date and start/end times.; [guardian_consent/unknown] Guardian consent or age is not confirmed.; [supervision/unknown] Organizer supervision or age is not confirmed.; [travel/unknown] Confirm that you can reach this venue for the full activity.\nWhat exact date and start/end times are available in Asia/Taipei?\nIf under 18, has a guardian agreed to participation?\nSynthetic demo only. No application, credential approval or acceptance has occurred.",
+    "profile": {
+      "age": 16,
+      "skills": [
+        "Python",
+        "English"
+      ],
+      "interests": [
+        "teaching"
+      ],
+      "serviceTypes": [],
+      "availability": [],
+      "qualifications": [],
+      "guardianConsent": "unknown",
+      "supervision": "unknown",
+      "location": null,
+      "travelConfirmed": null,
+      "confirmed": false
+    },
+    "questions": [
+      "What exact date and start/end times are available in Asia/Taipei?",
+      "If under 18, has a guardian agreed to participation?"
+    ],
+    "evidence": [
+      {
+        "field": "age",
+        "quote": "I am a fictional 16-year-old volunteer."
+      },
+      {
+        "field": "skills",
+        "quote": "I know Python and English"
+      },
+      {
+        "field": "interests",
+        "quote": "enjoy teaching"
+      },
+      {
+        "field": "availability",
+        "quote": "I can volunteer on weekends."
+      }
+    ],
+    "meta": {
+      "model": "gpt-4.1-mini",
+      "promptVersion": "advisor-2026-11-27-v3",
+      "schemaVersion": "profile-v1"
+    }
+  }
+}

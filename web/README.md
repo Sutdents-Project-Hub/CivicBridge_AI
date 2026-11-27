@@ -13,16 +13,16 @@ pnpm dev
 品質指令：`pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm evaluate`、`pnpm build`。
 
 - `app/`：英文為預設、可切換繁中的單頁顧問／活動目錄／原則畫面與 API。
-- `lib/domain/`：Zod schema、三態規則、可追溯詞彙映射及 40/30/20/10 偏好指數。
-- `lib/server/`：OpenAI Responses structured parsing、意圖／證據引用、安全 render、同源／限額。不可匯入 client。
+- `lib/domain/`：Zod `profile-v2` schema、三態規則 `rules-2026-11-27-v3`、可追溯詞彙映射及 40/30/20/10 偏好指數。
+- `lib/server/`：OpenAI Responses structured parsing、prompt `advisor-2026-11-27-v5`、最新回合 evidence `evidence-2026-11-27-v3`、意圖／安全呈現、model fallback、同源／process-local 限額。不可匯入 client。
 - `data/`：12 筆合成活動、3 persona；活動尚未人工校對。
-- `tests/`：66 個 domain／API mock tests，沒有付費模型測試。
-- `scripts/evaluate.mts`：20 個合成候選情境的關鍵字／規則對照，寫入 docs/evidence/rule-evaluation-v2.json。
+- `tests/`：90 個 domain／API mock／model 測試已通過；這些不是付費模型品質評估。
+- `scripts/evaluate.mts`：20 個合成候選情境的關鍵字／規則對照，屬規則測試，不是模型準確率或志工研究。
 
 API：`GET /api/status`、`GET /api/opportunities`、`POST /api/chat`、`POST /api/matches`。完整輸入輸出與錯誤見 [契約](../docs/data-and-api-contracts.md)。
 
-金鑰只設定 `.env.local` 的 `OPENAI_API_KEY`；預設 `OPENAI_MODEL=gpt-4.1-mini`。無 key 時回 503，仍可操作規則媒合。production 預設禁止 AI，需另行完成公開部署保護後才設 `CIVICBRIDGE_PUBLIC_AI_ENABLED=true`。其餘額度參數見 [.env.example](.env.example)。
+金鑰只設定 `.env.local` 的 `OPENAI_API_KEY`；預設 `OPENAI_MODEL=gpt-5.4-mini`、`OPENAI_REASONING_EFFORT=low`，可選 `OPENAI_FALLBACK_MODEL=gpt-5.4`。無 key 時回 503，仍可操作規則媒合。production 預設禁止 AI，需另行完成公開部署保護後才設 `CIVICBRIDGE_PUBLIC_AI_ENABLED=true`。其餘額度參數見 [.env.example](.env.example)。
 
 對話不持久保存，reload 清除。模型輸入會傳至 OpenAI；store:false 不是零保留承諾。匯出需人工脫敏，勿使用真實個資。沒有登入、資料庫、實際報名／錄取／改班。
 
-UI：Geist 自託管，霧灰、白色、墨黑與向日葵黃；沒有綠色主題。原始簡報 prompt、網站套用方式與設計來源：[設計系統](../docs/design-system.md)。未部署、未驗證真實模型或公開可操作性；詳見根 [README](../README.md)。
+UI：英文為預設並可切換繁中。AI-assisted guidance 由模型理解／選擇意圖，再由伺服器根據已驗證規則與合成活動組合回答，並非整段自由生成。合成案例已完成多輪真實 API／瀏覽器互動；沒有真實志工或人工品質評估，未部署。Geist 自託管，霧灰、白色、墨黑與向日葵黃；原始簡報 prompt、網站套用方式與設計來源：[設計系統](../docs/design-system.md)。

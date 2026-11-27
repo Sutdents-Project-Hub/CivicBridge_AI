@@ -1,6 +1,6 @@
 # UI/UX、使用者旅程與介面驗收
 
-> 2026-11-27已實作Bento單頁，開始媒合／活動目錄／設計與原則三個檢視。完整風格與原始簡報prompt見design-system.md。OpenAI尚未真實驗收。
+> 2026-11-27已實作Bento單頁，開始媒合／活動目錄／設計與原則三個檢視。完整風格與原始簡報prompt見design-system.md。OpenAI已完成真實合成對話，原始紀錄與截圖見waicy-evidence-and-iteration.md。
 
 ## 設計核心
 
@@ -59,3 +59,7 @@
 - [ ] 功能標示「示範資料／AI 建議／人工審核」，不造成誤導。
 
 視覺品牌：清爽、社區友善、低壓力；避免把弱勢或銀髮志工刻畫為被動受助者。
+
+## 實測後的操作修正
+
+AI 回覆後提供 Review extracted profile，引導核對；確認後表單收合為摘要，Edit profile 重新開啟並要求再次確認。交通以 Cities I can reach 記錄具體城市。全部活動 blocked 時自動顯示 Not eligible，避免空白分頁。API 失敗保留輸入並移除未成功送達的本輪訊息，重試不重複歷史。來源與規則細節可展開，避免在主畫面重複追問。

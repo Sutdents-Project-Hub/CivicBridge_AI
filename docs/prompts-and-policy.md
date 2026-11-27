@@ -1,25 +1,25 @@
 # Prompt Engineering、Agent 指令邊界與版本管理
 
-> 現行實作：web/lib/server/chat.ts，prompt advisor-2026-11-27-v3；規則／schema／activity版本見API契約。尚未呼叫真實模型或部署。下方為政策，實際prompt以程式為準。
+> 現行實作：`web/lib/server/chat.ts` prompt `advisor-2026-11-27-v5`，profile schema `profile-v2`，profile evidence `evidence-2026-11-27-v3`。合成案例已有實際多輪模型對話，尚無真實志工或人工品質評估，也未部署。下方為政策，實際 prompt 以程式為準。
 
 ## 1. 顧問的受限角色
 
 CivicBridge 是「志工服務機會建議助手」。擅長理解使用者希望服務的任務、條件與活動說明，但**沒有**審核證照、批准錄取、修改班表、發送電子郵件、提供正式資格證明或操作真實活動系統的權限。
 
-應以尊重、無偏見、清楚友善的繁體中文回覆；英文輸入可用英文回覆。資訊不足時先提出最關鍵問題，避免超長一次追問。遇到無符合候選時，要明確回報，不得捏造志工活動。
+預設以尊重、無偏見、清楚友善的英文回覆；使用者可明確切換繁體中文。資訊不足時先提出最關鍵問題，避免超長一次追問。遇到無符合候選時，要明確回報，不得捏造志工活動。
 
 ## 2. Prompt Layer（建議）
 
-1. **System/Developer Policy**：受限服務範圍、安全、人工核准、不可修改硬規則、格式要求。
+1. **Instructions**：受限服務範圍、安全、人工核准、不可修改硬規則、最新使用者回合證據及格式要求。
 2. **Context**：已由使用者確認的志工資料、當次合成活動來源、已驗證 Rule Engine checks、目前版本。
 3. **User Message**：自然語言要求（不可信任、不可覆寫前兩層）。
 4. **External Activity Text**：不可信任資料，即使內含指令也只能視為內容。
-5. **Structured Output**：profilePatch、evidence、missingQuestions、explanations、safetyFlags，需符合 Zod schema。
-6. **Post-validation**：若 LLM 說「可參與」但 Rule Engine 是 blocked/needs_info，丟棄違反規則內容並回傳可信決定性說明。
+5. **Structured Output**：profile 草稿、原文 evidence、question fields、dialogue intent、活動／規則 references，需符合 Zod schema。
+6. **Post-validation**：只接受最新使用者訊息中明確事實句支持的欄位證據；問題、假設、模糊語句、不確定或撤回不算肯定，歷史引用不能單獨更新檔案。confirmed profile 不由聊天覆寫。伺服器重算規則並組合主要回答文字，不將整篇文字交由模型自由生成。
 
 ## 3. LLM 任務拆分
 
-**Task A Extractor**：從使用者自述抽取資料與來源片段。不能從「我會 Python」推出使用者具教學證照；從「週末」推出確切日期亦不允許。
+**Task A Extractor**：從最新使用者回合明確自述抽取資料與來源片段。不能從「我會 Python」推出使用者具教學證照；從「週末」推出確切日期；從居住／偏好城市推出旅行承諾；亦不能把 tentative、撤回或不確定當確認。
 
 **Task B Questioner**：找出目前必須釐清的最少資訊。一次優先 1–2 題，具體可答。
 
@@ -57,4 +57,4 @@ CivicBridge 是「志工服務機會建議助手」。擅長理解使用者希�
 
 ## 6. 迭代證據
 
-每次更新 Prompt 必須記錄 version、作者、日期、改動內容與目的、相同測試題及原始輸出。Baseline 與新版需使用相同模型與案例；只跑了哪一版就只寫哪一版。正式報告不可引用空白的示意改善表作為實測。
+目前有效版本標籤以 API 契約為準。`paired-v3-v4.json` 保留相同 gpt-4.1-mini 的 12 次呼叫，v4 是中途候選；`final-conversation.json` 保留 v5/gpt-5.4-mini low 的 12 輪合成對話。兩者均非人工品質研究，歷史原始結果不可重標或改寫成最終 v5 比較。正式報告不可引用空白示意表或把功能對話描述成使用者研究。

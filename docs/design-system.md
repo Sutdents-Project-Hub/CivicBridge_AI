@@ -6,7 +6,7 @@
 
 - 產品：讓志工以技能、興趣與完整時段，找到可理解、可核對的服務方向。
 - 性格：友善、審慎、明確。
-- 視覺世界：社區公告與服務卡片；以兩個相連橋拱作為產品識別。
+- 視覺世界：社區公告與服務卡片；以單一橋拱、橋面與中央橋柱作為產品識別，兩端實心節點代表志工與社區。
 - 重點：不等寬的資訊磚、單一向日葵黃重點磚；結果以清楚的規則文字和偏好分項呈現。
 - 一致細節：橋拱標誌與「先確認，再出發」的產品流程。
 
@@ -30,6 +30,14 @@
 - [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)，MIT；執行設計系統搜尋，採用可讀性、鍵盤、觸控與響應式原則，配色與 Geist 依使用者指定。
 - [unslop](https://github.com/heydamir/unslop)，Damir Sokolovsky（[@heydamir](https://x.com/heydamir)），CC BY 4.0；依序檢查間距、色彩、圖示、文案、字體、版面與細節。此頁為其設計方向方法的改寫與專案化應用，保留作者 attribution。
 - UI Skills 的 fixing-accessibility：標籤、原生 dialog、focus、錯誤提示與 reduced motion。
+
+## 2026-11-27 實測後修訂
+
+- 原創 SVG 橋梁 icon 同步用於導覽、聊天及 favicon；黑色幾何線條在向日葵黃與白底上維持辨識，不以多個裝飾 icon 取代文字。來源為本專案 AI 協助繪製，沒有使用第三方品牌圖。原檔web/app/icon.svg。
+- 已確認檔案改為精簡摘要，保留年齡、技能、完整時段、可到城市、監護與逐項資格狀態；Edit profile 回到可編輯表單。
+- 追問只在對話顯示一次；AI-assisted guidance 明示模型理解與程式規則呈現的共同作用。
+- 手機黃色重點磚改為文字、按鈕上下排列，避免英文被橫排按鈕擠成逐字換行；保持16px內文與可觸控按鈕。
+- 真實截圖與圖說見evidence/screenshots/README.md；保留早期畫面供迭代比對。
 
 ## 使用者原始簡報 Prompt（完整保留）
 

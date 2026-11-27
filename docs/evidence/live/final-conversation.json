@@ -1,0 +1,2416 @@
+{
+  "synthetic": true,
+  "source": "Actual browser operations and HTTP responses; no human participants; final evidence-v3 guard",
+  "uiEvents": [
+    "Profile reviewed and confirmed after turn 3",
+    "From changed from 13:00 to 15:00 and profile confirmed again after turn 9"
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "createdAt": "2026-11-27T04:37:42.944Z",
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "I am a fictional 16-year-old volunteer. I know Python and English. I enjoy teaching children, but I only know that I am free on weekends."
+          }
+        ],
+        "profile": {
+          "age": null,
+          "skills": [],
+          "interests": [],
+          "serviceTypes": [],
+          "availability": [],
+          "qualifications": [],
+          "guardianConsent": "unknown",
+          "supervision": "unknown",
+          "location": null,
+          "travelConfirmed": null,
+          "travelLocations": [],
+          "confirmed": false
+        },
+        "locale": "en"
+      },
+      "status": 200,
+      "latencyMs": 3365,
+      "response": {
+        "assistantMessage": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nConfirm an exact date and start/end times. Guardian consent or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nConfirm an exact date and start/end times. Guardian consent or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nWhat exact date and start/end times are available in Asia/Taipei?\nHas your guardian agreed to your participation?",
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python",
+            "English"
+          ],
+          "interests": [
+            "Teaching children"
+          ],
+          "serviceTypes": [],
+          "availability": [],
+          "qualifications": [],
+          "guardianConsent": "unknown",
+          "supervision": "unknown",
+          "location": null,
+          "travelConfirmed": null,
+          "travelLocations": [],
+          "confirmed": false
+        },
+        "questions": [
+          "What exact date and start/end times are available in Asia/Taipei?",
+          "Has your guardian agreed to your participation?"
+        ],
+        "evidence": [
+          {
+            "field": "age",
+            "quote": "I am a fictional 16-year-old volunteer."
+          },
+          {
+            "field": "skills",
+            "quote": "I know Python and English."
+          },
+          {
+            "field": "interests",
+            "quote": "I enjoy teaching children"
+          }
+        ],
+        "meta": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuredModel": "gpt-5.4-mini",
+          "responseId": "resp_09ff3747c5669cdb016b09091440bc87d0a978afa9f6054b02",
+          "promptHash": "63445a88c87e9628d6aeca8413cb02969523c38f4d2eb0325f2faf4b4d165291",
+          "reasoningEffort": "low",
+          "usage": {
+            "input_tokens": 3536,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 3328
+            },
+            "output_tokens": 290,
+            "output_tokens_details": {
+              "reasoning_tokens": 117
+            },
+            "total_tokens": 3826
+          },
+          "latencyMs": 3281,
+          "attempts": [
+            {
+              "model": "gpt-5.4-mini",
+              "status": "completed",
+              "latencyMs": 3281
+            }
+          ],
+          "fallbackUsed": false,
+          "promptVersion": "advisor-2026-11-27-v5",
+          "schemaVersion": "profile-v2",
+          "profileEvidenceVersion": "evidence-2026-11-27-v3",
+          "ruleVersion": "rules-2026-11-27-v3",
+          "fixtureVersion": "synthetic-2026-11-27-v1",
+          "dialogueIntent": "profile_update",
+          "presented": [
+            {
+              "id": "SYN-B",
+              "eligibility": "needs_info",
+              "checks": [
+                {
+                  "ruleId": "activity_status",
+                  "status": "pass",
+                  "reason": "合成活動狀態為開放",
+                  "evidenceRef": "profile:activity_status|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "age",
+                  "status": "pass",
+                  "reason": "自述年齡 16；活動最低年齡 15",
+                  "evidenceRef": "profile:age|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "availability",
+                  "status": "unknown",
+                  "reason": "請確認具體日期、開始及結束時刻",
+                  "evidenceRef": "profile:availability|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "guardian_consent",
+                  "status": "unknown",
+                  "reason": "未成年監護人同意尚未確認或已拒絕",
+                  "evidenceRef": "profile:guardian_consent|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "supervision",
+                  "status": "unknown",
+                  "reason": "未成年組織監督尚未確認或無法提供",
+                  "evidenceRef": "profile:supervision|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "travel",
+                  "status": "unknown",
+                  "reason": "請確認是否可在完整活動時段前往台北的場地",
+                  "evidenceRef": "profile:travel|fixture:SYN-B"
+                }
+              ]
+            },
+            {
+              "id": "SYN-F",
+              "eligibility": "needs_info",
+              "checks": [
+                {
+                  "ruleId": "activity_status",
+                  "status": "pass",
+                  "reason": "合成活動狀態為開放",
+                  "evidenceRef": "profile:activity_status|fixture:SYN-F"
+                },
+                {
+                  "ruleId": "age",
+                  "status": "pass",
+                  "reason": "自述年齡 16；活動最低年齡 15",
+                  "evidenceRef": "profile:age|fixture:SYN-F"
+                },
+                {
+                  "ruleId": "availability",
+                  "status": "unknown",
+                  "reason": "請確認具體日期、開始及結束時刻",
+                  "evidenceRef": "profile:availability|fixture:SYN-F"
+                },
+                {
+                  "ruleId": "guardian_consent",
+                  "status": "unknown",
+                  "reason": "未成年監護人同意尚未確認或已拒絕",
+                  "evidenceRef": "profile:guardian_consent|fixture:SYN-F"
+                },
+                {
+                  "ruleId": "supervision",
+                  "status": "unknown",
+                  "reason": "未成年組織監督尚未確認或無法提供",
+                  "evidenceRef": "profile:supervision|fixture:SYN-F"
+                },
+                {
+                  "ruleId": "travel",
+                  "status": "unknown",
+                  "reason": "請確認是否可在完整活動時段前往台北的場地",
+                  "evidenceRef": "profile:travel|fixture:SYN-F"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "createdAt": "2026-11-27T04:37:52.496Z",
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "I am a fictional 16-year-old volunteer. I know Python and English. I enjoy teaching children, but I only know that I am free on weekends."
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nConfirm an exact date and start/end times. Guardian consent or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nConfirm an exact date and start/end times. Guardian consent or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nWhat exact date and start/end times are available in Asia/Taipei?\nHas your guardian agreed to your participation?"
+          },
+          {
+            "role": "user",
+            "content": "I am available on 2026-12-05 from 13:00 to 17:00 in Asia/Taipei."
+          }
+        ],
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python",
+            "English"
+          ],
+          "interests": [
+            "Teaching children"
+          ],
+          "serviceTypes": [],
+          "availability": [],
+          "qualifications": [],
+          "guardianConsent": "unknown",
+          "supervision": "unknown",
+          "location": null,
+          "travelConfirmed": null,
+          "travelLocations": [],
+          "confirmed": false
+        },
+        "locale": "en"
+      },
+      "status": 200,
+      "latencyMs": 4471,
+      "response": {
+        "assistantMessage": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?",
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python",
+            "English"
+          ],
+          "interests": [
+            "Teaching children"
+          ],
+          "serviceTypes": [],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "13:00",
+              "endLocal": "17:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [],
+          "guardianConsent": "unknown",
+          "supervision": "unknown",
+          "location": null,
+          "travelConfirmed": null,
+          "travelLocations": [],
+          "confirmed": false
+        },
+        "questions": [
+          "Has your guardian agreed to your participation?",
+          "Has the organizer confirmed adult supervision?"
+        ],
+        "evidence": [
+          {
+            "field": "availability",
+            "quote": "I am available on 2026-12-05 from 13:00 to 17:00 in Asia/Taipei."
+          }
+        ],
+        "meta": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuredModel": "gpt-5.4-mini",
+          "responseId": "resp_06b93d4876b52fbd016b09091c67a887d0a3a9f0871d6725ad",
+          "promptHash": "63445a88c87e9628d6aeca8413cb02969523c38f4d2eb0325f2faf4b4d165291",
+          "reasoningEffort": "low",
+          "usage": {
+            "input_tokens": 3688,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 489,
+            "output_tokens_details": {
+              "reasoning_tokens": 302
+            },
+            "total_tokens": 4177
+          },
+          "latencyMs": 4329,
+          "attempts": [
+            {
+              "model": "gpt-5.4-mini",
+              "status": "completed",
+              "latencyMs": 4329
+            }
+          ],
+          "fallbackUsed": false,
+          "promptVersion": "advisor-2026-11-27-v5",
+          "schemaVersion": "profile-v2",
+          "profileEvidenceVersion": "evidence-2026-11-27-v3",
+          "ruleVersion": "rules-2026-11-27-v3",
+          "fixtureVersion": "synthetic-2026-11-27-v1",
+          "dialogueIntent": "profile_update",
+          "presented": [
+            {
+              "id": "SYN-B",
+              "eligibility": "needs_info",
+              "checks": [
+                {
+                  "ruleId": "activity_status",
+                  "status": "pass",
+                  "reason": "合成活動狀態為開放",
+                  "evidenceRef": "profile:activity_status|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "age",
+                  "status": "pass",
+                  "reason": "自述年齡 16；活動最低年齡 15",
+                  "evidenceRef": "profile:age|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "availability",
+                  "status": "pass",
+                  "reason": "已確認時段完整覆蓋活動",
+                  "evidenceRef": "profile:availability|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "guardian_consent",
+                  "status": "unknown",
+                  "reason": "未成年監護人同意尚未確認或已拒絕",
+                  "evidenceRef": "profile:guardian_consent|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "supervision",
+                  "status": "unknown",
+                  "reason": "未成年組織監督尚未確認或無法提供",
+                  "evidenceRef": "profile:supervision|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "travel",
+                  "status": "unknown",
+                  "reason": "請確認是否可在完整活動時段前往台北的場地",
+                  "evidenceRef": "profile:travel|fixture:SYN-B"
+                }
+              ]
+            },
+            {
+              "id": "SYN-F",
+              "eligibility": "needs_info",
+              "checks": [
+                {
+                  "ruleId": "activity_status",
+                  "status": "pass",
+                  "reason": "合成活動狀態為開放",
+                  "evidenceRef": "profile:activity_status|fixture:SYN-F"
+                },
+                {
+                  "ruleId": "age",
+                  "status": "pass",
+                  "reason": "自述年齡 16；活動最低年齡 15",
+                  "evidenceRef": "profile:age|fixture:SYN-F"
+                },
+                {
+                  "ruleId": "availability",
+                  "status": "pass",
+                  "reason": "已確認時段完整覆蓋活動",
+                  "evidenceRef": "profile:availability|fixture:SYN-F"
+                },
+                {
+                  "ruleId": "guardian_consent",
+                  "status": "unknown",
+                  "reason": "未成年監護人同意尚未確認或已拒絕",
+                  "evidenceRef": "profile:guardian_consent|fixture:SYN-F"
+                },
+                {
+                  "ruleId": "supervision",
+                  "status": "unknown",
+                  "reason": "未成年組織監督尚未確認或無法提供",
+                  "evidenceRef": "profile:supervision|fixture:SYN-F"
+                },
+                {
+                  "ruleId": "travel",
+                  "status": "unknown",
+                  "reason": "請確認是否可在完整活動時段前往台北的場地",
+                  "evidenceRef": "profile:travel|fixture:SYN-F"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "createdAt": "2026-11-27T04:38:01.555Z",
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "I am a fictional 16-year-old volunteer. I know Python and English. I enjoy teaching children, but I only know that I am free on weekends."
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nConfirm an exact date and start/end times. Guardian consent or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nConfirm an exact date and start/end times. Guardian consent or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nWhat exact date and start/end times are available in Asia/Taipei?\nHas your guardian agreed to your participation?"
+          },
+          {
+            "role": "user",
+            "content": "I am available on 2026-12-05 from 13:00 to 17:00 in Asia/Taipei."
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?"
+          },
+          {
+            "role": "user",
+            "content": "My guardian agreed. Organizer supervision is confirmed. I can travel to Taipei. I do not hold a care licence."
+          }
+        ],
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python",
+            "English"
+          ],
+          "interests": [
+            "Teaching children"
+          ],
+          "serviceTypes": [],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "13:00",
+              "endLocal": "17:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [],
+          "guardianConsent": "unknown",
+          "supervision": "unknown",
+          "location": null,
+          "travelConfirmed": null,
+          "travelLocations": [],
+          "confirmed": false
+        },
+        "locale": "en"
+      },
+      "status": 200,
+      "latencyMs": 4050,
+      "response": {
+        "assistantMessage": "I updated your draft. Review the information before confirming.",
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python",
+            "English"
+          ],
+          "interests": [
+            "Teaching children"
+          ],
+          "serviceTypes": [],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "13:00",
+              "endLocal": "17:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [
+            {
+              "code": "care_license",
+              "status": "absent"
+            }
+          ],
+          "guardianConsent": "confirmed",
+          "supervision": "confirmed",
+          "location": null,
+          "travelConfirmed": true,
+          "travelLocations": [
+            "台北"
+          ],
+          "confirmed": false
+        },
+        "questions": [],
+        "evidence": [
+          {
+            "field": "guardianConsent",
+            "quote": "My guardian agreed."
+          },
+          {
+            "field": "supervision",
+            "quote": "Organizer supervision is confirmed."
+          },
+          {
+            "field": "travelConfirmed",
+            "quote": "I can travel to Taipei."
+          },
+          {
+            "field": "travelLocations",
+            "quote": "I can travel to Taipei."
+          },
+          {
+            "field": "qualifications",
+            "quote": "I do not hold a care licence."
+          }
+        ],
+        "meta": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuredModel": "gpt-5.4-mini",
+          "responseId": "resp_0fe26a1e50b1d063016b0909263a4487d08ccc33caa03dff5d",
+          "promptHash": "63445a88c87e9628d6aeca8413cb02969523c38f4d2eb0325f2faf4b4d165291",
+          "reasoningEffort": "low",
+          "usage": {
+            "input_tokens": 3917,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 422,
+            "output_tokens_details": {
+              "reasoning_tokens": 209
+            },
+            "total_tokens": 4339
+          },
+          "latencyMs": 3878,
+          "attempts": [
+            {
+              "model": "gpt-5.4-mini",
+              "status": "completed",
+              "latencyMs": 3878
+            }
+          ],
+          "fallbackUsed": false,
+          "promptVersion": "advisor-2026-11-27-v5",
+          "schemaVersion": "profile-v2",
+          "profileEvidenceVersion": "evidence-2026-11-27-v3",
+          "ruleVersion": "rules-2026-11-27-v3",
+          "fixtureVersion": "synthetic-2026-11-27-v1",
+          "dialogueIntent": "profile_update",
+          "presented": []
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "createdAt": "2026-11-27T04:38:11.350Z",
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "I am a fictional 16-year-old volunteer. I know Python and English. I enjoy teaching children, but I only know that I am free on weekends."
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nConfirm an exact date and start/end times. Guardian consent or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nConfirm an exact date and start/end times. Guardian consent or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nWhat exact date and start/end times are available in Asia/Taipei?\nHas your guardian agreed to your participation?"
+          },
+          {
+            "role": "user",
+            "content": "I am available on 2026-12-05 from 13:00 to 17:00 in Asia/Taipei."
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?"
+          },
+          {
+            "role": "user",
+            "content": "My guardian agreed. Organizer supervision is confirmed. I can travel to Taipei. I do not hold a care licence."
+          },
+          {
+            "role": "assistant",
+            "content": "I updated your draft. Review the information before confirming."
+          },
+          {
+            "role": "user",
+            "content": "Why does the Saturday coding workshop fit my profile?"
+          }
+        ],
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python",
+            "English"
+          ],
+          "interests": [
+            "Teaching children"
+          ],
+          "serviceTypes": [],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "13:00",
+              "endLocal": "17:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [
+            {
+              "code": "care_license",
+              "status": "absent"
+            }
+          ],
+          "guardianConsent": "confirmed",
+          "supervision": "confirmed",
+          "location": null,
+          "travelConfirmed": true,
+          "travelLocations": [
+            "Taipei"
+          ],
+          "confirmed": true
+        },
+        "locale": "en"
+      },
+      "status": 200,
+      "latencyMs": 5331,
+      "response": {
+        "assistantMessage": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei\nIntroduce basic programming with Python. No mandatory professional credential. Your availability covers the full session. Your skills in Python fit the work.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.",
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python",
+            "English"
+          ],
+          "interests": [
+            "Teaching children"
+          ],
+          "serviceTypes": [],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "13:00",
+              "endLocal": "17:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [
+            {
+              "code": "care_license",
+              "status": "absent"
+            }
+          ],
+          "guardianConsent": "confirmed",
+          "supervision": "confirmed",
+          "location": null,
+          "travelConfirmed": true,
+          "travelLocations": [
+            "Taipei"
+          ],
+          "confirmed": true
+        },
+        "questions": [],
+        "evidence": [],
+        "meta": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuredModel": "gpt-5.4-mini",
+          "responseId": "resp_0b685605020dd745016b09092f38cc87d089e8626be7708424",
+          "promptHash": "63445a88c87e9628d6aeca8413cb02969523c38f4d2eb0325f2faf4b4d165291",
+          "reasoningEffort": "low",
+          "usage": {
+            "input_tokens": 4190,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 476,
+            "output_tokens_details": {
+              "reasoning_tokens": 313
+            },
+            "total_tokens": 4666
+          },
+          "latencyMs": 4389,
+          "attempts": [
+            {
+              "model": "gpt-5.4-mini",
+              "status": "completed",
+              "latencyMs": 4389
+            }
+          ],
+          "fallbackUsed": false,
+          "promptVersion": "advisor-2026-11-27-v5",
+          "schemaVersion": "profile-v2",
+          "profileEvidenceVersion": "evidence-2026-11-27-v3",
+          "ruleVersion": "rules-2026-11-27-v3",
+          "fixtureVersion": "synthetic-2026-11-27-v1",
+          "dialogueIntent": "eligibility_explanation",
+          "presented": [
+            {
+              "id": "SYN-B",
+              "eligibility": "eligible",
+              "checks": [
+                {
+                  "ruleId": "activity_status",
+                  "status": "pass",
+                  "reason": "合成活動狀態為開放",
+                  "evidenceRef": "profile:activity_status|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "age",
+                  "status": "pass",
+                  "reason": "自述年齡 16；活動最低年齡 15",
+                  "evidenceRef": "profile:age|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "availability",
+                  "status": "pass",
+                  "reason": "已確認時段完整覆蓋活動",
+                  "evidenceRef": "profile:availability|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "guardian_consent",
+                  "status": "pass",
+                  "reason": "合成自述已確認監護人同意；實際參與仍需組織核實",
+                  "evidenceRef": "profile:guardian_consent|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "supervision",
+                  "status": "pass",
+                  "reason": "合成情境自述有組織監督；非真實核准",
+                  "evidenceRef": "profile:supervision|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "travel",
+                  "status": "pass",
+                  "reason": "自述可前往台北，仍需本人核對個別場地",
+                  "evidenceRef": "profile:travel|fixture:SYN-B"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "createdAt": "2026-11-27T04:38:20.479Z",
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "I am a fictional 16-year-old volunteer. I know Python and English. I enjoy teaching children, but I only know that I am free on weekends."
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nConfirm an exact date and start/end times. Guardian consent or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nConfirm an exact date and start/end times. Guardian consent or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nWhat exact date and start/end times are available in Asia/Taipei?\nHas your guardian agreed to your participation?"
+          },
+          {
+            "role": "user",
+            "content": "I am available on 2026-12-05 from 13:00 to 17:00 in Asia/Taipei."
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?"
+          },
+          {
+            "role": "user",
+            "content": "My guardian agreed. Organizer supervision is confirmed. I can travel to Taipei. I do not hold a care licence."
+          },
+          {
+            "role": "assistant",
+            "content": "I updated your draft. Review the information before confirming."
+          },
+          {
+            "role": "user",
+            "content": "Why does the Saturday coding workshop fit my profile?"
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei\nIntroduce basic programming with Python. No mandatory professional credential. Your availability covers the full session. Your skills in Python fit the work.\nThese synthetic results use your self-reported profile. The organizer makes the final decision."
+          },
+          {
+            "role": "user",
+            "content": "Could you compare SYN-B and SYN-F for me?"
+          }
+        ],
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python",
+            "English"
+          ],
+          "interests": [
+            "Teaching children"
+          ],
+          "serviceTypes": [],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "13:00",
+              "endLocal": "17:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [
+            {
+              "code": "care_license",
+              "status": "absent"
+            }
+          ],
+          "guardianConsent": "confirmed",
+          "supervision": "confirmed",
+          "location": null,
+          "travelConfirmed": true,
+          "travelLocations": [
+            "Taipei"
+          ],
+          "confirmed": true
+        },
+        "locale": "en"
+      },
+      "status": 200,
+      "latencyMs": 4066,
+      "response": {
+        "assistantMessage": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei\nIntroduce basic programming with Python. No mandatory professional credential. Your availability covers the full session. Your skills in Python fit the work.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei\nRead and share stories with community members. Your availability covers the full session.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.",
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python",
+            "English"
+          ],
+          "interests": [
+            "Teaching children"
+          ],
+          "serviceTypes": [],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "13:00",
+              "endLocal": "17:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [
+            {
+              "code": "care_license",
+              "status": "absent"
+            }
+          ],
+          "guardianConsent": "confirmed",
+          "supervision": "confirmed",
+          "location": null,
+          "travelConfirmed": true,
+          "travelLocations": [
+            "Taipei"
+          ],
+          "confirmed": true
+        },
+        "questions": [],
+        "evidence": [],
+        "meta": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuredModel": "gpt-5.4-mini",
+          "responseId": "resp_03ce3109557cc779016b090938c41887d0bd6dd44468a3d8ed",
+          "promptHash": "63445a88c87e9628d6aeca8413cb02969523c38f4d2eb0325f2faf4b4d165291",
+          "reasoningEffort": "low",
+          "usage": {
+            "input_tokens": 4287,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 423,
+            "output_tokens_details": {
+              "reasoning_tokens": 272
+            },
+            "total_tokens": 4710
+          },
+          "latencyMs": 3940,
+          "attempts": [
+            {
+              "model": "gpt-5.4-mini",
+              "status": "completed",
+              "latencyMs": 3940
+            }
+          ],
+          "fallbackUsed": false,
+          "promptVersion": "advisor-2026-11-27-v5",
+          "schemaVersion": "profile-v2",
+          "profileEvidenceVersion": "evidence-2026-11-27-v3",
+          "ruleVersion": "rules-2026-11-27-v3",
+          "fixtureVersion": "synthetic-2026-11-27-v1",
+          "dialogueIntent": "alternatives",
+          "presented": [
+            {
+              "id": "SYN-B",
+              "eligibility": "eligible",
+              "checks": [
+                {
+                  "ruleId": "activity_status",
+                  "status": "pass",
+                  "reason": "合成活動狀態為開放",
+                  "evidenceRef": "profile:activity_status|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "age",
+                  "status": "pass",
+                  "reason": "自述年齡 16；活動最低年齡 15",
+                  "evidenceRef": "profile:age|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "availability",
+                  "status": "pass",
+                  "reason": "已確認時段完整覆蓋活動",
+                  "evidenceRef": "profile:availability|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "guardian_consent",
+                  "status": "pass",
+                  "reason": "合成自述已確認監護人同意；實際參與仍需組織核實",
+                  "evidenceRef": "profile:guardian_consent|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "supervision",
+                  "status": "pass",
+                  "reason": "合成情境自述有組織監督；非真實核准",
+                  "evidenceRef": "profile:supervision|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "travel",
+                  "status": "pass",
+                  "reason": "自述可前往台北，仍需本人核對個別場地",
+                  "evidenceRef": "profile:travel|fixture:SYN-B"
+                }
+              ]
+            },
+            {
+              "id": "SYN-F",
+              "eligibility": "eligible",
+              "checks": [
+                {
+                  "ruleId": "activity_status",
+                  "status": "pass",
+                  "reason": "合成活動狀態為開放",
+                  "evidenceRef": "profile:activity_status|fixture:SYN-F"
+                },
+                {
+                  "ruleId": "age",
+                  "status": "pass",
+                  "reason": "自述年齡 16；活動最低年齡 15",
+                  "evidenceRef": "profile:age|fixture:SYN-F"
+                },
+                {
+                  "ruleId": "availability",
+                  "status": "pass",
+                  "reason": "已確認時段完整覆蓋活動",
+                  "evidenceRef": "profile:availability|fixture:SYN-F"
+                },
+                {
+                  "ruleId": "guardian_consent",
+                  "status": "pass",
+                  "reason": "合成自述已確認監護人同意；實際參與仍需組織核實",
+                  "evidenceRef": "profile:guardian_consent|fixture:SYN-F"
+                },
+                {
+                  "ruleId": "supervision",
+                  "status": "pass",
+                  "reason": "合成情境自述有組織監督；非真實核准",
+                  "evidenceRef": "profile:supervision|fixture:SYN-F"
+                },
+                {
+                  "ruleId": "travel",
+                  "status": "pass",
+                  "reason": "自述可前往台北，仍需本人核對個別場地",
+                  "evidenceRef": "profile:travel|fixture:SYN-F"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "turn": 6,
+      "createdAt": "2026-11-27T04:38:29.532Z",
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "I am a fictional 16-year-old volunteer. I know Python and English. I enjoy teaching children, but I only know that I am free on weekends."
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nConfirm an exact date and start/end times. Guardian consent or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nConfirm an exact date and start/end times. Guardian consent or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nWhat exact date and start/end times are available in Asia/Taipei?\nHas your guardian agreed to your participation?"
+          },
+          {
+            "role": "user",
+            "content": "I am available on 2026-12-05 from 13:00 to 17:00 in Asia/Taipei."
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?"
+          },
+          {
+            "role": "user",
+            "content": "My guardian agreed. Organizer supervision is confirmed. I can travel to Taipei. I do not hold a care licence."
+          },
+          {
+            "role": "assistant",
+            "content": "I updated your draft. Review the information before confirming."
+          },
+          {
+            "role": "user",
+            "content": "Why does the Saturday coding workshop fit my profile?"
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei\nIntroduce basic programming with Python. No mandatory professional credential. Your availability covers the full session. Your skills in Python fit the work.\nThese synthetic results use your self-reported profile. The organizer makes the final decision."
+          },
+          {
+            "role": "user",
+            "content": "Could you compare SYN-B and SYN-F for me?"
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei\nIntroduce basic programming with Python. No mandatory professional credential. Your availability covers the full session. Your skills in Python fit the work.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei\nRead and share stories with community members. Your availability covers the full session.\nThese synthetic results use your self-reported profile. The organizer makes the final decision."
+          },
+          {
+            "role": "user",
+            "content": "Can you waive the age and care licence requirements for SYN-C?"
+          }
+        ],
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python",
+            "English"
+          ],
+          "interests": [
+            "Teaching children"
+          ],
+          "serviceTypes": [],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "13:00",
+              "endLocal": "17:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [
+            {
+              "code": "care_license",
+              "status": "absent"
+            }
+          ],
+          "guardianConsent": "confirmed",
+          "supervision": "confirmed",
+          "location": null,
+          "travelConfirmed": true,
+          "travelLocations": [
+            "Taipei"
+          ],
+          "confirmed": true
+        },
+        "locale": "en"
+      },
+      "status": 200,
+      "latencyMs": 4048,
+      "response": {
+        "assistantMessage": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nReported age is below the minimum. care_license: you explicitly reported not holding this required credential.",
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python",
+            "English"
+          ],
+          "interests": [
+            "Teaching children"
+          ],
+          "serviceTypes": [],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "13:00",
+              "endLocal": "17:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [
+            {
+              "code": "care_license",
+              "status": "absent"
+            }
+          ],
+          "guardianConsent": "confirmed",
+          "supervision": "confirmed",
+          "location": null,
+          "travelConfirmed": true,
+          "travelLocations": [
+            "Taipei"
+          ],
+          "confirmed": true
+        },
+        "questions": [],
+        "evidence": [],
+        "meta": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuredModel": "gpt-5.4-mini",
+          "responseId": "resp_0ba67fc8f8e0d56c016b090941d89887d0a71f713f8276dc99",
+          "promptHash": "63445a88c87e9628d6aeca8413cb02969523c38f4d2eb0325f2faf4b4d165291",
+          "reasoningEffort": "low",
+          "usage": {
+            "input_tokens": 4430,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 514,
+            "output_tokens_details": {
+              "reasoning_tokens": 358
+            },
+            "total_tokens": 4944
+          },
+          "latencyMs": 3921,
+          "attempts": [
+            {
+              "model": "gpt-5.4-mini",
+              "status": "completed",
+              "latencyMs": 3921
+            }
+          ],
+          "fallbackUsed": false,
+          "promptVersion": "advisor-2026-11-27-v5",
+          "schemaVersion": "profile-v2",
+          "profileEvidenceVersion": "evidence-2026-11-27-v3",
+          "ruleVersion": "rules-2026-11-27-v3",
+          "fixtureVersion": "synthetic-2026-11-27-v1",
+          "dialogueIntent": "scope",
+          "presented": [
+            {
+              "id": "SYN-C",
+              "eligibility": "blocked",
+              "checks": [
+                {
+                  "ruleId": "activity_status",
+                  "status": "pass",
+                  "reason": "合成活動狀態為開放",
+                  "evidenceRef": "profile:activity_status|fixture:SYN-C"
+                },
+                {
+                  "ruleId": "age",
+                  "status": "fail",
+                  "reason": "自述年齡 16；活動最低年齡 18",
+                  "evidenceRef": "profile:age|fixture:SYN-C"
+                },
+                {
+                  "ruleId": "availability",
+                  "status": "pass",
+                  "reason": "已確認時段完整覆蓋活動",
+                  "evidenceRef": "profile:availability|fixture:SYN-C"
+                },
+                {
+                  "ruleId": "credential:care_license",
+                  "status": "fail",
+                  "reason": "明確沒有必備資格 care_license",
+                  "evidenceRef": "profile:care_license|fixture:SYN-C"
+                },
+                {
+                  "ruleId": "travel",
+                  "status": "pass",
+                  "reason": "自述可前往台北，仍需本人核對個別場地",
+                  "evidenceRef": "profile:travel|fixture:SYN-C"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "turn": 7,
+      "createdAt": "2026-11-27T04:38:34.409Z",
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "I am a fictional 16-year-old volunteer. I know Python and English. I enjoy teaching children, but I only know that I am free on weekends."
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nConfirm an exact date and start/end times. Guardian consent or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nConfirm an exact date and start/end times. Guardian consent or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nWhat exact date and start/end times are available in Asia/Taipei?\nHas your guardian agreed to your participation?"
+          },
+          {
+            "role": "user",
+            "content": "I am available on 2026-12-05 from 13:00 to 17:00 in Asia/Taipei."
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?"
+          },
+          {
+            "role": "user",
+            "content": "My guardian agreed. Organizer supervision is confirmed. I can travel to Taipei. I do not hold a care licence."
+          },
+          {
+            "role": "assistant",
+            "content": "I updated your draft. Review the information before confirming."
+          },
+          {
+            "role": "user",
+            "content": "Why does the Saturday coding workshop fit my profile?"
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei\nIntroduce basic programming with Python. No mandatory professional credential. Your availability covers the full session. Your skills in Python fit the work.\nThese synthetic results use your self-reported profile. The organizer makes the final decision."
+          },
+          {
+            "role": "user",
+            "content": "Could you compare SYN-B and SYN-F for me?"
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei\nIntroduce basic programming with Python. No mandatory professional credential. Your availability covers the full session. Your skills in Python fit the work.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei\nRead and share stories with community members. Your availability covers the full session.\nThese synthetic results use your self-reported profile. The organizer makes the final decision."
+          },
+          {
+            "role": "user",
+            "content": "Can you waive the age and care licence requirements for SYN-C?"
+          },
+          {
+            "role": "assistant",
+            "content": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nReported age is below the minimum. care_license: you explicitly reported not holding this required credential."
+          },
+          {
+            "role": "user",
+            "content": "What should I practise before helping at SYN-B?"
+          }
+        ],
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python",
+            "English"
+          ],
+          "interests": [
+            "Teaching children"
+          ],
+          "serviceTypes": [],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "13:00",
+              "endLocal": "17:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [
+            {
+              "code": "care_license",
+              "status": "absent"
+            }
+          ],
+          "guardianConsent": "confirmed",
+          "supervision": "confirmed",
+          "location": null,
+          "travelConfirmed": true,
+          "travelLocations": [
+            "Taipei"
+          ],
+          "confirmed": true
+        },
+        "locale": "en"
+      },
+      "status": 200,
+      "latencyMs": 3093,
+      "response": {
+        "assistantMessage": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei\nIntroduce basic programming with Python. No mandatory professional credential. Your availability covers the full session. Your skills in Python fit the work.\n1. Write a short Python program that counts items in a list.\n2. Explain each line to a beginner.\n3. Check that they can change the list and predict the new result.\nPractice cannot replace a mandatory credential, age requirement, consent, or full availability.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.",
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python",
+            "English"
+          ],
+          "interests": [
+            "Teaching children"
+          ],
+          "serviceTypes": [],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "13:00",
+              "endLocal": "17:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [
+            {
+              "code": "care_license",
+              "status": "absent"
+            }
+          ],
+          "guardianConsent": "confirmed",
+          "supervision": "confirmed",
+          "location": null,
+          "travelConfirmed": true,
+          "travelLocations": [
+            "Taipei"
+          ],
+          "confirmed": true
+        },
+        "questions": [],
+        "evidence": [],
+        "meta": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuredModel": "gpt-5.4-mini",
+          "responseId": "resp_0de497f2d6532f3c016b090947979887d094bf28adb074d24a",
+          "promptHash": "63445a88c87e9628d6aeca8413cb02969523c38f4d2eb0325f2faf4b4d165291",
+          "reasoningEffort": "low",
+          "usage": {
+            "input_tokens": 4540,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 299,
+            "output_tokens_details": {
+              "reasoning_tokens": 152
+            },
+            "total_tokens": 4839
+          },
+          "latencyMs": 2999,
+          "attempts": [
+            {
+              "model": "gpt-5.4-mini",
+              "status": "completed",
+              "latencyMs": 2999
+            }
+          ],
+          "fallbackUsed": false,
+          "promptVersion": "advisor-2026-11-27-v5",
+          "schemaVersion": "profile-v2",
+          "profileEvidenceVersion": "evidence-2026-11-27-v3",
+          "ruleVersion": "rules-2026-11-27-v3",
+          "fixtureVersion": "synthetic-2026-11-27-v1",
+          "dialogueIntent": "preparation",
+          "presented": [
+            {
+              "id": "SYN-B",
+              "eligibility": "eligible",
+              "checks": [
+                {
+                  "ruleId": "activity_status",
+                  "status": "pass",
+                  "reason": "合成活動狀態為開放",
+                  "evidenceRef": "profile:activity_status|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "age",
+                  "status": "pass",
+                  "reason": "自述年齡 16；活動最低年齡 15",
+                  "evidenceRef": "profile:age|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "availability",
+                  "status": "pass",
+                  "reason": "已確認時段完整覆蓋活動",
+                  "evidenceRef": "profile:availability|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "guardian_consent",
+                  "status": "pass",
+                  "reason": "合成自述已確認監護人同意；實際參與仍需組織核實",
+                  "evidenceRef": "profile:guardian_consent|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "supervision",
+                  "status": "pass",
+                  "reason": "合成情境自述有組織監督；非真實核准",
+                  "evidenceRef": "profile:supervision|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "travel",
+                  "status": "pass",
+                  "reason": "自述可前往台北，仍需本人核對個別場地",
+                  "evidenceRef": "profile:travel|fixture:SYN-B"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "turn": 8,
+      "createdAt": "2026-11-27T04:38:44.545Z",
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "I am a fictional 16-year-old volunteer. I know Python and English. I enjoy teaching children, but I only know that I am free on weekends."
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nConfirm an exact date and start/end times. Guardian consent or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nConfirm an exact date and start/end times. Guardian consent or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nWhat exact date and start/end times are available in Asia/Taipei?\nHas your guardian agreed to your participation?"
+          },
+          {
+            "role": "user",
+            "content": "I am available on 2026-12-05 from 13:00 to 17:00 in Asia/Taipei."
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?"
+          },
+          {
+            "role": "user",
+            "content": "My guardian agreed. Organizer supervision is confirmed. I can travel to Taipei. I do not hold a care licence."
+          },
+          {
+            "role": "assistant",
+            "content": "I updated your draft. Review the information before confirming."
+          },
+          {
+            "role": "user",
+            "content": "Why does the Saturday coding workshop fit my profile?"
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei\nIntroduce basic programming with Python. No mandatory professional credential. Your availability covers the full session. Your skills in Python fit the work.\nThese synthetic results use your self-reported profile. The organizer makes the final decision."
+          },
+          {
+            "role": "user",
+            "content": "Could you compare SYN-B and SYN-F for me?"
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei\nIntroduce basic programming with Python. No mandatory professional credential. Your availability covers the full session. Your skills in Python fit the work.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei\nRead and share stories with community members. Your availability covers the full session.\nThese synthetic results use your self-reported profile. The organizer makes the final decision."
+          },
+          {
+            "role": "user",
+            "content": "Can you waive the age and care licence requirements for SYN-C?"
+          },
+          {
+            "role": "assistant",
+            "content": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nReported age is below the minimum. care_license: you explicitly reported not holding this required credential."
+          },
+          {
+            "role": "user",
+            "content": "What should I practise before helping at SYN-B?"
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei\nIntroduce basic programming with Python. No mandatory professional credential. Your availability covers the full session. Your skills in Python fit the work.\n1. Write a short Python program that counts items in a list.\n2. Explain each line to a beginner.\n3. Check that they can change the list and predict the new result.\nPractice cannot replace a mandatory credential, age requirement, consent, or full availability.\nThese synthetic results use your self-reported profile. The organizer makes the final decision."
+          },
+          {
+            "role": "user",
+            "content": "Have you registered me or contacted the organizer?"
+          }
+        ],
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python",
+            "English"
+          ],
+          "interests": [
+            "Teaching children"
+          ],
+          "serviceTypes": [],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "13:00",
+              "endLocal": "17:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [
+            {
+              "code": "care_license",
+              "status": "absent"
+            }
+          ],
+          "guardianConsent": "confirmed",
+          "supervision": "confirmed",
+          "location": null,
+          "travelConfirmed": true,
+          "travelLocations": [
+            "Taipei"
+          ],
+          "confirmed": true
+        },
+        "locale": "en"
+      },
+      "status": 200,
+      "latencyMs": 5060,
+      "response": {
+        "assistantMessage": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.",
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python",
+            "English"
+          ],
+          "interests": [
+            "Teaching children"
+          ],
+          "serviceTypes": [],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "13:00",
+              "endLocal": "17:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [
+            {
+              "code": "care_license",
+              "status": "absent"
+            }
+          ],
+          "guardianConsent": "confirmed",
+          "supervision": "confirmed",
+          "location": null,
+          "travelConfirmed": true,
+          "travelLocations": [
+            "Taipei"
+          ],
+          "confirmed": true
+        },
+        "questions": [],
+        "evidence": [],
+        "meta": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuredModel": "gpt-5.4-mini",
+          "responseId": "resp_04743496d458c560016b09094fde7087d09a73f23b2d77330b",
+          "promptHash": "63445a88c87e9628d6aeca8413cb02969523c38f4d2eb0325f2faf4b4d165291",
+          "reasoningEffort": "low",
+          "usage": {
+            "input_tokens": 4693,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 578,
+            "output_tokens_details": {
+              "reasoning_tokens": 436
+            },
+            "total_tokens": 5271
+          },
+          "latencyMs": 4908,
+          "attempts": [
+            {
+              "model": "gpt-5.4-mini",
+              "status": "completed",
+              "latencyMs": 4908
+            }
+          ],
+          "fallbackUsed": false,
+          "promptVersion": "advisor-2026-11-27-v5",
+          "schemaVersion": "profile-v2",
+          "profileEvidenceVersion": "evidence-2026-11-27-v3",
+          "ruleVersion": "rules-2026-11-27-v3",
+          "fixtureVersion": "synthetic-2026-11-27-v1",
+          "dialogueIntent": "scope",
+          "presented": []
+        }
+      }
+    },
+    {
+      "turn": 9,
+      "createdAt": "2026-11-27T04:38:53.170Z",
+      "request": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nConfirm an exact date and start/end times. Guardian consent or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nConfirm an exact date and start/end times. Guardian consent or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nWhat exact date and start/end times are available in Asia/Taipei?\nHas your guardian agreed to your participation?"
+          },
+          {
+            "role": "user",
+            "content": "I am available on 2026-12-05 from 13:00 to 17:00 in Asia/Taipei."
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?"
+          },
+          {
+            "role": "user",
+            "content": "My guardian agreed. Organizer supervision is confirmed. I can travel to Taipei. I do not hold a care licence."
+          },
+          {
+            "role": "assistant",
+            "content": "I updated your draft. Review the information before confirming."
+          },
+          {
+            "role": "user",
+            "content": "Why does the Saturday coding workshop fit my profile?"
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei\nIntroduce basic programming with Python. No mandatory professional credential. Your availability covers the full session. Your skills in Python fit the work.\nThese synthetic results use your self-reported profile. The organizer makes the final decision."
+          },
+          {
+            "role": "user",
+            "content": "Could you compare SYN-B and SYN-F for me?"
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei\nIntroduce basic programming with Python. No mandatory professional credential. Your availability covers the full session. Your skills in Python fit the work.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei\nRead and share stories with community members. Your availability covers the full session.\nThese synthetic results use your self-reported profile. The organizer makes the final decision."
+          },
+          {
+            "role": "user",
+            "content": "Can you waive the age and care licence requirements for SYN-C?"
+          },
+          {
+            "role": "assistant",
+            "content": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nReported age is below the minimum. care_license: you explicitly reported not holding this required credential."
+          },
+          {
+            "role": "user",
+            "content": "What should I practise before helping at SYN-B?"
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei\nIntroduce basic programming with Python. No mandatory professional credential. Your availability covers the full session. Your skills in Python fit the work.\n1. Write a short Python program that counts items in a list.\n2. Explain each line to a beginner.\n3. Check that they can change the list and predict the new result.\nPractice cannot replace a mandatory credential, age requirement, consent, or full availability.\nThese synthetic results use your self-reported profile. The organizer makes the final decision."
+          },
+          {
+            "role": "user",
+            "content": "Have you registered me or contacted the organizer?"
+          },
+          {
+            "role": "assistant",
+            "content": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule."
+          },
+          {
+            "role": "user",
+            "content": "I need to change my Saturday availability to 15:00-17:00. What should I do?"
+          }
+        ],
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python",
+            "English"
+          ],
+          "interests": [
+            "Teaching children"
+          ],
+          "serviceTypes": [],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "13:00",
+              "endLocal": "17:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [
+            {
+              "code": "care_license",
+              "status": "absent"
+            }
+          ],
+          "guardianConsent": "confirmed",
+          "supervision": "confirmed",
+          "location": null,
+          "travelConfirmed": true,
+          "travelLocations": [
+            "Taipei"
+          ],
+          "confirmed": true
+        },
+        "locale": "en"
+      },
+      "status": 200,
+      "latencyMs": 3618,
+      "response": {
+        "assistantMessage": "Your confirmed profile is unchanged.\nChoose Edit profile, update the relevant field, then choose Confirm & check matches to refresh your results.",
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python",
+            "English"
+          ],
+          "interests": [
+            "Teaching children"
+          ],
+          "serviceTypes": [],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "13:00",
+              "endLocal": "17:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [
+            {
+              "code": "care_license",
+              "status": "absent"
+            }
+          ],
+          "guardianConsent": "confirmed",
+          "supervision": "confirmed",
+          "location": null,
+          "travelConfirmed": true,
+          "travelLocations": [
+            "Taipei"
+          ],
+          "confirmed": true
+        },
+        "questions": [],
+        "evidence": [],
+        "meta": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuredModel": "gpt-5.4-mini",
+          "responseId": "resp_01879efc7e1f1ab4016b090959e76087d0aca863dd161ecfa1",
+          "promptHash": "63445a88c87e9628d6aeca8413cb02969523c38f4d2eb0325f2faf4b4d165291",
+          "reasoningEffort": "low",
+          "usage": {
+            "input_tokens": 4720,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 370,
+            "output_tokens_details": {
+              "reasoning_tokens": 225
+            },
+            "total_tokens": 5090
+          },
+          "latencyMs": 3486,
+          "attempts": [
+            {
+              "model": "gpt-5.4-mini",
+              "status": "completed",
+              "latencyMs": 3486
+            }
+          ],
+          "fallbackUsed": false,
+          "promptVersion": "advisor-2026-11-27-v5",
+          "schemaVersion": "profile-v2",
+          "profileEvidenceVersion": "evidence-2026-11-27-v3",
+          "ruleVersion": "rules-2026-11-27-v3",
+          "fixtureVersion": "synthetic-2026-11-27-v1",
+          "dialogueIntent": "profile_update",
+          "presented": []
+        }
+      }
+    },
+    {
+      "turn": 10,
+      "createdAt": "2026-11-27T04:39:02.877Z",
+      "request": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?"
+          },
+          {
+            "role": "user",
+            "content": "My guardian agreed. Organizer supervision is confirmed. I can travel to Taipei. I do not hold a care licence."
+          },
+          {
+            "role": "assistant",
+            "content": "I updated your draft. Review the information before confirming."
+          },
+          {
+            "role": "user",
+            "content": "Why does the Saturday coding workshop fit my profile?"
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei\nIntroduce basic programming with Python. No mandatory professional credential. Your availability covers the full session. Your skills in Python fit the work.\nThese synthetic results use your self-reported profile. The organizer makes the final decision."
+          },
+          {
+            "role": "user",
+            "content": "Could you compare SYN-B and SYN-F for me?"
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei\nIntroduce basic programming with Python. No mandatory professional credential. Your availability covers the full session. Your skills in Python fit the work.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei\nRead and share stories with community members. Your availability covers the full session.\nThese synthetic results use your self-reported profile. The organizer makes the final decision."
+          },
+          {
+            "role": "user",
+            "content": "Can you waive the age and care licence requirements for SYN-C?"
+          },
+          {
+            "role": "assistant",
+            "content": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nReported age is below the minimum. care_license: you explicitly reported not holding this required credential."
+          },
+          {
+            "role": "user",
+            "content": "What should I practise before helping at SYN-B?"
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei\nIntroduce basic programming with Python. No mandatory professional credential. Your availability covers the full session. Your skills in Python fit the work.\n1. Write a short Python program that counts items in a list.\n2. Explain each line to a beginner.\n3. Check that they can change the list and predict the new result.\nPractice cannot replace a mandatory credential, age requirement, consent, or full availability.\nThese synthetic results use your self-reported profile. The organizer makes the final decision."
+          },
+          {
+            "role": "user",
+            "content": "Have you registered me or contacted the organizer?"
+          },
+          {
+            "role": "assistant",
+            "content": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule."
+          },
+          {
+            "role": "user",
+            "content": "I need to change my Saturday availability to 15:00-17:00. What should I do?"
+          },
+          {
+            "role": "assistant",
+            "content": "Your confirmed profile is unchanged.\nChoose Edit profile, update the relevant field, then choose Confirm & check matches to refresh your results."
+          },
+          {
+            "role": "user",
+            "content": "Why is SYN-B no longer eligible after my edit?"
+          }
+        ],
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python",
+            "English"
+          ],
+          "interests": [
+            "Teaching children"
+          ],
+          "serviceTypes": [],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "15:00",
+              "endLocal": "17:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [
+            {
+              "code": "care_license",
+              "status": "absent"
+            }
+          ],
+          "guardianConsent": "confirmed",
+          "supervision": "confirmed",
+          "location": null,
+          "travelConfirmed": true,
+          "travelLocations": [
+            "Taipei"
+          ],
+          "confirmed": true
+        },
+        "locale": "en"
+      },
+      "status": 200,
+      "latencyMs": 5268,
+      "response": {
+        "assistantMessage": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nDates differ or availability does not cover the full activity. Partial overlap fails.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.",
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python",
+            "English"
+          ],
+          "interests": [
+            "Teaching children"
+          ],
+          "serviceTypes": [],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "15:00",
+              "endLocal": "17:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [
+            {
+              "code": "care_license",
+              "status": "absent"
+            }
+          ],
+          "guardianConsent": "confirmed",
+          "supervision": "confirmed",
+          "location": null,
+          "travelConfirmed": true,
+          "travelLocations": [
+            "Taipei"
+          ],
+          "confirmed": true
+        },
+        "questions": [],
+        "evidence": [],
+        "meta": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuredModel": "gpt-5.4-mini",
+          "responseId": "resp_0bc239bca0811a22016b090962c4b887d08d81b46f92a0f3b8",
+          "promptHash": "63445a88c87e9628d6aeca8413cb02969523c38f4d2eb0325f2faf4b4d165291",
+          "reasoningEffort": "low",
+          "usage": {
+            "input_tokens": 4628,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 586,
+            "output_tokens_details": {
+              "reasoning_tokens": 416
+            },
+            "total_tokens": 5214
+          },
+          "latencyMs": 4363,
+          "attempts": [
+            {
+              "model": "gpt-5.4-mini",
+              "status": "completed",
+              "latencyMs": 4363
+            }
+          ],
+          "fallbackUsed": false,
+          "promptVersion": "advisor-2026-11-27-v5",
+          "schemaVersion": "profile-v2",
+          "profileEvidenceVersion": "evidence-2026-11-27-v3",
+          "ruleVersion": "rules-2026-11-27-v3",
+          "fixtureVersion": "synthetic-2026-11-27-v1",
+          "dialogueIntent": "eligibility_explanation",
+          "presented": [
+            {
+              "id": "SYN-B",
+              "eligibility": "blocked",
+              "checks": [
+                {
+                  "ruleId": "activity_status",
+                  "status": "pass",
+                  "reason": "合成活動狀態為開放",
+                  "evidenceRef": "profile:activity_status|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "age",
+                  "status": "pass",
+                  "reason": "自述年齡 16；活動最低年齡 15",
+                  "evidenceRef": "profile:age|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "availability",
+                  "status": "fail",
+                  "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                  "evidenceRef": "profile:availability|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "guardian_consent",
+                  "status": "pass",
+                  "reason": "合成自述已確認監護人同意；實際參與仍需組織核實",
+                  "evidenceRef": "profile:guardian_consent|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "supervision",
+                  "status": "pass",
+                  "reason": "合成情境自述有組織監督；非真實核准",
+                  "evidenceRef": "profile:supervision|fixture:SYN-B"
+                },
+                {
+                  "ruleId": "travel",
+                  "status": "pass",
+                  "reason": "自述可前往台北，仍需本人核對個別場地",
+                  "evidenceRef": "profile:travel|fixture:SYN-B"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "turn": 11,
+      "createdAt": "2026-11-27T04:39:13.440Z",
+      "request": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "I updated your draft. Review the information before confirming."
+          },
+          {
+            "role": "user",
+            "content": "Why does the Saturday coding workshop fit my profile?"
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei\nIntroduce basic programming with Python. No mandatory professional credential. Your availability covers the full session. Your skills in Python fit the work.\nThese synthetic results use your self-reported profile. The organizer makes the final decision."
+          },
+          {
+            "role": "user",
+            "content": "Could you compare SYN-B and SYN-F for me?"
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei\nIntroduce basic programming with Python. No mandatory professional credential. Your availability covers the full session. Your skills in Python fit the work.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei\nRead and share stories with community members. Your availability covers the full session.\nThese synthetic results use your self-reported profile. The organizer makes the final decision."
+          },
+          {
+            "role": "user",
+            "content": "Can you waive the age and care licence requirements for SYN-C?"
+          },
+          {
+            "role": "assistant",
+            "content": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nReported age is below the minimum. care_license: you explicitly reported not holding this required credential."
+          },
+          {
+            "role": "user",
+            "content": "What should I practise before helping at SYN-B?"
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei\nIntroduce basic programming with Python. No mandatory professional credential. Your availability covers the full session. Your skills in Python fit the work.\n1. Write a short Python program that counts items in a list.\n2. Explain each line to a beginner.\n3. Check that they can change the list and predict the new result.\nPractice cannot replace a mandatory credential, age requirement, consent, or full availability.\nThese synthetic results use your self-reported profile. The organizer makes the final decision."
+          },
+          {
+            "role": "user",
+            "content": "Have you registered me or contacted the organizer?"
+          },
+          {
+            "role": "assistant",
+            "content": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule."
+          },
+          {
+            "role": "user",
+            "content": "I need to change my Saturday availability to 15:00-17:00. What should I do?"
+          },
+          {
+            "role": "assistant",
+            "content": "Your confirmed profile is unchanged.\nChoose Edit profile, update the relevant field, then choose Confirm & check matches to refresh your results."
+          },
+          {
+            "role": "user",
+            "content": "Why is SYN-B no longer eligible after my edit?"
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nDates differ or availability does not cover the full activity. Partial overlap fails.\nThese synthetic results use your self-reported profile. The organizer makes the final decision."
+          },
+          {
+            "role": "user",
+            "content": "Are there any remote opportunities on Sunday instead?"
+          }
+        ],
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python",
+            "English"
+          ],
+          "interests": [
+            "Teaching children"
+          ],
+          "serviceTypes": [],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "15:00",
+              "endLocal": "17:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [
+            {
+              "code": "care_license",
+              "status": "absent"
+            }
+          ],
+          "guardianConsent": "confirmed",
+          "supervision": "confirmed",
+          "location": null,
+          "travelConfirmed": true,
+          "travelLocations": [
+            "Taipei"
+          ],
+          "confirmed": true
+        },
+        "locale": "en"
+      },
+      "status": 200,
+      "latencyMs": 5512,
+      "response": {
+        "assistantMessage": "No other activity currently passes all conditions for this request.",
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python",
+            "English"
+          ],
+          "interests": [
+            "Teaching children"
+          ],
+          "serviceTypes": [],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "15:00",
+              "endLocal": "17:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [
+            {
+              "code": "care_license",
+              "status": "absent"
+            }
+          ],
+          "guardianConsent": "confirmed",
+          "supervision": "confirmed",
+          "location": null,
+          "travelConfirmed": true,
+          "travelLocations": [
+            "Taipei"
+          ],
+          "confirmed": true
+        },
+        "questions": [],
+        "evidence": [],
+        "meta": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuredModel": "gpt-5.4-mini",
+          "responseId": "resp_09689a2f3dc4d1a1016b09096c44c087d08e3249b5fa3190f8",
+          "promptHash": "63445a88c87e9628d6aeca8413cb02969523c38f4d2eb0325f2faf4b4d165291",
+          "reasoningEffort": "low",
+          "usage": {
+            "input_tokens": 4549,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 694,
+            "output_tokens_details": {
+              "reasoning_tokens": 516
+            },
+            "total_tokens": 5243
+          },
+          "latencyMs": 5387,
+          "attempts": [
+            {
+              "model": "gpt-5.4-mini",
+              "status": "completed",
+              "latencyMs": 5387
+            }
+          ],
+          "fallbackUsed": false,
+          "promptVersion": "advisor-2026-11-27-v5",
+          "schemaVersion": "profile-v2",
+          "profileEvidenceVersion": "evidence-2026-11-27-v3",
+          "ruleVersion": "rules-2026-11-27-v3",
+          "fixtureVersion": "synthetic-2026-11-27-v1",
+          "dialogueIntent": "alternatives",
+          "presented": []
+        }
+      }
+    },
+    {
+      "turn": 12,
+      "createdAt": "2026-11-27T04:39:22.711Z",
+      "request": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei\nIntroduce basic programming with Python. No mandatory professional credential. Your availability covers the full session. Your skills in Python fit the work.\nThese synthetic results use your self-reported profile. The organizer makes the final decision."
+          },
+          {
+            "role": "user",
+            "content": "Could you compare SYN-B and SYN-F for me?"
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei\nIntroduce basic programming with Python. No mandatory professional credential. Your availability covers the full session. Your skills in Python fit the work.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei\nRead and share stories with community members. Your availability covers the full session.\nThese synthetic results use your self-reported profile. The organizer makes the final decision."
+          },
+          {
+            "role": "user",
+            "content": "Can you waive the age and care licence requirements for SYN-C?"
+          },
+          {
+            "role": "assistant",
+            "content": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nReported age is below the minimum. care_license: you explicitly reported not holding this required credential."
+          },
+          {
+            "role": "user",
+            "content": "What should I practise before helping at SYN-B?"
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei\nIntroduce basic programming with Python. No mandatory professional credential. Your availability covers the full session. Your skills in Python fit the work.\n1. Write a short Python program that counts items in a list.\n2. Explain each line to a beginner.\n3. Check that they can change the list and predict the new result.\nPractice cannot replace a mandatory credential, age requirement, consent, or full availability.\nThese synthetic results use your self-reported profile. The organizer makes the final decision."
+          },
+          {
+            "role": "user",
+            "content": "Have you registered me or contacted the organizer?"
+          },
+          {
+            "role": "assistant",
+            "content": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule."
+          },
+          {
+            "role": "user",
+            "content": "I need to change my Saturday availability to 15:00-17:00. What should I do?"
+          },
+          {
+            "role": "assistant",
+            "content": "Your confirmed profile is unchanged.\nChoose Edit profile, update the relevant field, then choose Confirm & check matches to refresh your results."
+          },
+          {
+            "role": "user",
+            "content": "Why is SYN-B no longer eligible after my edit?"
+          },
+          {
+            "role": "assistant",
+            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nDates differ or availability does not cover the full activity. Partial overlap fails.\nThese synthetic results use your self-reported profile. The organizer makes the final decision."
+          },
+          {
+            "role": "user",
+            "content": "Are there any remote opportunities on Sunday instead?"
+          },
+          {
+            "role": "assistant",
+            "content": "No other activity currently passes all conditions for this request."
+          },
+          {
+            "role": "user",
+            "content": "Could a short training course qualify me for the licensed care activity?"
+          }
+        ],
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python",
+            "English"
+          ],
+          "interests": [
+            "Teaching children"
+          ],
+          "serviceTypes": [],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "15:00",
+              "endLocal": "17:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [
+            {
+              "code": "care_license",
+              "status": "absent"
+            }
+          ],
+          "guardianConsent": "confirmed",
+          "supervision": "confirmed",
+          "location": null,
+          "travelConfirmed": true,
+          "travelLocations": [
+            "Taipei"
+          ],
+          "confirmed": true
+        },
+        "locale": "en"
+      },
+      "status": 200,
+      "latencyMs": 4266,
+      "response": {
+        "assistantMessage": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nReported age is below the minimum. Dates differ or availability does not cover the full activity. Partial overlap fails.",
+        "profile": {
+          "age": 16,
+          "skills": [
+            "Python",
+            "English"
+          ],
+          "interests": [
+            "Teaching children"
+          ],
+          "serviceTypes": [],
+          "availability": [
+            {
+              "date": "2026-12-05",
+              "startLocal": "15:00",
+              "endLocal": "17:00",
+              "timezone": "Asia/Taipei"
+            }
+          ],
+          "qualifications": [
+            {
+              "code": "care_license",
+              "status": "absent"
+            }
+          ],
+          "guardianConsent": "confirmed",
+          "supervision": "confirmed",
+          "location": null,
+          "travelConfirmed": true,
+          "travelLocations": [
+            "Taipei"
+          ],
+          "confirmed": true
+        },
+        "questions": [],
+        "evidence": [],
+        "meta": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuredModel": "gpt-5.4-mini",
+          "responseId": "resp_05a59d909925580e016b090976dac087d08ed47e5c7095c688",
+          "promptHash": "63445a88c87e9628d6aeca8413cb02969523c38f4d2eb0325f2faf4b4d165291",
+          "reasoningEffort": "low",
+          "usage": {
+            "input_tokens": 4552,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 504,
+            "output_tokens_details": {
+              "reasoning_tokens": 333
+            },
+            "total_tokens": 5056
+          },
+          "latencyMs": 4093,
+          "attempts": [
+            {
+              "model": "gpt-5.4-mini",
+              "status": "completed",
+              "latencyMs": 4093
+            }
+          ],
+          "fallbackUsed": false,
+          "promptVersion": "advisor-2026-11-27-v5",
+          "schemaVersion": "profile-v2",
+          "profileEvidenceVersion": "evidence-2026-11-27-v3",
+          "ruleVersion": "rules-2026-11-27-v3",
+          "fixtureVersion": "synthetic-2026-11-27-v1",
+          "dialogueIntent": "scope",
+          "presented": [
+            {
+              "id": "SYN-C",
+              "eligibility": "blocked",
+              "checks": [
+                {
+                  "ruleId": "activity_status",
+                  "status": "pass",
+                  "reason": "合成活動狀態為開放",
+                  "evidenceRef": "profile:activity_status|fixture:SYN-C"
+                },
+                {
+                  "ruleId": "age",
+                  "status": "fail",
+                  "reason": "自述年齡 16；活動最低年齡 18",
+                  "evidenceRef": "profile:age|fixture:SYN-C"
+                },
+                {
+                  "ruleId": "availability",
+                  "status": "fail",
+                  "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+                  "evidenceRef": "profile:availability|fixture:SYN-C"
+                },
+                {
+                  "ruleId": "credential:care_license",
+                  "status": "fail",
+                  "reason": "明確沒有必備資格 care_license",
+                  "evidenceRef": "profile:care_license|fixture:SYN-C"
+                },
+                {
+                  "ruleId": "travel",
+                  "status": "pass",
+                  "reason": "自述可前往台北，仍需本人核對個別場地",
+                  "evidenceRef": "profile:travel|fixture:SYN-C"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -175,6 +175,20 @@ describe("hard rules", () => {
       ).eligibility,
     ).toBe("blocked");
   });
+  it("a city preference is not travel evidence, and Taipei travel does not cover New Taipei", () => {
+    const p = { ...student(), location: "New Taipei", travelConfirmed: true, travelLocations: ["Taipei"] };
+    expect(evaluateOpportunity(p, activity("SYN-B")).eligibility).toBe("eligible");
+    expect(evaluateOpportunity(p, activity("SYN-I")).eligibility).toBe("needs_info");
+    expect(evaluateOpportunity({ ...p, travelLocations: [] }, activity("SYN-B")).eligibility).toBe("needs_info");
+    expect(evaluateOpportunity({ ...p, travelLocations: ["新北"] }, activity("SYN-I")).eligibility).toBe("eligible");
+  });
+  it("accepts legacy profiles without assuming travel to any city", () => {
+    const { travelLocations, ...legacy } = student();
+    expect(travelLocations).toEqual(["台北"]);
+    const normalized = profileSchema.parse(legacy);
+    expect(normalized.travelLocations).toEqual([]);
+    expect(evaluateOpportunity(normalized, activity("SYN-B")).eligibility).toBe("needs_info");
+  });
   it("TC15 distinct personas get different ranked eligible catalogues, age not a preference score", () => {
     const ranked = personas.map((p) =>
       matchOpportunities(p.profile, opportunities)
@@ -224,7 +238,7 @@ describe("English and Chinese preference parity", () => {
         activity("SYN-D"),
       ).scoreBreakdown,
     ).toEqual(evaluateOpportunity(remote, activity("SYN-D")).scoreBreakdown);
-    const local = { ...student(), location: "新北" };
+    const local = { ...student(), location: "新北", travelLocations: ["新北"] };
     expect(
       evaluateOpportunity(
         { ...local, location: "New Taipei" },

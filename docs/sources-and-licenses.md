@@ -27,8 +27,9 @@
 | React / React DOM 19.3.0 | 介面 | MIT | 已採用 |
 | TypeScript 5.9.3 | 型別 | Apache-2.0 | 已typecheck |
 | Zod 4.6.7 | API與模型schema | MIT | 已採用 |
-| OpenAI SDK 7.64.0 | Responses API | Apache-2.0；模型服務依OpenAI條款 | 管線與mock驗證，未真實呼叫 |
-| gpt-4.1-mini | 自述擷取／對話意圖／追問 | OpenAI服務條款，非本專案授權 | 預設設定，未實測 |
+| OpenAI SDK 7.64.0 | Responses API | Apache-2.0；模型服務依OpenAI條款 | 管線、mock與真實合成呼叫已驗證 |
+| gpt-5.4-mini / gpt-5.4 | 自述擷取／意圖／追問，low effort；後者為配置備援 | OpenAI服務條款，非本專案授權 | mini已實際呼叫；備援僅mock測試，沒有live啟動 |
+| gpt-4.1-mini | 早期版本與同模型V3/V4固定對照 | OpenAI服務條款 | 有實際呼叫，非現行預設 |
 | Geist 1.9.2 | 自託管字體 | SIL OFL-1.1 | 已採用 |
 | lucide-react 1.80.0 | 介面線條圖示 | ISC | 已採用 |
 | UI UX Pro Max | 設計方法參考 | MIT，Next Level Builder | 使用者指定，執行design-system搜尋 |
@@ -53,3 +54,9 @@
 - [ ] 與實際志工／非營利組織核對產品需求（須有同意與紀錄）。
 - [ ] 補上所有照片、icon、模型、字體、測試資料與第三方程式碼授權。
 - [ ] 於截止前再次核對 WAICY Guidebook 最新版及實際上傳表單欄位。
+
+## 本次新增的原始參考與識別
+
+- NCVO / Rei Kanemura, *Time Well Spent 2023*, 7. Barriers and enablers to volunteering (2023-06-27). [原始調查](https://www.ncvo.org.uk/news-and-insights/news-index/time-well-spent-2023/volunteering-barriers-enablers/)，2026-11-27查閱。用於時間、彈性與技能／興趣障礙的背景；英國樣本不是台灣需求驗證，沒有主張產品已改善這些障礙。
+- OpenAI, [GPT-5.4 mini](https://developers.openai.com/api/docs/models/gpt-5.4-mini)，2026-11-27查閱。核對Responses、Structured Outputs及low effort支援；帳戶實測metadata記錄實際snapshot，沒有把文件價格當成已查帳單。
+- 原創橋梁 SVG：本專案AI協助設計（web/app/icon.svg與BridgeMark），沒有第三方圖片素材。PNG畫面全部取自合成情境的本機瀏覽器；詳見截圖索引。

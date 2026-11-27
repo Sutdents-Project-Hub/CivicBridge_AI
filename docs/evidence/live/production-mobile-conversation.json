@@ -1,0 +1,141 @@
+{
+  "synthetic": true,
+  "runtime": "Actual local production build with AI temporarily enabled for this test only",
+  "createdAt": "2026-11-27T04:45:46.151Z",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "I am a fictional 28-year-old volunteer and I know English translation. I am available on 2026-12-05 from 19:00 to 21:00 in Asia/Taipei. Why does SYN-D fit?"
+      }
+    ],
+    "profile": {
+      "age": null,
+      "skills": [],
+      "interests": [],
+      "serviceTypes": [],
+      "availability": [],
+      "qualifications": [],
+      "guardianConsent": "unknown",
+      "supervision": "unknown",
+      "location": null,
+      "travelConfirmed": null,
+      "travelLocations": [],
+      "confirmed": false
+    },
+    "locale": "en"
+  },
+  "status": 200,
+  "latencyMs": 4523,
+  "response": {
+    "assistantMessage": "Bilingual nonprofit translation (SYN-D), 2026-12-05 19:00–21:00 Taipei time, Online\nTranslate community service introductions remotely. Your availability covers the full session. Your skills in English and Translation fit the work.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.",
+    "profile": {
+      "age": 28,
+      "skills": [
+        "English",
+        "Translation"
+      ],
+      "interests": [],
+      "serviceTypes": [],
+      "availability": [
+        {
+          "date": "2026-12-05",
+          "startLocal": "19:00",
+          "endLocal": "21:00",
+          "timezone": "Asia/Taipei"
+        }
+      ],
+      "qualifications": [],
+      "guardianConsent": "unknown",
+      "supervision": "unknown",
+      "location": null,
+      "travelConfirmed": null,
+      "travelLocations": [],
+      "confirmed": false
+    },
+    "questions": [],
+    "evidence": [
+      {
+        "field": "age",
+        "quote": "I am a fictional 28-year-old volunteer"
+      },
+      {
+        "field": "availability",
+        "quote": "I am available on 2026-12-05 from 19:00 to 21:00 in Asia/Taipei"
+      },
+      {
+        "field": "skills",
+        "quote": "I know English translation"
+      }
+    ],
+    "meta": {
+      "model": "gpt-5.4-mini-2026-03-17",
+      "configuredModel": "gpt-5.4-mini",
+      "responseId": "resp_0ee08b39c1cd6579016b090af6c4c487d09dc8a12d63cc9e38",
+      "promptHash": "63445a88c87e9628d6aeca8413cb02969523c38f4d2eb0325f2faf4b4d165291",
+      "reasoningEffort": "low",
+      "usage": {
+        "input_tokens": 3552,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "reasoning_tokens": 142
+        },
+        "total_tokens": 3895
+      },
+      "latencyMs": 3550,
+      "attempts": [
+        {
+          "model": "gpt-5.4-mini",
+          "status": "completed",
+          "latencyMs": 3550
+        }
+      ],
+      "fallbackUsed": false,
+      "promptVersion": "advisor-2026-11-27-v5",
+      "schemaVersion": "profile-v2",
+      "profileEvidenceVersion": "evidence-2026-11-27-v3",
+      "ruleVersion": "rules-2026-11-27-v3",
+      "fixtureVersion": "synthetic-2026-11-27-v1",
+      "dialogueIntent": "eligibility_explanation",
+      "presented": [
+        {
+          "id": "SYN-D",
+          "eligibility": "eligible",
+          "checks": [
+            {
+              "ruleId": "activity_status",
+              "status": "pass",
+              "reason": "合成活動狀態為開放",
+              "evidenceRef": "profile:activity_status|fixture:SYN-D"
+            },
+            {
+              "ruleId": "age",
+              "status": "pass",
+              "reason": "自述年齡 28；活動最低年齡 18",
+              "evidenceRef": "profile:age|fixture:SYN-D"
+            },
+            {
+              "ruleId": "availability",
+              "status": "pass",
+              "reason": "已確認時段完整覆蓋活動",
+              "evidenceRef": "profile:availability|fixture:SYN-D"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "accessibility": {
+    "violations": [],
+    "incomplete": [],
+    "passed": 28
+  }
+}

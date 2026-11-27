@@ -18,7 +18,7 @@ export const personas: {
     label: "高中生",
     description: "16 歲，Python 與英文，週六下午；虛構角色",
     prompt:
-      "我是16歲的合成志工，會Python與英文，喜歡教育和科技，想做教學。我2026年12月5日13:00到17:00有空，地點台北，交通已確認，監護人同意與組織監督已在示例確認，沒有照護執照。請整理資料讓我核對。",
+      "我是16歲的合成志工，會Python與英文，喜歡教育和科技，想做教學。我2026年12月5日13:00到17:00有空，我能前往台北。監護人已同意，組織監督已在示例確認。我沒有照護執照。請整理資料讓我核對。",
     profile: {
       ...emptyProfile,
       age: 16,
@@ -31,6 +31,7 @@ export const personas: {
       supervision: "confirmed",
       location: "台北",
       travelConfirmed: true,
+      travelLocations: ["台北"],
     },
   },
   {
@@ -54,7 +55,7 @@ export const personas: {
     label: "銀髮志工",
     description: "62 歲，閱讀與社區陪伴，偏好台北；虛構角色",
     prompt:
-      "我是62歲的合成志工，會閱讀和文書，喜歡閱讀、社區和可及性，想做社區陪伴。我2026年12月5日13:00到17:00及12月6日9:00到11:00有空，偏好台北，已確認交通可到場，沒有照護或急救證照。請整理。",
+      "我是62歲的合成志工，會閱讀和文書，喜歡閱讀、社區和可及性，想做社區陪伴。我2026年12月5日13:00到17:00及12月6日9:00到11:00有空，我能前往台北。我沒有照護執照或急救證照。請整理。",
     profile: {
       ...emptyProfile,
       age: 62,
@@ -71,6 +72,7 @@ export const personas: {
       ],
       location: "台北",
       travelConfirmed: true,
+      travelLocations: ["台北"],
     },
   },
 ];

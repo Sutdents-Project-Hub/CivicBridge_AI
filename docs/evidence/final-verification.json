@@ -1,0 +1,34 @@
+{
+  "recordedAt": "2026-11-27T04:49:06.653692+00:00",
+  "syntheticOnly": true,
+  "commands": [
+    {
+      "command": "cd web && pnpm lint",
+      "result": "passed"
+    },
+    {
+      "command": "cd web && pnpm test",
+      "result": "90 tests passed, 3 files; mocks/domain, not live quality accuracy"
+    },
+    {
+      "command": "cd web && pnpm typecheck",
+      "result": "passed; also checked the updated evidence runner"
+    },
+    {
+      "command": "cd web && pnpm build",
+      "result": "passed after final mobile hero CSS change; Next.js 16.4.6"
+    },
+    {
+      "command": "Playwright CLI run-code docs/evidence/browser-check-source-v3.js",
+      "result": "35 production browser checks passed; final mobile CSS; chat failures/success are deliberate mocks, no provider calls"
+    }
+  ],
+  "browserRaw": "browser-check-v3.json",
+  "productionFailClosed": "production-guard.json",
+  "liveEvidence": "live/manifest.json",
+  "limitations": [
+    "Chromium simulated viewports, not a real iPhone or screen reader test",
+    "Mock mobile advisor axe: 0 violations, 29 passes, color-contrast incomplete; actual production mobile AI state: 0 violations, 28 passes, no incomplete",
+    "No deployment, independent human labels, real volunteer research or billing audit"
+  ]
+}

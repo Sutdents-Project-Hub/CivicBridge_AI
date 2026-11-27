@@ -12,11 +12,11 @@
   qualifications: { code: string, status: 'verified' | 'self_reported' | 'absent' | 'unknown' }[],
   guardianConsent: 'confirmed' | 'declined' | 'unknown',
   supervision: 'confirmed' | 'unavailable' | 'unknown',
-  location: string | null, travelConfirmed: boolean | null, confirmed: boolean
+  location: string | null, travelConfirmed: boolean | null, travelLocations: string[], confirmed: boolean
 }
 ```
 
-空值表示未知。真實日曆、時刻、時區及開始早於結束皆驗證；年齡為 1–120 的整數。前端可提交自述，但匿名 API 的 `verified` 一律降級為 `self_reported`；沒有可信任組織查驗來源就不能通過必備證照。`confirmed` 只表示使用者核對自述，不是權限或資格認證。
+空值表示未知。日期、時刻、`Asia/Taipei` 時區及開始早於結束皆驗證；年齡為 1–120 的整數。前端可提交自述，但匿名 API 的 `verified` 一律降級為 `self_reported`；沒有可信任組織查驗來源就不能通過必備證照。`confirmed` 只表示使用者核對自述，不是權限或資格認證。偏好／居住 `location` 不作交通承諾；實體活動的 travel pass 需 `travelConfirmed=true` 且活動城市明確存在於 `travelLocations`。
 
 Opportunity：id、title、description、organizationDisplayName、taskTags、optionalSkills、serviceType、startAt/endAt（+08:00）、minimumAge、requiredCredentials、locationText、venueType、guardianConsentRequired、supervisionRequired、status（open/cancelled/full）、source（synthetic、fixtureVersion、reviewStatus=unreviewed、evidenceRef）。
 
@@ -26,14 +26,14 @@ MatchCandidate：opportunity、opportunityId、eligibility、checks、score?、s
 
 | 路由 | 輸入 | 輸出 |
 |---|---|---|
-| GET /api/status | 無 | aiConfigured、model、promptVersion、ruleVersion、fixtureVersion、publicAiEnabled |
+| GET /api/status | 無 | aiConfigured、model、reasoningEffort、promptVersion、ruleVersion、fixtureVersion、publicAiEnabled |
 | GET /api/opportunities | 無 | opportunities、fixtureVersion |
 | POST /api/matches | `{profile}`，confirmed=true | `{matches,fixtureVersion,ruleVersion}` |
-| POST /api/chat | `{messages:[{role:'user'\|'assistant',content}],profile,locale?:'zh'\|'en'}` | `{assistantMessage,profile,questions,evidence:[{field,quote}],meta:{model,promptVersion,schemaVersion}}` |
+| POST /api/chat | `{messages:[{role:'user'\|'assistant',content}],profile,locale?:'zh'\|'en'}` | `{assistantMessage,profile,questions,evidence:[{field,quote}],meta:{model,configuredModel,responseId,reasoningEffort,usage,promptHash,attempts,fallbackUsed,promptVersion,schemaVersion,profileEvidenceVersion,ruleVersion,fixtureVersion,...}}` |
 
-所有 API 回應 no-store。POST 接受 application/json、最多24,000 bytes；chat 最多16則／單則2,500字元／合計12,000字元，最後一則須為user。UI保留完整本機對話，傳送最近16則。LLM須引用真實使用者原文才套用欄位；引用存在不等於語意正確，仍需人確認。confirmed profile在chat中不被覆寫；修正須先在UI解鎖，再重新確認。
+所有 API 回應 no-store。POST 接受 application/json、最多24,000 bytes；chat 最多16則／單則2,500字元／合計12,000字元，最後一則須為user。UI保留完整本機對話，傳送最近16則。profile evidence 必須出自最新使用者回合的明確事實句；不確定、疑問、撤回、假設、任意歷史引用不更新資料。模型引用與支援句仍經 server-side 規則核對。confirmed profile 在 chat 中不被覆寫；修正須先在 UI 解鎖，再重新確認。
 
-OpenAI實際擷取、意圖、活動／規則引用是模型工作；資格敘述以重新計算的規則及既存資料呈現。LLM不能新增活動或改規則。
+OpenAI 實際負責擷取、意圖及活動／規則引用；assistantMessage 的主要內容由伺服器依模型意圖、規則結果與可信活動資料組合，不是整篇自由生成。LLM 不能新增活動或改規則。
 
 ## 錯誤
 
@@ -49,7 +49,7 @@ OpenAI實際擷取、意圖、活動／規則引用是模型工作；資格敘�
 
 ## 版本與儲存
 
-Fixture `synthetic-2026-11-27-v1`；rule `rules-2026-11-27-v2`；prompt `advisor-2026-11-27-v3`；schema `profile-v1`。12筆活動日期為2026-12-04至12-06，均未人工校對。
+目前版本：fixture `synthetic-2026-11-27-v1`；rule `rules-2026-11-27-v3`；prompt `advisor-2026-11-27-v5`；schema `profile-v2`；profile evidence `evidence-2026-11-27-v3`。12 筆活動日期為 2026-12-04 至 12-06，均未人工校對。舊實驗紀錄保留原版本；見 `docs/evidence/live/` 索引及 `waicy-evidence-and-iteration.md`。
 
 對話、檔案與媒合僅在分頁記憶體，reload清除。Export JSON含版本、時間、訊息來源及引用，`publicSharingApproved:false`，只下載不公開。使用者須人工脫敏，沒有自動去識別保證。禁止真實個資／未成年日程／證照影像進公開Git。
 

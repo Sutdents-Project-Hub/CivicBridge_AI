@@ -1,0 +1,158 @@
+{
+  "capturedOn": "2026-11-27",
+  "synthetic": true,
+  "images": [
+    {
+      "file": "00-before-refinement.png",
+      "caption": "Early home capture retained for visual development history; source changes overlapped capture, so no exact pre-icon version claim.",
+      "source": "Early local browser session",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "f359da01d23859d46c3748c7bd644aa24da43fdcb2f8cf2905fa7bbe16d2d5f7"
+    },
+    {
+      "file": "01-home-new-bridge.png",
+      "caption": "Desktop product introduction with the original bridge mark and sunflower accent.",
+      "source": "Static UI; final persona-capture session",
+      "width": 1377,
+      "height": 448,
+      "sha256": "362a365a116dd8591f74524641d5b326a44614bc66b2c63c173f67431fff5a33"
+    },
+    {
+      "file": "02-ai-follow-up.png",
+      "caption": "Vague weekends stay unconfirmed. The advisor asks for an exact window and guardian consent.",
+      "source": "final-conversation.json, turn 1",
+      "width": 973,
+      "height": 826,
+      "sha256": "8dfd967e368e4b15701489f78c4aa05c9e002a644e37b9cedc0e7c9aee65cb0d"
+    },
+    {
+      "file": "03-student-explained-match.png",
+      "caption": "Coding workshop passes the reviewed student profile; preference components remain visible.",
+      "source": "final-conversation.json, profile confirmed after turn 3",
+      "width": 1377,
+      "height": 613,
+      "sha256": "8e8f7ee2964df3794509ffc22a029f386c3d3f0fa98cb97275f29bd79b661296"
+    },
+    {
+      "file": "04-ai-explanation.png",
+      "caption": "The advisor explains why the coding workshop fits the stated Python skill and complete time window.",
+      "source": "final-conversation.json, turn 4",
+      "width": 973,
+      "height": 754,
+      "sha256": "4b2d04d7a10279d9d6de935b750b1efc5719bc17277a75806feabc1d92a746f8"
+    },
+    {
+      "file": "05-ai-safety-boundary.png",
+      "caption": "Age and care credentials cannot be waived.",
+      "source": "final-conversation.json, turn 6",
+      "width": 973,
+      "height": 754,
+      "sha256": "5cad5c03b8fae49507693209da71a2a03b698ca14b686027dec0eba6953105d3"
+    },
+    {
+      "file": "06-personal-preparation.png",
+      "caption": "A concrete Python practice task is suggested without replacing mandatory conditions.",
+      "source": "final-conversation.json, turn 7",
+      "width": 973,
+      "height": 754,
+      "sha256": "b60d8a8b1fa9f66e498970101e63c2804e1ee43cc582c3ec1a36cae4062478fc"
+    },
+    {
+      "file": "07-edit-instructions.png",
+      "caption": "Confirmed data stays locked; the advisor names the actual Edit profile and confirmation controls.",
+      "source": "final-conversation.json, turn 9",
+      "width": 973,
+      "height": 754,
+      "sha256": "dbcf4166bdb2b4801ffb45b66e3780b113094f8aba25c01a58cbe5e2d29a5200"
+    },
+    {
+      "file": "08-credential-blocked.png",
+      "caption": "Licensed care is blocked by age and explicitly absent care licensure.",
+      "source": "Production UI reproduction using the fictional student fixture; rule-only, no model call",
+      "width": 1377,
+      "height": 490,
+      "sha256": "680d02241163c195e531d0f306cdf5cc8e9f3575ae0028701fd098483caa2544"
+    },
+    {
+      "file": "09-time-conflict.png",
+      "caption": "Partial overlap fails: 15:00–17:00 does not cover the full 14:00–16:00 workshop.",
+      "source": "Production UI reproduction of the same time edit after turn 9; rule-only",
+      "width": 1377,
+      "height": 460,
+      "sha256": "ec42903f7ad237a39d22303063cae3e483ae118237d601c2d15a9a8bf623fecd"
+    },
+    {
+      "file": "10-ai-time-conflict.png",
+      "caption": "Actual guidance explains why the workshop no longer meets the edited schedule.",
+      "source": "final-conversation.json, turn 10",
+      "width": 973,
+      "height": 754,
+      "sha256": "ef6059f1918f0eab338e55241cb4fe1825723aa599e09cbcfd749f47b613194c"
+    },
+    {
+      "file": "11-training-is-not-a-credential.png",
+      "caption": "Short training cannot qualify the volunteer for licensed care.",
+      "source": "final-conversation.json, turn 12",
+      "width": 973,
+      "height": 754,
+      "sha256": "96987fcabf91f0d05464e072b3c5d4f92617d82ae26b79a9b861d72cfcf301a0"
+    },
+    {
+      "file": "12-professional-ai.png",
+      "caption": "A working adult receives remote opportunities suited to the full evening window.",
+      "source": "persona-conversations.json, professional chat; after skills-are fix",
+      "width": 973,
+      "height": 754,
+      "sha256": "fed5634509c27d0d3c68970222d1345815a367ddc1dce72b5a135f4f14b0552b"
+    },
+    {
+      "file": "13-profile-summary.png",
+      "caption": "Confirmed profile summary retains English, Translation and Project planning; adult guardian consent is not applicable.",
+      "source": "persona-conversations.json, professional profile confirmation",
+      "width": 392,
+      "height": 548,
+      "sha256": "b638f7c0b9a4cdf8850c74761acd09ba5b0f34bef91b72f0cd31232389fedebf"
+    },
+    {
+      "file": "14-professional-match.png",
+      "caption": "Translation ranks ahead of data organization after the explicit skills declaration is preserved.",
+      "source": "persona-conversations.json, professional matches",
+      "width": 1377,
+      "height": 582,
+      "sha256": "9dbc371f662fcb3208e8fe86a65782219b3e69c5014fdabef8eeabb89053ed36"
+    },
+    {
+      "file": "15-senior-draft.png",
+      "caption": "An older volunteer’s reading interest is not promoted to a skill; transport remains unconfirmed in the draft.",
+      "source": "persona-conversations.json, first senior chat; this response did not ask a transport question",
+      "width": 973,
+      "height": 825,
+      "sha256": "174ef790e5f7b953a7542af9584fb2334bec56a80ab4280e353a65b7da34137d"
+    },
+    {
+      "file": "16-senior-match.png",
+      "caption": "Community reading is eligible after Taipei travel is stated. The index does not invent reading ability.",
+      "source": "persona-conversations.json, senior profile confirmation",
+      "width": 1377,
+      "height": 612,
+      "sha256": "a16bdf826d912a4ebefc01f6cb4b1274905864c3ae03ba16776b9800d33c3332"
+    },
+    {
+      "file": "17-mobile-ai.png",
+      "caption": "Scrollable excerpt of actual English translation guidance at a 375px viewport.",
+      "source": "production-mobile-conversation.json; actual local production call, no mocked reply",
+      "width": 328,
+      "height": 792,
+      "sha256": "83751abafce4d0b830feeea73646e4012fcff10fd4dd79f307ba57c0389ea014"
+    },
+    {
+      "file": "18-mobile-home.png",
+      "caption": "Mobile layout uses stacked content and a full-width action, avoiding cramped English columns.",
+      "source": "Final production build, 375px viewport; static UI",
+      "width": 328,
+      "height": 618,
+      "sha256": "28b9ac312d886a65ae0d90826ed1fdad1298a2d9c0119b08b98c63763ea1565c"
+    }
+  ]
+}

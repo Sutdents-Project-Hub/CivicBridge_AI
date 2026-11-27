@@ -1,0 +1,52 @@
+{
+  "executedAt": "2026-11-27T04:47:50.900Z",
+  "runtime": "Local production build, Chromium viewport simulation",
+  "synthetic": true,
+  "passed": 35,
+  "checks": [
+    "English is the default document language",
+    "English fictional profile loads",
+    "Student coding opportunity ranks first",
+    "Confirmed profile shows a readable summary",
+    "Summary retains explicitly absent credential",
+    "Confirmed English advisor has no untranslated Chinese",
+    "Edit does not accidentally submit a match request",
+    "All-blocked result automatically displays the populated Not eligible tab",
+    "Blocked activities have no preference index",
+    "Partial time coverage fails visibly",
+    "Declined guardian consent is not shown as unknown",
+    "Unknown consent defaults to needs-information results",
+    "Failed request restores the user input",
+    "Failed turn is removed from pending history",
+    "Profile editing is disabled during a pending response",
+    "Retry sends exactly one copy of the user turn",
+    "Retry renders one user turn",
+    "Catalogue shows 12 synthetic opportunities",
+    "Requirements identify the synthetic source",
+    "Escape closes the native requirements dialog",
+    "English catalogue fits 320px",
+    "English catalogue fits 375px",
+    "English catalogue fits 768px",
+    "English catalogue fits 1440px",
+    "English advisor fits 320px",
+    "English advisor fits 375px",
+    "English advisor fits 768px",
+    "English advisor fits 1440px",
+    "Chinese toggle updates document language",
+    "Chinese advisor fits 320px",
+    "Chinese advisor fits 375px",
+    "Chinese advisor fits 768px",
+    "Chinese advisor fits 1440px",
+    "Automated axe scan has no violations in this mobile advisor state",
+    "No uncaught browser errors"
+  ],
+  "liveModelCalls": 0,
+  "modelReplyTest": "Two local mocked responses (failure and delayed success), not live OpenAI evidence",
+  "accessibility": {
+    "violations": [],
+    "passed": 29,
+    "incomplete": [
+      "color-contrast"
+    ]
+  }
+}
