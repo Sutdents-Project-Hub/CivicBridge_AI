@@ -1,3 +1,4 @@
+import { profileCopy } from "../lib/domain/presentation";
 import { describe, expect, it } from "vitest";
 import { opportunities } from "../data/opportunities";
 import { personas } from "../data/personas";
@@ -196,5 +197,39 @@ describe("hard rules", () => {
     expect(evaluateOpportunity(p, activity("SYN-B")).eligibility).toBe(
       "blocked",
     );
+  });
+});
+
+describe("English and Chinese preference parity", () => {
+  it.each([0, 1, 2])(
+    "persona %s has identical ordered eligibility, scores and breakdowns",
+    (index) => {
+      const original = structuredClone(personas[index].profile);
+      const translated = profileCopy(original, "en");
+      const facts = (profile: typeof original) =>
+        matchOpportunities(profile, opportunities).map((m) => ({
+          id: m.opportunityId,
+          eligibility: m.eligibility,
+          score: m.score,
+          breakdown: m.scoreBreakdown,
+        }));
+      expect(facts(translated)).toEqual(facts(original));
+    },
+  );
+  it("remote preference and New Taipei location give the same logistics scores", () => {
+    const remote = { ...personas[1].profile, serviceTypes: ["文書", "遠距"] };
+    expect(
+      evaluateOpportunity(
+        { ...remote, serviceTypes: ["Administration", "Remote"] },
+        activity("SYN-D"),
+      ).scoreBreakdown,
+    ).toEqual(evaluateOpportunity(remote, activity("SYN-D")).scoreBreakdown);
+    const local = { ...student(), location: "新北" };
+    expect(
+      evaluateOpportunity(
+        { ...local, location: "New Taipei" },
+        activity("SYN-I"),
+      ).scoreBreakdown,
+    ).toEqual(evaluateOpportunity(local, activity("SYN-I")).scoreBreakdown);
   });
 });

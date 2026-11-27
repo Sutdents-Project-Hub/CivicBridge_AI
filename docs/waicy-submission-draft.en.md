@@ -30,7 +30,7 @@ Our initial demonstration is designed around synthetic volunteer profiles and op
 ## Required evidence placeholders
 
 - Live assistant URL: TBD — not deployed
-- Implemented prompt version: advisor-2026-11-27-v2 — live model validation still pending
+- Implemented prompt version: advisor-2026-11-27-v3 — live model validation still pending
 - Transcript link and at least ten full exchanges: TBD — not run
 - Keyword-only vs deterministic rules: 20 targeted synthetic candidate pairs recorded in evidence/rule-evaluation-v1.json; no LLM or independent human labels. Same-model baseline comparison remains pending.
 - Human reviewer and reference labels: TBD — not yet acquired

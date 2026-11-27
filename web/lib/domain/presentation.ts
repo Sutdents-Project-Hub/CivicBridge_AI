@@ -1,5 +1,9 @@
-import type { ConstraintCheck, Opportunity } from "@/lib/domain/types";
-import type { Locale } from "./copy";
+import type {
+  ConstraintCheck,
+  Opportunity,
+  VolunteerProfile,
+} from "@/lib/domain/types";
+type Locale = "zh" | "en";
 
 const english: Record<string, [string, string]> = {
   "SYN-A": [
@@ -63,6 +67,22 @@ const words: Record<string, string> = {
   專案管理: "Project planning",
   攝影: "Photography",
   急救: "First aid",
+  教育: "Education",
+  科技: "Technology",
+  教學: "Teaching",
+  語言: "Language",
+  社區: "Community",
+  可及性: "Accessibility",
+  社區陪伴: "Community companionship",
+  環保: "Environment",
+  長者: "Older people",
+  兒童: "Children",
+  遠距: "Remote",
+  食物: "Food",
+  健康: "Health",
+  藝術: "Art",
+  物資整理: "Supply sorting",
+  醫療支援: "Medical support",
 };
 export const activityWords = (values: string[], locale: Locale) =>
   values.map((v) => (locale === "en" ? (words[v] ?? v) : v));
@@ -115,3 +135,29 @@ export function checkCopy(c: ConstraintCheck, locale: Locale): string {
   };
   return reasons[c.ruleId]?.[state] ?? `${c.ruleId}: ${state}`;
 }
+
+export function profileCopy(
+  profile: VolunteerProfile,
+  locale: Locale,
+): VolunteerProfile {
+  if (locale === "zh") return structuredClone(profile);
+  return {
+    ...structuredClone(profile),
+    skills: activityWords(profile.skills, locale),
+    interests: activityWords(profile.interests, locale),
+    serviceTypes: activityWords(profile.serviceTypes, locale),
+    location: profile.location
+      ? (words[profile.location] ?? profile.location)
+      : null,
+  };
+}
+const englishPrompts: Record<string, string> = {
+  student:
+    "I am a fictional 16-year-old volunteer. I know Python and English, enjoy education and technology, and would like to teach. I am available on December 5, 2026 from 13:00 to 17:00 in Asia/Taipei. I prefer Taipei and have confirmed travel. Guardian consent and organizer supervision are confirmed in this synthetic scenario. I do not hold a care license. Please organize my profile for review.",
+  professional:
+    "I am a fictional 23-year-old volunteer with English, translation and project planning skills. I am interested in language and community work, especially remote administration. I am available on December 5, 2026 from 19:00 to 21:00 in Asia/Taipei and prefer Taipei. Please organize my profile and ask about missing information.",
+  senior:
+    "I am a fictional 62-year-old volunteer with reading and administration skills. I enjoy reading, community and accessibility work, and prefer community companionship. I am available on December 5, 2026 from 13:00 to 17:00 and December 6 from 09:00 to 11:00 in Asia/Taipei. I prefer Taipei, have confirmed travel, and hold neither a care license nor a first-aid credential. Please organize my profile.",
+};
+export const personaPrompt = (id: string, fallback: string, locale: Locale) =>
+  locale === "en" ? (englishPrompts[id] ?? fallback) : fallback;

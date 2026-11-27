@@ -4,11 +4,13 @@ import {
   errorResponse,
   json,
   readBody,
+  requestLocale,
   SafeError,
 } from "../../../lib/server/http";
 import { acquireChatPermit } from "../../../lib/server/limits";
 export const runtime = "nodejs";
 export async function POST(request: Request) {
+  let locale = requestLocale(request);
   let release: (() => void) | undefined;
   try {
     const parsed = chatRequestSchema.safeParse(await readBody(request));
@@ -18,6 +20,7 @@ export async function POST(request: Request) {
         "validation_error",
         "請檢查訊息、日期、時段及個人資料格式。",
       );
+    locale = parsed.data.locale ?? locale;
     if (parsed.data.messages.reduce((n, m) => n + m.content.length, 0) > 12000)
       throw new SafeError(
         413,
@@ -31,9 +34,9 @@ export async function POST(request: Request) {
         "尚未設定 OpenAI API 金鑰；可先使用合成角色與規則媒合。",
       );
     release = acquireChatPermit();
-    return json(await runChat(parsed.data));
+    return json(await runChat({ ...parsed.data, locale }));
   } catch (error) {
-    return errorResponse(error);
+    return errorResponse(error, locale);
   } finally {
     release?.();
   }

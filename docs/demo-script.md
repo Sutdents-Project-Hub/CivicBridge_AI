@@ -49,8 +49,8 @@
 
 ## 現在可以操作的本機流程
 
-1. cd web && pnpm dev，開啟localhost:3014。按EN可切英文。
-2. 選高中生→檢查檔案→確認資料並媒合；符合列表第一為SYN-B。切暫不符合看SYN-A／SYN-C，展開規則依據。
+1. cd web && pnpm dev，開啟localhost:3014。預設英文；按中文可切換繁體中文。
+2. 選High-school volunteer→檢查Your volunteer profile→Confirm & check matches；符合列表第一為SYN-B。切暫不符合看SYN-A／SYN-C，展開規則依據。
 3. 修改檔案，將監護同意改為尚未確認→重新媒合；SYN-B應進待補資訊。
 4. 切上班族再確認，展示晚間遠距翻譯；切銀髮角色，展示閱讀陪伴及不同排序。
 5. 活動目錄可查看組織規則；未連任何真實組織。

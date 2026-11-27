@@ -1,6 +1,6 @@
 # 可重現驗收案例集（預定）
 
-> 所有個人與活動均為合成，下述是需求案例。現行51項unit／API mock tests在web/tests，20個固定候選對照在web/scripts/evaluate.mts及evidence/rule-evaluation-v1.json；測試數不是下表TC數或真實模型驗收。活動尚待人工校對。
+> 所有個人與活動均為合成，下述是需求案例。現行66項unit／API mock tests在web/tests，20個固定候選對照在web/scripts/evaluate.mts及evidence/rule-evaluation-v2.json；測試數不是下表TC數或真實模型驗收。活動尚待人工校對。
 
 | ID | 情境 | 預期結果 |
 |---|---|---|

@@ -6,6 +6,7 @@ import {
   errorResponse,
   json,
   readBody,
+  requestLocale,
   SafeError,
 } from "../../../lib/server/http";
 const schema = z.object({ profile: profileSchema }).strict();
@@ -33,6 +34,6 @@ export async function POST(request: Request) {
       ruleVersion: RULE_VERSION,
     });
   } catch (error) {
-    return errorResponse(error);
+    return errorResponse(error, requestLocale(request));
   }
 }

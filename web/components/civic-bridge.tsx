@@ -24,7 +24,13 @@ import type {
   VolunteerProfile,
 } from "@/lib/domain/types";
 import { copy, type Locale } from "./copy";
-import { activityCopy, activityWords, checkCopy } from "./activity-copy";
+import {
+  activityCopy,
+  activityWords,
+  checkCopy,
+  profileCopy,
+  personaPrompt,
+} from "@/lib/domain/presentation";
 
 type View = "advisor" | "opportunities" | "principles";
 type Message = {
@@ -101,7 +107,7 @@ const listText = (value: string) =>
     .filter(Boolean);
 
 export default function CivicBridge() {
-  const [locale, setLocale] = useState<Locale>("zh"),
+  const [locale, setLocale] = useState<Locale>("en"),
     t = copy[locale];
   const [view, setView] = useState<View>("advisor");
   const [profile, setProfile] = useState<VolunteerProfile>(() =>
@@ -165,7 +171,7 @@ export default function CivicBridge() {
     if (!p) return;
     epoch.current++;
     setActivePersona(id);
-    setProfile({ ...structuredClone(p.profile), confirmed: false });
+    setProfile({ ...profileCopy(p.profile, locale), confirmed: false });
     setMatches(null);
     setError("");
     setQuestions([]);
@@ -173,7 +179,7 @@ export default function CivicBridge() {
     setMessages([
       {
         role: "user",
-        content: p.prompt,
+        content: personaPrompt(p.id, p.prompt, locale),
         source: "demo",
         createdAt: new Date().toISOString(),
       },
@@ -220,7 +226,10 @@ export default function CivicBridge() {
         .map(({ role, content }) => ({ role, content }));
       const data = await fetch("/api/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Accept-Language": locale === "en" ? "en" : "zh-TW",
+        },
         body: JSON.stringify({ messages: history, profile, locale }),
       }).then(responseJSON);
       if (epoch.current !== request) return;
@@ -275,7 +284,10 @@ export default function CivicBridge() {
     try {
       const data = await fetch("/api/matches", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Accept-Language": locale === "en" ? "en" : "zh-TW",
+        },
         body: JSON.stringify({ profile: parsed.data }),
       }).then(responseJSON);
       if (epoch.current !== request) return;
@@ -482,7 +494,7 @@ export default function CivicBridge() {
                   </div>
                   <div
                     className="transcript"
-                  tabIndex={0}
+                    tabIndex={0}
                     ref={transcriptRef}
                     role="log"
                     aria-live="polite"

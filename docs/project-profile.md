@@ -8,6 +8,7 @@
 - Local Docker Compose project：`civicbridge_ai`
 - Stage：`competition`
 - Product type：`web`
+- UI language：英文為預設（WAICY評審操作），繁體中文為可選語言
 - Bootstrap mode：`scaffold`（已由官方 initializer 建立可執行 Next.js）
 - Deployment：`planned`
 - Team collaboration：`true`

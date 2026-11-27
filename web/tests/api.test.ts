@@ -11,6 +11,7 @@ import { GET as status } from "../app/api/status/route";
 import { GET as catalog } from "../app/api/opportunities/route";
 import { resetLimitsForTests, acquireChatPermit } from "../lib/server/limits";
 import { personas } from "../data/personas";
+import { runChat, type ChatInput } from "../lib/server/chat";
 const req = (body: unknown, headers: Record<string, string> = {}) =>
   new Request("http://localhost:3000/api/chat", {
     method: "POST",
@@ -21,7 +22,8 @@ const req = (body: unknown, headers: Record<string, string> = {}) =>
     },
     body: JSON.stringify(body),
   });
-const input = () => ({
+const input = (): ChatInput => ({
+  locale: "zh" as "zh" | "en",
   messages: [{ role: "user", content: "我16歲，會Python。" }],
   profile: structuredClone(personas[0].profile),
 });
@@ -346,5 +348,110 @@ describe("grounded multi-turn advisor", () => {
     const d = await (await chat(req(b))).json();
     expect(d.assistantMessage).toContain("沒有其他通過全部條件");
     expect(d.profile.age).toBe(10);
+  });
+});
+
+describe("English-first grounded advisor", () => {
+  async function englishAnswer(
+    intent: string,
+    id: string,
+    explicitLocale = true,
+  ) {
+    const model = result();
+    model.output_parsed.dialogueIntent = intent;
+    model.output_parsed.referencedOpportunityIds = [id];
+    model.output_parsed.questionFields = [];
+    parse.mockResolvedValue(model);
+    const body = {
+      ...input(),
+      profile: { ...input().profile, confirmed: true },
+      locale: explicitLocale ? "en" : undefined,
+    };
+    const response = await chat(req(body));
+    expect(response.status).toBe(200);
+    return response.json();
+  }
+  it.each([
+    "eligibility_explanation",
+    "alternatives",
+    "preparation",
+    "missing_info",
+    "scope",
+  ])(
+    "renders %s without untranslated Chinese fixture content",
+    async (intent) => {
+      const answer = await englishAnswer(intent, "SYN-C");
+      expect(answer.assistantMessage).not.toMatch(/[\u3400-\u9fff]/);
+      if (intent !== "scope")
+        expect(answer.assistantMessage).toContain("Licensed professional care");
+      if (intent === "preparation")
+        expect(answer.assistantMessage).toContain("Care");
+    },
+  );
+  it("defaults to English when locale is absent", async () => {
+    const answer = await englishAnswer(
+      "eligibility_explanation",
+      "SYN-B",
+      false,
+    );
+    expect(answer.assistantMessage).toContain("Saturday coding workshop");
+    expect(answer.assistantMessage).not.toMatch(/[\u3400-\u9fff]/);
+  });
+  it("keeps original evidence quotes while English text stays localized", async () => {
+    parse.mockResolvedValue(result());
+    const body = { ...input(), locale: "en" };
+    const answer = await (await chat(req(body))).json();
+    expect(answer.evidence[0].quote).toBe("我16歲");
+    expect(answer.assistantMessage).not.toMatch(/[\u3400-\u9fff]/);
+  });
+  it("upstream errors are English and keep private details hidden", async () => {
+    parse.mockRejectedValue(new Error("private-key-example"));
+    const response = await chat(req({ ...input(), locale: "en" }));
+    expect(response.status).toBe(502);
+    const error = await response.json();
+    expect(error.error.code).toBe("model_unavailable");
+    expect(error.error.message).not.toMatch(/[\u3400-\u9fff]/);
+    expect(JSON.stringify(error)).not.toContain("private-key-example");
+  });
+});
+
+describe("localized server-only failures", () => {
+  it("missing key is English without locale and Chinese when explicitly requested", async () => {
+    vi.stubEnv("OPENAI_API_KEY", "");
+    const b = input();
+    await expect(runChat({ ...b, locale: undefined })).rejects.toMatchObject({
+      status: 503,
+      message:
+        "OpenAI is not configured. You can explore synthetic personas and rule-based matching.",
+    });
+    await expect(runChat(b)).rejects.toMatchObject({
+      status: 503,
+      message: "尚未設定 OpenAI API 金鑰；可先使用合成角色與規則媒合。",
+    });
+    expect(parse).not.toHaveBeenCalled();
+  });
+});
+
+describe("English-first HTTP error localization", () => {
+  it("missing key defaults to English and explicit body zh stays Chinese", async () => {
+    vi.stubEnv("OPENAI_API_KEY", "");
+    const english = await (
+      await chat(req({ ...input(), locale: undefined }))
+    ).json();
+    expect(english.error.code).toBe("ai_not_configured");
+    expect(english.error.message).not.toMatch(/[\u3400-\u9fff]/);
+    const chinese = await (await chat(req(input()))).json();
+    expect(chinese.error.message).toMatch(/[\u3400-\u9fff]/);
+    expect(parse).not.toHaveBeenCalled();
+  });
+  it("invalid requests default to English and honor explicit Chinese Accept-Language", async () => {
+    const english = await (await chat(req({}))).json();
+    expect(english.error.code).toBe("validation_error");
+    expect(english.error.message).not.toMatch(/[\u3400-\u9fff]/);
+    const chinese = await (
+      await chat(req({}, { "accept-language": "zh-TW" }))
+    ).json();
+    expect(chinese.error.code).toBe("validation_error");
+    expect(chinese.error.message).toMatch(/[\u3400-\u9fff]/);
   });
 });

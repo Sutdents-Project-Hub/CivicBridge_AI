@@ -17,17 +17,55 @@ export function json(data: unknown, status = 200) {
     },
   });
 }
-export function errorResponse(error: unknown) {
+export function requestLocale(request: Request): "zh" | "en" {
+  return request.headers.get("accept-language")?.toLowerCase().startsWith("zh")
+    ? "zh"
+    : "en";
+}
+const englishErrors: Record<string, string> = {
+  validation_error:
+    "Check the message, profile fields, dates and full time intervals.",
+  origin_not_allowed: "Only requests from this website are allowed.",
+  unsupported_media_type: "Send the request as JSON.",
+  input_too_large:
+    "The input is too long. Shorten it or start a new conversation.",
+  needs_confirmation:
+    "Review and confirm your self-reported profile before matching.",
+  ai_not_configured:
+    "OpenAI is not configured. You can still try fictional profiles and rule-based matching.",
+  public_ai_disabled:
+    "Public AI is not enabled. Deployment spending and abuse controls must be verified first.",
+  rate_limited:
+    "This demo has reached its request or concurrency limit. Please try again later.",
+  model_unavailable:
+    "AI could not respond. Your existing information has been kept. Please retry later.",
+  invalid_model_output:
+    "AI returned an invalid profile. Your information has been kept. Please retry with explicit details.",
+  internal_error:
+    "The service could not complete this request. Please try again later.",
+};
+export function errorResponse(error: unknown, locale: "zh" | "en" = "en") {
   return error instanceof SafeError
     ? json(
-        { error: { code: error.code, message: error.message } },
+        {
+          error: {
+            code: error.code,
+            message:
+              locale === "en"
+                ? (englishErrors[error.code] ?? englishErrors.internal_error)
+                : error.message,
+          },
+        },
         error.status,
       )
     : json(
         {
           error: {
             code: "internal_error",
-            message: "服務暫時無法處理，請稍後再試。",
+            message:
+              locale === "en"
+                ? englishErrors.internal_error
+                : "服務暫時無法處理，請稍後再試。",
           },
         },
         500,

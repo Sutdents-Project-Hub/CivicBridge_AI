@@ -12,12 +12,12 @@ pnpm dev
 
 品質指令：`pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm evaluate`、`pnpm build`。
 
-- `app/`：可切換中英文的單頁顧問／活動目錄／原則畫面與 API。
+- `app/`：英文為預設、可切換繁中的單頁顧問／活動目錄／原則畫面與 API。
 - `lib/domain/`：Zod schema、三態規則、可追溯詞彙映射及 40/30/20/10 偏好指數。
 - `lib/server/`：OpenAI Responses structured parsing、意圖／證據引用、安全 render、同源／限額。不可匯入 client。
 - `data/`：12 筆合成活動、3 persona；活動尚未人工校對。
-- `tests/`：51 個 domain／API mock tests，沒有付費模型測試。
-- `scripts/evaluate.mts`：20 個合成候選情境的關鍵字／規則對照，寫入 docs/evidence/rule-evaluation-v1.json。
+- `tests/`：66 個 domain／API mock tests，沒有付費模型測試。
+- `scripts/evaluate.mts`：20 個合成候選情境的關鍵字／規則對照，寫入 docs/evidence/rule-evaluation-v2.json。
 
 API：`GET /api/status`、`GET /api/opportunities`、`POST /api/chat`、`POST /api/matches`。完整輸入輸出與錯誤見 [契約](../docs/data-and-api-contracts.md)。
 

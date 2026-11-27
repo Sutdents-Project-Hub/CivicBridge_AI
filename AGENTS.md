@@ -137,6 +137,7 @@
 
 本段與上方通用 Students Project Init 規則併用；專案功能與優先序依 docs/requirements.md、docs/implementation-roadmap.md。根目錄 Git 已有初始化 commit；2026-11-27 進入產品實作。接手者仍先檢查 worktree，不任意覆蓋使用者改動。
 
+- 介面以英文為預設，供WAICY評審直接操作；保留繁中切換，示範人物與規則說明亦須提供英文。
 - 產品的真正定位為智慧志工媒合助手，非 CareKitchen 或其他既有專案；不得沿用他們的測試結果、AI 金鑰、deploy URL 或真實資料。
 - P0 只需單一 web/；先不建立獨立 backend／worker／database／CMS。添加新執行元件需紀錄 ADR 並取得相應核准。
 - LLM 只負責理解、追問與以已驗證資料解釋。年齡、必備資格、完整時段、活動狀態交由 deterministic rule engine；unknown=needs_info，不是 eligible。

@@ -1,6 +1,6 @@
 # Prompt Engineering、Agent 指令邊界與版本管理
 
-> 現行實作：web/lib/server/chat.ts，prompt advisor-2026-11-27-v2；規則／schema／activity版本見API契約。尚未呼叫真實模型或部署。下方為政策，實際prompt以程式為準。
+> 現行實作：web/lib/server/chat.ts，prompt advisor-2026-11-27-v3；規則／schema／activity版本見API契約。尚未呼叫真實模型或部署。下方為政策，實際prompt以程式為準。
 
 ## 1. 顧問的受限角色
 

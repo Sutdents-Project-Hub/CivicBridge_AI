@@ -5,7 +5,7 @@ import type {
   ScoreBreakdown,
   VolunteerProfile,
 } from "./types";
-export const RULE_VERSION = "rules-2026-11-27-v1";
+export const RULE_VERSION = "rules-2026-11-27-v2";
 const normalize = (s: string) => s.trim().toLocaleLowerCase();
 // Explicit aliases only: auditable vocabulary mapping, not unverified embedding claims.
 const aliases: Record<string, string> = {
@@ -18,8 +18,28 @@ const aliases: Record<string, string> = {
   technology: "科技",
   environment: "環保",
   community: "社區",
+  "project planning": "專案管理",
+  teaching: "教學",
+  language: "語言",
+  administration: "文書",
+  accessibility: "可及性",
+  "community companionship": "社區陪伴",
+  taipei: "台北",
+  "new taipei": "新北",
+  remote: "遠距",
+  online: "線上",
+  care: "照護",
+  photography: "攝影",
+  "first aid": "急救",
+  "older people": "長者",
+  children: "兒童",
+  food: "食物",
+  health: "健康",
+  art: "藝術",
+  "supply sorting": "物資整理",
+  "medical support": "醫療支援",
 };
-const canonical = (s: string) => aliases[normalize(s)] ?? normalize(s);
+export const canonical = (s: string) => aliases[normalize(s)] ?? normalize(s);
 const fit = (wanted: string[], actual: string[]) =>
   wanted.length
     ? wanted.filter((w) => actual.some((a) => canonical(a) === canonical(w)))
@@ -172,10 +192,11 @@ export function evaluateOpportunity(
       serviceTypeFit: fit([o.serviceType], profile.serviceTypes),
       softLogisticsFit:
         o.venueType === "remote"
-          ? profile.serviceTypes.some((s) => s === "遠距")
+          ? profile.serviceTypes.some((s) => canonical(s) === canonical("遠距"))
             ? 1
             : 0
-          : profile.location === o.locationText
+          : profile.location !== null &&
+              canonical(profile.location) === canonical(o.locationText)
             ? 1
             : 0,
     };

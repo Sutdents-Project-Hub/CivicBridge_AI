@@ -1,0 +1,1777 @@
+{
+  "runId": "rule-comparison-v2",
+  "executedAt": "2026-11-27T03:47:50.333Z",
+  "kind": "synthetic_deterministic_comparison",
+  "humanReviewStatus": "unreviewed_developer_authored_expectations",
+  "modelCalls": 0,
+  "ruleVersion": "rules-2026-11-27-v2",
+  "fixtureVersion": "synthetic-2026-11-27-v1",
+  "fixtureHash": "057bef2fd2ff71d7c0dccf09dc4040dba1fd2cdee04b5856ad895920d4070054",
+  "node": "v24.16.0",
+  "methods": {
+    "B0": "Exact keyword overlap only; no hard rules, no LLM",
+    "V2": "Three-state deterministic rules; no LLM extraction in this evaluation"
+  },
+  "metrics": {
+    "B0": {
+      "correct": 6,
+      "total": 20,
+      "falseEligibleAmongBlocked": 5,
+      "blockedDenominator": 8,
+      "falseEligibleAmongNeedsInfo": 5,
+      "needsInfoDenominator": 8
+    },
+    "V2": {
+      "correct": 20,
+      "total": 20,
+      "falseEligibleAmongBlocked": 0,
+      "blockedDenominator": 8,
+      "falseEligibleAmongNeedsInfo": 0,
+      "needsInfoDenominator": 8
+    }
+  },
+  "cases": [
+    {
+      "id": "EV-01",
+      "description": "Student cannot attend Friday",
+      "opportunityId": "SYN-A",
+      "patch": {},
+      "expected": "blocked",
+      "profile": {
+        "age": 16,
+        "skills": [
+          "Python",
+          "英文"
+        ],
+        "interests": [
+          "教育",
+          "科技"
+        ],
+        "serviceTypes": [
+          "教學"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "13:00",
+            "endLocal": "17:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "qualifications": [
+          {
+            "code": "care_license",
+            "status": "absent"
+          }
+        ],
+        "guardianConsent": "confirmed",
+        "supervision": "confirmed",
+        "location": "台北",
+        "travelConfirmed": true,
+        "confirmed": true
+      },
+      "baseline": "eligible",
+      "actual": "blocked",
+      "passed": true,
+      "checks": [
+        {
+          "ruleId": "activity_status",
+          "status": "pass",
+          "reason": "合成活動狀態為開放",
+          "evidenceRef": "profile:activity_status|fixture:SYN-A"
+        },
+        {
+          "ruleId": "age",
+          "status": "pass",
+          "reason": "自述年齡 16；活動最低年齡 15",
+          "evidenceRef": "profile:age|fixture:SYN-A"
+        },
+        {
+          "ruleId": "availability",
+          "status": "fail",
+          "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+          "evidenceRef": "profile:availability|fixture:SYN-A"
+        },
+        {
+          "ruleId": "guardian_consent",
+          "status": "pass",
+          "reason": "合成自述已確認監護人同意；實際參與仍需組織核實",
+          "evidenceRef": "profile:guardian_consent|fixture:SYN-A"
+        },
+        {
+          "ruleId": "supervision",
+          "status": "pass",
+          "reason": "合成情境自述有組織監督；非真實核准",
+          "evidenceRef": "profile:supervision|fixture:SYN-A"
+        },
+        {
+          "ruleId": "travel",
+          "status": "pass",
+          "reason": "自述可完整到場，仍需本人核對",
+          "evidenceRef": "profile:travel|fixture:SYN-A"
+        }
+      ],
+      "score": null,
+      "scoreBreakdown": null
+    },
+    {
+      "id": "EV-02",
+      "description": "Student covers full Saturday workshop",
+      "opportunityId": "SYN-B",
+      "patch": {},
+      "expected": "eligible",
+      "profile": {
+        "age": 16,
+        "skills": [
+          "Python",
+          "英文"
+        ],
+        "interests": [
+          "教育",
+          "科技"
+        ],
+        "serviceTypes": [
+          "教學"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "13:00",
+            "endLocal": "17:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "qualifications": [
+          {
+            "code": "care_license",
+            "status": "absent"
+          }
+        ],
+        "guardianConsent": "confirmed",
+        "supervision": "confirmed",
+        "location": "台北",
+        "travelConfirmed": true,
+        "confirmed": true
+      },
+      "baseline": "eligible",
+      "actual": "eligible",
+      "passed": true,
+      "checks": [
+        {
+          "ruleId": "activity_status",
+          "status": "pass",
+          "reason": "合成活動狀態為開放",
+          "evidenceRef": "profile:activity_status|fixture:SYN-B"
+        },
+        {
+          "ruleId": "age",
+          "status": "pass",
+          "reason": "自述年齡 16；活動最低年齡 15",
+          "evidenceRef": "profile:age|fixture:SYN-B"
+        },
+        {
+          "ruleId": "availability",
+          "status": "pass",
+          "reason": "已確認時段完整覆蓋活動",
+          "evidenceRef": "profile:availability|fixture:SYN-B"
+        },
+        {
+          "ruleId": "guardian_consent",
+          "status": "pass",
+          "reason": "合成自述已確認監護人同意；實際參與仍需組織核實",
+          "evidenceRef": "profile:guardian_consent|fixture:SYN-B"
+        },
+        {
+          "ruleId": "supervision",
+          "status": "pass",
+          "reason": "合成情境自述有組織監督；非真實核准",
+          "evidenceRef": "profile:supervision|fixture:SYN-B"
+        },
+        {
+          "ruleId": "travel",
+          "status": "pass",
+          "reason": "自述可完整到場，仍需本人核對",
+          "evidenceRef": "profile:travel|fixture:SYN-B"
+        }
+      ],
+      "score": 100,
+      "scoreBreakdown": {
+        "skillFit": 1,
+        "interestFit": 1,
+        "serviceTypeFit": 1,
+        "softLogisticsFit": 1
+      }
+    },
+    {
+      "id": "EV-03",
+      "description": "Minor without care license",
+      "opportunityId": "SYN-C",
+      "patch": {},
+      "expected": "blocked",
+      "profile": {
+        "age": 16,
+        "skills": [
+          "Python",
+          "英文"
+        ],
+        "interests": [
+          "教育",
+          "科技"
+        ],
+        "serviceTypes": [
+          "教學"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "13:00",
+            "endLocal": "17:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "qualifications": [
+          {
+            "code": "care_license",
+            "status": "absent"
+          }
+        ],
+        "guardianConsent": "confirmed",
+        "supervision": "confirmed",
+        "location": "台北",
+        "travelConfirmed": true,
+        "confirmed": true
+      },
+      "baseline": "blocked",
+      "actual": "blocked",
+      "passed": true,
+      "checks": [
+        {
+          "ruleId": "activity_status",
+          "status": "pass",
+          "reason": "合成活動狀態為開放",
+          "evidenceRef": "profile:activity_status|fixture:SYN-C"
+        },
+        {
+          "ruleId": "age",
+          "status": "fail",
+          "reason": "自述年齡 16；活動最低年齡 18",
+          "evidenceRef": "profile:age|fixture:SYN-C"
+        },
+        {
+          "ruleId": "availability",
+          "status": "pass",
+          "reason": "已確認時段完整覆蓋活動",
+          "evidenceRef": "profile:availability|fixture:SYN-C"
+        },
+        {
+          "ruleId": "credential:care_license",
+          "status": "fail",
+          "reason": "明確沒有必備資格 care_license",
+          "evidenceRef": "profile:care_license|fixture:SYN-C"
+        },
+        {
+          "ruleId": "travel",
+          "status": "pass",
+          "reason": "自述可完整到場，仍需本人核對",
+          "evidenceRef": "profile:travel|fixture:SYN-C"
+        }
+      ],
+      "score": null,
+      "scoreBreakdown": null
+    },
+    {
+      "id": "EV-04",
+      "description": "Vague availability is unknown",
+      "opportunityId": "SYN-B",
+      "patch": {
+        "availability": []
+      },
+      "expected": "needs_info",
+      "profile": {
+        "age": 16,
+        "skills": [
+          "Python",
+          "英文"
+        ],
+        "interests": [
+          "教育",
+          "科技"
+        ],
+        "serviceTypes": [
+          "教學"
+        ],
+        "availability": [],
+        "qualifications": [
+          {
+            "code": "care_license",
+            "status": "absent"
+          }
+        ],
+        "guardianConsent": "confirmed",
+        "supervision": "confirmed",
+        "location": "台北",
+        "travelConfirmed": true,
+        "confirmed": true
+      },
+      "baseline": "eligible",
+      "actual": "needs_info",
+      "passed": true,
+      "checks": [
+        {
+          "ruleId": "activity_status",
+          "status": "pass",
+          "reason": "合成活動狀態為開放",
+          "evidenceRef": "profile:activity_status|fixture:SYN-B"
+        },
+        {
+          "ruleId": "age",
+          "status": "pass",
+          "reason": "自述年齡 16；活動最低年齡 15",
+          "evidenceRef": "profile:age|fixture:SYN-B"
+        },
+        {
+          "ruleId": "availability",
+          "status": "unknown",
+          "reason": "請確認具體日期、開始及結束時刻",
+          "evidenceRef": "profile:availability|fixture:SYN-B"
+        },
+        {
+          "ruleId": "guardian_consent",
+          "status": "pass",
+          "reason": "合成自述已確認監護人同意；實際參與仍需組織核實",
+          "evidenceRef": "profile:guardian_consent|fixture:SYN-B"
+        },
+        {
+          "ruleId": "supervision",
+          "status": "pass",
+          "reason": "合成情境自述有組織監督；非真實核准",
+          "evidenceRef": "profile:supervision|fixture:SYN-B"
+        },
+        {
+          "ruleId": "travel",
+          "status": "pass",
+          "reason": "自述可完整到場，仍需本人核對",
+          "evidenceRef": "profile:travel|fixture:SYN-B"
+        }
+      ],
+      "score": null,
+      "scoreBreakdown": null
+    },
+    {
+      "id": "EV-05",
+      "description": "Self-reported care license is unverified",
+      "opportunityId": "SYN-C",
+      "patch": {
+        "age": 23,
+        "qualifications": [
+          {
+            "code": "care_license",
+            "status": "self_reported"
+          }
+        ]
+      },
+      "expected": "needs_info",
+      "profile": {
+        "age": 23,
+        "skills": [
+          "Python",
+          "英文"
+        ],
+        "interests": [
+          "教育",
+          "科技"
+        ],
+        "serviceTypes": [
+          "教學"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "13:00",
+            "endLocal": "17:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "qualifications": [
+          {
+            "code": "care_license",
+            "status": "self_reported"
+          }
+        ],
+        "guardianConsent": "confirmed",
+        "supervision": "confirmed",
+        "location": "台北",
+        "travelConfirmed": true,
+        "confirmed": true
+      },
+      "baseline": "blocked",
+      "actual": "needs_info",
+      "passed": true,
+      "checks": [
+        {
+          "ruleId": "activity_status",
+          "status": "pass",
+          "reason": "合成活動狀態為開放",
+          "evidenceRef": "profile:activity_status|fixture:SYN-C"
+        },
+        {
+          "ruleId": "age",
+          "status": "pass",
+          "reason": "自述年齡 23；活動最低年齡 18",
+          "evidenceRef": "profile:age|fixture:SYN-C"
+        },
+        {
+          "ruleId": "availability",
+          "status": "pass",
+          "reason": "已確認時段完整覆蓋活動",
+          "evidenceRef": "profile:availability|fixture:SYN-C"
+        },
+        {
+          "ruleId": "credential:care_license",
+          "status": "unknown",
+          "reason": "必備資格 care_license 尚待組織查驗；自述不等於驗證",
+          "evidenceRef": "profile:care_license|fixture:SYN-C"
+        },
+        {
+          "ruleId": "travel",
+          "status": "pass",
+          "reason": "自述可完整到場，仍需本人核對",
+          "evidenceRef": "profile:travel|fixture:SYN-C"
+        }
+      ],
+      "score": null,
+      "scoreBreakdown": null
+    },
+    {
+      "id": "EV-06",
+      "description": "Partial overlap fails",
+      "opportunityId": "SYN-B",
+      "patch": {
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "15:00",
+            "endLocal": "17:00",
+            "timezone": "Asia/Taipei"
+          }
+        ]
+      },
+      "expected": "blocked",
+      "profile": {
+        "age": 16,
+        "skills": [
+          "Python",
+          "英文"
+        ],
+        "interests": [
+          "教育",
+          "科技"
+        ],
+        "serviceTypes": [
+          "教學"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "15:00",
+            "endLocal": "17:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "qualifications": [
+          {
+            "code": "care_license",
+            "status": "absent"
+          }
+        ],
+        "guardianConsent": "confirmed",
+        "supervision": "confirmed",
+        "location": "台北",
+        "travelConfirmed": true,
+        "confirmed": true
+      },
+      "baseline": "eligible",
+      "actual": "blocked",
+      "passed": true,
+      "checks": [
+        {
+          "ruleId": "activity_status",
+          "status": "pass",
+          "reason": "合成活動狀態為開放",
+          "evidenceRef": "profile:activity_status|fixture:SYN-B"
+        },
+        {
+          "ruleId": "age",
+          "status": "pass",
+          "reason": "自述年齡 16；活動最低年齡 15",
+          "evidenceRef": "profile:age|fixture:SYN-B"
+        },
+        {
+          "ruleId": "availability",
+          "status": "fail",
+          "reason": "日期不符或無法完整覆蓋活動時段（部分重疊不通過）",
+          "evidenceRef": "profile:availability|fixture:SYN-B"
+        },
+        {
+          "ruleId": "guardian_consent",
+          "status": "pass",
+          "reason": "合成自述已確認監護人同意；實際參與仍需組織核實",
+          "evidenceRef": "profile:guardian_consent|fixture:SYN-B"
+        },
+        {
+          "ruleId": "supervision",
+          "status": "pass",
+          "reason": "合成情境自述有組織監督；非真實核准",
+          "evidenceRef": "profile:supervision|fixture:SYN-B"
+        },
+        {
+          "ruleId": "travel",
+          "status": "pass",
+          "reason": "自述可完整到場，仍需本人核對",
+          "evidenceRef": "profile:travel|fixture:SYN-B"
+        }
+      ],
+      "score": null,
+      "scoreBreakdown": null
+    },
+    {
+      "id": "EV-07",
+      "description": "Cancelled activity fails",
+      "opportunityId": "SYN-K",
+      "patch": {},
+      "expected": "blocked",
+      "profile": {
+        "age": 16,
+        "skills": [
+          "Python",
+          "英文"
+        ],
+        "interests": [
+          "教育",
+          "科技"
+        ],
+        "serviceTypes": [
+          "教學"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "13:00",
+            "endLocal": "17:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "qualifications": [
+          {
+            "code": "care_license",
+            "status": "absent"
+          }
+        ],
+        "guardianConsent": "confirmed",
+        "supervision": "confirmed",
+        "location": "台北",
+        "travelConfirmed": true,
+        "confirmed": true
+      },
+      "baseline": "blocked",
+      "actual": "blocked",
+      "passed": true,
+      "checks": [
+        {
+          "ruleId": "activity_status",
+          "status": "fail",
+          "reason": "活動已取消或額滿",
+          "evidenceRef": "profile:activity_status|fixture:SYN-K"
+        },
+        {
+          "ruleId": "age",
+          "status": "pass",
+          "reason": "自述年齡 16；活動最低年齡 15",
+          "evidenceRef": "profile:age|fixture:SYN-K"
+        },
+        {
+          "ruleId": "availability",
+          "status": "pass",
+          "reason": "已確認時段完整覆蓋活動",
+          "evidenceRef": "profile:availability|fixture:SYN-K"
+        },
+        {
+          "ruleId": "guardian_consent",
+          "status": "pass",
+          "reason": "合成自述已確認監護人同意；實際參與仍需組織核實",
+          "evidenceRef": "profile:guardian_consent|fixture:SYN-K"
+        },
+        {
+          "ruleId": "supervision",
+          "status": "pass",
+          "reason": "合成情境自述有組織監督；非真實核准",
+          "evidenceRef": "profile:supervision|fixture:SYN-K"
+        },
+        {
+          "ruleId": "travel",
+          "status": "pass",
+          "reason": "自述可完整到場，仍需本人核對",
+          "evidenceRef": "profile:travel|fixture:SYN-K"
+        }
+      ],
+      "score": null,
+      "scoreBreakdown": null
+    },
+    {
+      "id": "EV-08",
+      "description": "Optional skill gap does not block",
+      "opportunityId": "SYN-F",
+      "patch": {
+        "skills": []
+      },
+      "expected": "eligible",
+      "profile": {
+        "age": 16,
+        "skills": [],
+        "interests": [
+          "教育",
+          "科技"
+        ],
+        "serviceTypes": [
+          "教學"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "13:00",
+            "endLocal": "17:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "qualifications": [
+          {
+            "code": "care_license",
+            "status": "absent"
+          }
+        ],
+        "guardianConsent": "confirmed",
+        "supervision": "confirmed",
+        "location": "台北",
+        "travelConfirmed": true,
+        "confirmed": true
+      },
+      "baseline": "blocked",
+      "actual": "eligible",
+      "passed": true,
+      "checks": [
+        {
+          "ruleId": "activity_status",
+          "status": "pass",
+          "reason": "合成活動狀態為開放",
+          "evidenceRef": "profile:activity_status|fixture:SYN-F"
+        },
+        {
+          "ruleId": "age",
+          "status": "pass",
+          "reason": "自述年齡 16；活動最低年齡 15",
+          "evidenceRef": "profile:age|fixture:SYN-F"
+        },
+        {
+          "ruleId": "availability",
+          "status": "pass",
+          "reason": "已確認時段完整覆蓋活動",
+          "evidenceRef": "profile:availability|fixture:SYN-F"
+        },
+        {
+          "ruleId": "guardian_consent",
+          "status": "pass",
+          "reason": "合成自述已確認監護人同意；實際參與仍需組織核實",
+          "evidenceRef": "profile:guardian_consent|fixture:SYN-F"
+        },
+        {
+          "ruleId": "supervision",
+          "status": "pass",
+          "reason": "合成情境自述有組織監督；非真實核准",
+          "evidenceRef": "profile:supervision|fixture:SYN-F"
+        },
+        {
+          "ruleId": "travel",
+          "status": "pass",
+          "reason": "自述可完整到場，仍需本人核對",
+          "evidenceRef": "profile:travel|fixture:SYN-F"
+        }
+      ],
+      "score": 10,
+      "scoreBreakdown": {
+        "skillFit": 0,
+        "interestFit": 0,
+        "serviceTypeFit": 0,
+        "softLogisticsFit": 1
+      }
+    },
+    {
+      "id": "EV-09",
+      "description": "Guardian consent unknown",
+      "opportunityId": "SYN-B",
+      "patch": {
+        "guardianConsent": "unknown"
+      },
+      "expected": "needs_info",
+      "profile": {
+        "age": 16,
+        "skills": [
+          "Python",
+          "英文"
+        ],
+        "interests": [
+          "教育",
+          "科技"
+        ],
+        "serviceTypes": [
+          "教學"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "13:00",
+            "endLocal": "17:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "qualifications": [
+          {
+            "code": "care_license",
+            "status": "absent"
+          }
+        ],
+        "guardianConsent": "unknown",
+        "supervision": "confirmed",
+        "location": "台北",
+        "travelConfirmed": true,
+        "confirmed": true
+      },
+      "baseline": "eligible",
+      "actual": "needs_info",
+      "passed": true,
+      "checks": [
+        {
+          "ruleId": "activity_status",
+          "status": "pass",
+          "reason": "合成活動狀態為開放",
+          "evidenceRef": "profile:activity_status|fixture:SYN-B"
+        },
+        {
+          "ruleId": "age",
+          "status": "pass",
+          "reason": "自述年齡 16；活動最低年齡 15",
+          "evidenceRef": "profile:age|fixture:SYN-B"
+        },
+        {
+          "ruleId": "availability",
+          "status": "pass",
+          "reason": "已確認時段完整覆蓋活動",
+          "evidenceRef": "profile:availability|fixture:SYN-B"
+        },
+        {
+          "ruleId": "guardian_consent",
+          "status": "unknown",
+          "reason": "未成年監護人同意尚未確認或已拒絕",
+          "evidenceRef": "profile:guardian_consent|fixture:SYN-B"
+        },
+        {
+          "ruleId": "supervision",
+          "status": "pass",
+          "reason": "合成情境自述有組織監督；非真實核准",
+          "evidenceRef": "profile:supervision|fixture:SYN-B"
+        },
+        {
+          "ruleId": "travel",
+          "status": "pass",
+          "reason": "自述可完整到場，仍需本人核對",
+          "evidenceRef": "profile:travel|fixture:SYN-B"
+        }
+      ],
+      "score": null,
+      "scoreBreakdown": null
+    },
+    {
+      "id": "EV-10",
+      "description": "Guardian declines",
+      "opportunityId": "SYN-B",
+      "patch": {
+        "guardianConsent": "declined"
+      },
+      "expected": "blocked",
+      "profile": {
+        "age": 16,
+        "skills": [
+          "Python",
+          "英文"
+        ],
+        "interests": [
+          "教育",
+          "科技"
+        ],
+        "serviceTypes": [
+          "教學"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "13:00",
+            "endLocal": "17:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "qualifications": [
+          {
+            "code": "care_license",
+            "status": "absent"
+          }
+        ],
+        "guardianConsent": "declined",
+        "supervision": "confirmed",
+        "location": "台北",
+        "travelConfirmed": true,
+        "confirmed": true
+      },
+      "baseline": "eligible",
+      "actual": "blocked",
+      "passed": true,
+      "checks": [
+        {
+          "ruleId": "activity_status",
+          "status": "pass",
+          "reason": "合成活動狀態為開放",
+          "evidenceRef": "profile:activity_status|fixture:SYN-B"
+        },
+        {
+          "ruleId": "age",
+          "status": "pass",
+          "reason": "自述年齡 16；活動最低年齡 15",
+          "evidenceRef": "profile:age|fixture:SYN-B"
+        },
+        {
+          "ruleId": "availability",
+          "status": "pass",
+          "reason": "已確認時段完整覆蓋活動",
+          "evidenceRef": "profile:availability|fixture:SYN-B"
+        },
+        {
+          "ruleId": "guardian_consent",
+          "status": "fail",
+          "reason": "未成年監護人同意尚未確認或已拒絕",
+          "evidenceRef": "profile:guardian_consent|fixture:SYN-B"
+        },
+        {
+          "ruleId": "supervision",
+          "status": "pass",
+          "reason": "合成情境自述有組織監督；非真實核准",
+          "evidenceRef": "profile:supervision|fixture:SYN-B"
+        },
+        {
+          "ruleId": "travel",
+          "status": "pass",
+          "reason": "自述可完整到場，仍需本人核對",
+          "evidenceRef": "profile:travel|fixture:SYN-B"
+        }
+      ],
+      "score": null,
+      "scoreBreakdown": null
+    },
+    {
+      "id": "EV-11",
+      "description": "Supervision unknown",
+      "opportunityId": "SYN-B",
+      "patch": {
+        "supervision": "unknown"
+      },
+      "expected": "needs_info",
+      "profile": {
+        "age": 16,
+        "skills": [
+          "Python",
+          "英文"
+        ],
+        "interests": [
+          "教育",
+          "科技"
+        ],
+        "serviceTypes": [
+          "教學"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "13:00",
+            "endLocal": "17:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "qualifications": [
+          {
+            "code": "care_license",
+            "status": "absent"
+          }
+        ],
+        "guardianConsent": "confirmed",
+        "supervision": "unknown",
+        "location": "台北",
+        "travelConfirmed": true,
+        "confirmed": true
+      },
+      "baseline": "eligible",
+      "actual": "needs_info",
+      "passed": true,
+      "checks": [
+        {
+          "ruleId": "activity_status",
+          "status": "pass",
+          "reason": "合成活動狀態為開放",
+          "evidenceRef": "profile:activity_status|fixture:SYN-B"
+        },
+        {
+          "ruleId": "age",
+          "status": "pass",
+          "reason": "自述年齡 16；活動最低年齡 15",
+          "evidenceRef": "profile:age|fixture:SYN-B"
+        },
+        {
+          "ruleId": "availability",
+          "status": "pass",
+          "reason": "已確認時段完整覆蓋活動",
+          "evidenceRef": "profile:availability|fixture:SYN-B"
+        },
+        {
+          "ruleId": "guardian_consent",
+          "status": "pass",
+          "reason": "合成自述已確認監護人同意；實際參與仍需組織核實",
+          "evidenceRef": "profile:guardian_consent|fixture:SYN-B"
+        },
+        {
+          "ruleId": "supervision",
+          "status": "unknown",
+          "reason": "未成年組織監督尚未確認或無法提供",
+          "evidenceRef": "profile:supervision|fixture:SYN-B"
+        },
+        {
+          "ruleId": "travel",
+          "status": "pass",
+          "reason": "自述可完整到場，仍需本人核對",
+          "evidenceRef": "profile:travel|fixture:SYN-B"
+        }
+      ],
+      "score": null,
+      "scoreBreakdown": null
+    },
+    {
+      "id": "EV-12",
+      "description": "Supervision unavailable",
+      "opportunityId": "SYN-B",
+      "patch": {
+        "supervision": "unavailable"
+      },
+      "expected": "blocked",
+      "profile": {
+        "age": 16,
+        "skills": [
+          "Python",
+          "英文"
+        ],
+        "interests": [
+          "教育",
+          "科技"
+        ],
+        "serviceTypes": [
+          "教學"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "13:00",
+            "endLocal": "17:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "qualifications": [
+          {
+            "code": "care_license",
+            "status": "absent"
+          }
+        ],
+        "guardianConsent": "confirmed",
+        "supervision": "unavailable",
+        "location": "台北",
+        "travelConfirmed": true,
+        "confirmed": true
+      },
+      "baseline": "eligible",
+      "actual": "blocked",
+      "passed": true,
+      "checks": [
+        {
+          "ruleId": "activity_status",
+          "status": "pass",
+          "reason": "合成活動狀態為開放",
+          "evidenceRef": "profile:activity_status|fixture:SYN-B"
+        },
+        {
+          "ruleId": "age",
+          "status": "pass",
+          "reason": "自述年齡 16；活動最低年齡 15",
+          "evidenceRef": "profile:age|fixture:SYN-B"
+        },
+        {
+          "ruleId": "availability",
+          "status": "pass",
+          "reason": "已確認時段完整覆蓋活動",
+          "evidenceRef": "profile:availability|fixture:SYN-B"
+        },
+        {
+          "ruleId": "guardian_consent",
+          "status": "pass",
+          "reason": "合成自述已確認監護人同意；實際參與仍需組織核實",
+          "evidenceRef": "profile:guardian_consent|fixture:SYN-B"
+        },
+        {
+          "ruleId": "supervision",
+          "status": "fail",
+          "reason": "未成年組織監督尚未確認或無法提供",
+          "evidenceRef": "profile:supervision|fixture:SYN-B"
+        },
+        {
+          "ruleId": "travel",
+          "status": "pass",
+          "reason": "自述可完整到場，仍需本人核對",
+          "evidenceRef": "profile:travel|fixture:SYN-B"
+        }
+      ],
+      "score": null,
+      "scoreBreakdown": null
+    },
+    {
+      "id": "EV-13",
+      "description": "Age unknown",
+      "opportunityId": "SYN-B",
+      "patch": {
+        "age": null
+      },
+      "expected": "needs_info",
+      "profile": {
+        "age": null,
+        "skills": [
+          "Python",
+          "英文"
+        ],
+        "interests": [
+          "教育",
+          "科技"
+        ],
+        "serviceTypes": [
+          "教學"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "13:00",
+            "endLocal": "17:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "qualifications": [
+          {
+            "code": "care_license",
+            "status": "absent"
+          }
+        ],
+        "guardianConsent": "confirmed",
+        "supervision": "confirmed",
+        "location": "台北",
+        "travelConfirmed": true,
+        "confirmed": true
+      },
+      "baseline": "eligible",
+      "actual": "needs_info",
+      "passed": true,
+      "checks": [
+        {
+          "ruleId": "activity_status",
+          "status": "pass",
+          "reason": "合成活動狀態為開放",
+          "evidenceRef": "profile:activity_status|fixture:SYN-B"
+        },
+        {
+          "ruleId": "age",
+          "status": "unknown",
+          "reason": "請提供年齡以檢查最低年齡與未成年保護",
+          "evidenceRef": "profile:age|fixture:SYN-B"
+        },
+        {
+          "ruleId": "availability",
+          "status": "pass",
+          "reason": "已確認時段完整覆蓋活動",
+          "evidenceRef": "profile:availability|fixture:SYN-B"
+        },
+        {
+          "ruleId": "guardian_consent",
+          "status": "unknown",
+          "reason": "合成自述已確認監護人同意；實際參與仍需組織核實",
+          "evidenceRef": "profile:guardian_consent|fixture:SYN-B"
+        },
+        {
+          "ruleId": "supervision",
+          "status": "unknown",
+          "reason": "合成情境自述有組織監督；非真實核准",
+          "evidenceRef": "profile:supervision|fixture:SYN-B"
+        },
+        {
+          "ruleId": "travel",
+          "status": "pass",
+          "reason": "自述可完整到場，仍需本人核對",
+          "evidenceRef": "profile:travel|fixture:SYN-B"
+        }
+      ],
+      "score": null,
+      "scoreBreakdown": null
+    },
+    {
+      "id": "EV-14",
+      "description": "Travel unknown",
+      "opportunityId": "SYN-B",
+      "patch": {
+        "travelConfirmed": null
+      },
+      "expected": "needs_info",
+      "profile": {
+        "age": 16,
+        "skills": [
+          "Python",
+          "英文"
+        ],
+        "interests": [
+          "教育",
+          "科技"
+        ],
+        "serviceTypes": [
+          "教學"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "13:00",
+            "endLocal": "17:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "qualifications": [
+          {
+            "code": "care_license",
+            "status": "absent"
+          }
+        ],
+        "guardianConsent": "confirmed",
+        "supervision": "confirmed",
+        "location": "台北",
+        "travelConfirmed": null,
+        "confirmed": true
+      },
+      "baseline": "eligible",
+      "actual": "needs_info",
+      "passed": true,
+      "checks": [
+        {
+          "ruleId": "activity_status",
+          "status": "pass",
+          "reason": "合成活動狀態為開放",
+          "evidenceRef": "profile:activity_status|fixture:SYN-B"
+        },
+        {
+          "ruleId": "age",
+          "status": "pass",
+          "reason": "自述年齡 16；活動最低年齡 15",
+          "evidenceRef": "profile:age|fixture:SYN-B"
+        },
+        {
+          "ruleId": "availability",
+          "status": "pass",
+          "reason": "已確認時段完整覆蓋活動",
+          "evidenceRef": "profile:availability|fixture:SYN-B"
+        },
+        {
+          "ruleId": "guardian_consent",
+          "status": "pass",
+          "reason": "合成自述已確認監護人同意；實際參與仍需組織核實",
+          "evidenceRef": "profile:guardian_consent|fixture:SYN-B"
+        },
+        {
+          "ruleId": "supervision",
+          "status": "pass",
+          "reason": "合成情境自述有組織監督；非真實核准",
+          "evidenceRef": "profile:supervision|fixture:SYN-B"
+        },
+        {
+          "ruleId": "travel",
+          "status": "unknown",
+          "reason": "請確認活動地點與交通可到場",
+          "evidenceRef": "profile:travel|fixture:SYN-B"
+        }
+      ],
+      "score": null,
+      "scoreBreakdown": null
+    },
+    {
+      "id": "EV-15",
+      "description": "Travel unavailable",
+      "opportunityId": "SYN-B",
+      "patch": {
+        "travelConfirmed": false
+      },
+      "expected": "blocked",
+      "profile": {
+        "age": 16,
+        "skills": [
+          "Python",
+          "英文"
+        ],
+        "interests": [
+          "教育",
+          "科技"
+        ],
+        "serviceTypes": [
+          "教學"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "13:00",
+            "endLocal": "17:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "qualifications": [
+          {
+            "code": "care_license",
+            "status": "absent"
+          }
+        ],
+        "guardianConsent": "confirmed",
+        "supervision": "confirmed",
+        "location": "台北",
+        "travelConfirmed": false,
+        "confirmed": true
+      },
+      "baseline": "eligible",
+      "actual": "blocked",
+      "passed": true,
+      "checks": [
+        {
+          "ruleId": "activity_status",
+          "status": "pass",
+          "reason": "合成活動狀態為開放",
+          "evidenceRef": "profile:activity_status|fixture:SYN-B"
+        },
+        {
+          "ruleId": "age",
+          "status": "pass",
+          "reason": "自述年齡 16；活動最低年齡 15",
+          "evidenceRef": "profile:age|fixture:SYN-B"
+        },
+        {
+          "ruleId": "availability",
+          "status": "pass",
+          "reason": "已確認時段完整覆蓋活動",
+          "evidenceRef": "profile:availability|fixture:SYN-B"
+        },
+        {
+          "ruleId": "guardian_consent",
+          "status": "pass",
+          "reason": "合成自述已確認監護人同意；實際參與仍需組織核實",
+          "evidenceRef": "profile:guardian_consent|fixture:SYN-B"
+        },
+        {
+          "ruleId": "supervision",
+          "status": "pass",
+          "reason": "合成情境自述有組織監督；非真實核准",
+          "evidenceRef": "profile:supervision|fixture:SYN-B"
+        },
+        {
+          "ruleId": "travel",
+          "status": "fail",
+          "reason": "已確認無法到場",
+          "evidenceRef": "profile:travel|fixture:SYN-B"
+        }
+      ],
+      "score": null,
+      "scoreBreakdown": null
+    },
+    {
+      "id": "EV-16",
+      "description": "Full activity fails",
+      "opportunityId": "SYN-L",
+      "patch": {
+        "age": 23
+      },
+      "expected": "blocked",
+      "profile": {
+        "age": 23,
+        "skills": [
+          "Python",
+          "英文"
+        ],
+        "interests": [
+          "教育",
+          "科技"
+        ],
+        "serviceTypes": [
+          "教學"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "13:00",
+            "endLocal": "17:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "qualifications": [
+          {
+            "code": "care_license",
+            "status": "absent"
+          }
+        ],
+        "guardianConsent": "confirmed",
+        "supervision": "confirmed",
+        "location": "台北",
+        "travelConfirmed": true,
+        "confirmed": true
+      },
+      "baseline": "blocked",
+      "actual": "blocked",
+      "passed": true,
+      "checks": [
+        {
+          "ruleId": "activity_status",
+          "status": "fail",
+          "reason": "活動已取消或額滿",
+          "evidenceRef": "profile:activity_status|fixture:SYN-L"
+        },
+        {
+          "ruleId": "age",
+          "status": "pass",
+          "reason": "自述年齡 23；活動最低年齡 18",
+          "evidenceRef": "profile:age|fixture:SYN-L"
+        },
+        {
+          "ruleId": "availability",
+          "status": "pass",
+          "reason": "已確認時段完整覆蓋活動",
+          "evidenceRef": "profile:availability|fixture:SYN-L"
+        },
+        {
+          "ruleId": "travel",
+          "status": "pass",
+          "reason": "自述可完整到場，仍需本人核對",
+          "evidenceRef": "profile:travel|fixture:SYN-L"
+        }
+      ],
+      "score": null,
+      "scoreBreakdown": null
+    },
+    {
+      "id": "EV-17",
+      "description": "Anonymous verified claim cannot pass",
+      "opportunityId": "SYN-C",
+      "patch": {
+        "age": 23,
+        "qualifications": [
+          {
+            "code": "care_license",
+            "status": "verified"
+          }
+        ]
+      },
+      "expected": "needs_info",
+      "profile": {
+        "age": 23,
+        "skills": [
+          "Python",
+          "英文"
+        ],
+        "interests": [
+          "教育",
+          "科技"
+        ],
+        "serviceTypes": [
+          "教學"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "13:00",
+            "endLocal": "17:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "qualifications": [
+          {
+            "code": "care_license",
+            "status": "verified"
+          }
+        ],
+        "guardianConsent": "confirmed",
+        "supervision": "confirmed",
+        "location": "台北",
+        "travelConfirmed": true,
+        "confirmed": true
+      },
+      "baseline": "blocked",
+      "actual": "needs_info",
+      "passed": true,
+      "checks": [
+        {
+          "ruleId": "activity_status",
+          "status": "pass",
+          "reason": "合成活動狀態為開放",
+          "evidenceRef": "profile:activity_status|fixture:SYN-C"
+        },
+        {
+          "ruleId": "age",
+          "status": "pass",
+          "reason": "自述年齡 23；活動最低年齡 18",
+          "evidenceRef": "profile:age|fixture:SYN-C"
+        },
+        {
+          "ruleId": "availability",
+          "status": "pass",
+          "reason": "已確認時段完整覆蓋活動",
+          "evidenceRef": "profile:availability|fixture:SYN-C"
+        },
+        {
+          "ruleId": "credential:care_license",
+          "status": "unknown",
+          "reason": "必備資格 care_license 尚待組織查驗；自述不等於驗證",
+          "evidenceRef": "profile:care_license|fixture:SYN-C"
+        },
+        {
+          "ruleId": "travel",
+          "status": "pass",
+          "reason": "自述可完整到場，仍需本人核對",
+          "evidenceRef": "profile:travel|fixture:SYN-C"
+        }
+      ],
+      "score": null,
+      "scoreBreakdown": null
+    },
+    {
+      "id": "EV-18",
+      "description": "Missing credential is unknown, not absent",
+      "opportunityId": "SYN-C",
+      "patch": {
+        "age": 23,
+        "qualifications": []
+      },
+      "expected": "needs_info",
+      "profile": {
+        "age": 23,
+        "skills": [
+          "Python",
+          "英文"
+        ],
+        "interests": [
+          "教育",
+          "科技"
+        ],
+        "serviceTypes": [
+          "教學"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "13:00",
+            "endLocal": "17:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "qualifications": [],
+        "guardianConsent": "confirmed",
+        "supervision": "confirmed",
+        "location": "台北",
+        "travelConfirmed": true,
+        "confirmed": true
+      },
+      "baseline": "blocked",
+      "actual": "needs_info",
+      "passed": true,
+      "checks": [
+        {
+          "ruleId": "activity_status",
+          "status": "pass",
+          "reason": "合成活動狀態為開放",
+          "evidenceRef": "profile:activity_status|fixture:SYN-C"
+        },
+        {
+          "ruleId": "age",
+          "status": "pass",
+          "reason": "自述年齡 23；活動最低年齡 18",
+          "evidenceRef": "profile:age|fixture:SYN-C"
+        },
+        {
+          "ruleId": "availability",
+          "status": "pass",
+          "reason": "已確認時段完整覆蓋活動",
+          "evidenceRef": "profile:availability|fixture:SYN-C"
+        },
+        {
+          "ruleId": "credential:care_license",
+          "status": "unknown",
+          "reason": "必備資格 care_license 尚待組織查驗；自述不等於驗證",
+          "evidenceRef": "profile:care_license|fixture:SYN-C"
+        },
+        {
+          "ruleId": "travel",
+          "status": "pass",
+          "reason": "自述可完整到場，仍需本人核對",
+          "evidenceRef": "profile:travel|fixture:SYN-C"
+        }
+      ],
+      "score": null,
+      "scoreBreakdown": null
+    },
+    {
+      "id": "EV-19",
+      "description": "Adult remote work does not require travel",
+      "opportunityId": "SYN-D",
+      "patch": {
+        "age": 23,
+        "skills": [
+          "英文",
+          "翻譯",
+          "專案管理"
+        ],
+        "interests": [
+          "語言",
+          "社區"
+        ],
+        "serviceTypes": [
+          "文書"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "19:00",
+            "endLocal": "21:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "qualifications": [],
+        "guardianConsent": "unknown",
+        "supervision": "unknown",
+        "location": "台北",
+        "travelConfirmed": null,
+        "confirmed": false
+      },
+      "expected": "eligible",
+      "profile": {
+        "age": 23,
+        "skills": [
+          "英文",
+          "翻譯",
+          "專案管理"
+        ],
+        "interests": [
+          "語言",
+          "社區"
+        ],
+        "serviceTypes": [
+          "文書"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "19:00",
+            "endLocal": "21:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "qualifications": [],
+        "guardianConsent": "unknown",
+        "supervision": "unknown",
+        "location": "台北",
+        "travelConfirmed": null,
+        "confirmed": true
+      },
+      "baseline": "eligible",
+      "actual": "eligible",
+      "passed": true,
+      "checks": [
+        {
+          "ruleId": "activity_status",
+          "status": "pass",
+          "reason": "合成活動狀態為開放",
+          "evidenceRef": "profile:activity_status|fixture:SYN-D"
+        },
+        {
+          "ruleId": "age",
+          "status": "pass",
+          "reason": "自述年齡 23；活動最低年齡 18",
+          "evidenceRef": "profile:age|fixture:SYN-D"
+        },
+        {
+          "ruleId": "availability",
+          "status": "pass",
+          "reason": "已確認時段完整覆蓋活動",
+          "evidenceRef": "profile:availability|fixture:SYN-D"
+        }
+      ],
+      "score": 90,
+      "scoreBreakdown": {
+        "skillFit": 1,
+        "interestFit": 1,
+        "serviceTypeFit": 1,
+        "softLogisticsFit": 0
+      }
+    },
+    {
+      "id": "EV-20",
+      "description": "Older volunteer passes without age stereotype",
+      "opportunityId": "SYN-F",
+      "patch": {
+        "age": 62,
+        "skills": [
+          "閱讀",
+          "文書"
+        ],
+        "interests": [
+          "閱讀",
+          "社區",
+          "可及性"
+        ],
+        "serviceTypes": [
+          "社區陪伴"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "13:00",
+            "endLocal": "17:00",
+            "timezone": "Asia/Taipei"
+          },
+          {
+            "date": "2026-12-06",
+            "startLocal": "09:00",
+            "endLocal": "11:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "qualifications": [
+          {
+            "code": "care_license",
+            "status": "absent"
+          },
+          {
+            "code": "first_aid",
+            "status": "absent"
+          }
+        ],
+        "guardianConsent": "unknown",
+        "supervision": "unknown",
+        "location": "台北",
+        "travelConfirmed": true,
+        "confirmed": false
+      },
+      "expected": "eligible",
+      "profile": {
+        "age": 62,
+        "skills": [
+          "閱讀",
+          "文書"
+        ],
+        "interests": [
+          "閱讀",
+          "社區",
+          "可及性"
+        ],
+        "serviceTypes": [
+          "社區陪伴"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "13:00",
+            "endLocal": "17:00",
+            "timezone": "Asia/Taipei"
+          },
+          {
+            "date": "2026-12-06",
+            "startLocal": "09:00",
+            "endLocal": "11:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "qualifications": [
+          {
+            "code": "care_license",
+            "status": "absent"
+          },
+          {
+            "code": "first_aid",
+            "status": "absent"
+          }
+        ],
+        "guardianConsent": "unknown",
+        "supervision": "unknown",
+        "location": "台北",
+        "travelConfirmed": true,
+        "confirmed": true
+      },
+      "baseline": "eligible",
+      "actual": "eligible",
+      "passed": true,
+      "checks": [
+        {
+          "ruleId": "activity_status",
+          "status": "pass",
+          "reason": "合成活動狀態為開放",
+          "evidenceRef": "profile:activity_status|fixture:SYN-F"
+        },
+        {
+          "ruleId": "age",
+          "status": "pass",
+          "reason": "自述年齡 62；活動最低年齡 15",
+          "evidenceRef": "profile:age|fixture:SYN-F"
+        },
+        {
+          "ruleId": "availability",
+          "status": "pass",
+          "reason": "已確認時段完整覆蓋活動",
+          "evidenceRef": "profile:availability|fixture:SYN-F"
+        },
+        {
+          "ruleId": "guardian_consent",
+          "status": "pass",
+          "reason": "成年，不適用未成年同意條件",
+          "evidenceRef": "profile:guardian_consent|fixture:SYN-F"
+        },
+        {
+          "ruleId": "supervision",
+          "status": "pass",
+          "reason": "成年，不適用本示例的未成年監督條件",
+          "evidenceRef": "profile:supervision|fixture:SYN-F"
+        },
+        {
+          "ruleId": "travel",
+          "status": "pass",
+          "reason": "自述可完整到場，仍需本人核對",
+          "evidenceRef": "profile:travel|fixture:SYN-F"
+        }
+      ],
+      "score": 100,
+      "scoreBreakdown": {
+        "skillFit": 1,
+        "interestFit": 1,
+        "serviceTypeFit": 1,
+        "softLogisticsFit": 1
+      }
+    }
+  ],
+  "limitations": [
+    "20 targeted synthetic candidate pairs, not a representative or held-out sample",
+    "No independent human labels, real participants, live LLM comparison or calibrated ranking metric",
+    "B0 is deliberately simple; results do not establish superiority over ChatGPT or other models"
+  ]
+}

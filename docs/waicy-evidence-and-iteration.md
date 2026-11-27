@@ -10,17 +10,17 @@
 | M1 12合成活動與三態規則 | implemented + unit verified；活動未人工校對 | web/data、web/lib/domain、web/tests/domain.test.ts |
 | M2 OpenAI顧問 | implemented + mock verified；live unavailable（無key） | web/lib/server/chat.ts、web/tests/api.test.ts |
 | M3 Bento UI／三persona／結果 | implemented；瀏覽器細項見下 | web/components |
-| M4 B0／V2規則對照 | 20個合成候選情境實跑；未人工獨立標註；無LLM | evidence/rule-evaluation-v1.json |
+| M4 B0／V2規則對照 | 20個合成候選情境實跑；未人工獨立標註；無LLM | evidence/rule-evaluation-v2.json |
 | M4 同模型B1／V1／V2／V3比較 | 尚未執行 | 不能用mock代替 |
 | M5 公開Demo／最終對話／PDF／簡報／送件 | 未完成 | URL均未設定 |
 
-實際版本：Node24.16.0、pnpm11.16.0、Next16.4.6、React19.3.0；fixture=synthetic-2026-11-27-v1、rule=rules-2026-11-27-v1、prompt=advisor-2026-11-27-v2、schema=profile-v1。Prompt以web/lib/server/chat.ts的實際instructions為準；尚無真實模型run需要登錄hash。
+實際版本：Node24.16.0、pnpm11.16.0、Next16.4.6、React19.3.0；fixture=synthetic-2026-11-27-v1、rule=rules-2026-11-27-v2、prompt=advisor-2026-11-27-v3、schema=profile-v1。Prompt以web/lib/server/chat.ts的實際instructions為準；尚無真實模型run需要登錄hash。
 
 ## 單元／API mock
 
-`cd web && pnpm test`：**51 / 51通過，2個test files**。原始可執行測試在web/tests；覆蓋完整／部分／跨日連續時段、年齡未知、資格未查驗、偽造verified、同源、24KB限制、缺key、格式錯誤、production關閉、限額、confirmed保護、意圖與規則引用、無候選、替代與準備不能取代證照。
+`cd web && pnpm test`：**66 / 66通過，2個test files**。原始可執行測試在web/tests；覆蓋完整／部分／跨日連續時段、年齡未知、資格未查驗、偽造verified、同源、24KB限制、缺key、格式錯誤、production關閉、限額、confirmed保護、意圖與規則引用、無候選、替代與準備不能取代證照。
 
-OpenAI以mock替代，不計為真實模型對話，不可把「51通過」寫成模型精度或人工驗收。
+OpenAI以mock替代，不計為真實模型對話，不可把「66通過」寫成模型精度或人工驗收。
 
 ## 合成B0／V2規則比較
 
@@ -62,3 +62,9 @@ OpenAI以mock替代，不計為真實模型對話，不可把「51通過」寫�
 - 下一步先配置自有OpenAI key，實測三persona與拒絕／缺漏／追問，跑同模型固定對照並人工核對，再取得部署授權、公開驗收與製作提交資料。Git推送不等於部署或正式送件。
 
 重跑瀏覽器檢查：先啟動web，再以Playwright CLI開啟本機頁面，將evidence/browser-check-source.js的函式傳給run-code。程式與通過項目均保留；其中延遲回覆明確為mock，並非模型原始紀錄。
+
+## 英文優先補充（2026-11-27）
+
+使用者指定英文為預設。metadata／html lang、顧問、角色prompt／檔案、活動、規則、替代與安全錯誤皆以英文為主，保留繁中切換。三種角色的英中資格、完整排序、分數與分項一致性已加入單元測試；語言不放寬必要條件。新增英文缺key／格式錯誤等測試後，現行共66項。歷史rule-evaluation-v1.json與browser-check-v1.json保留，英文更新的證據另記v2，不能覆寫成較早版本已有英文驗收。
+
+英文預設版本已通過production build、66項unit／API mock與30項瀏覽器檢查，原始清單見[evidence/browser-check-v2.json](evidence/browser-check-v2.json)，可重跑函式在browser-check-source-v2.js。檢查包含初始html lang=en、英文示範prompt／檔案、整個英文媒合主內容無未翻譯漢字、英文API錯誤與英中窄版流程；真實LLM仍未測試。

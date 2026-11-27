@@ -49,6 +49,8 @@ OpenAI實際擷取、意圖、活動／規則引用是模型工作；資格敘�
 
 ## 版本與儲存
 
-Fixture `synthetic-2026-11-27-v1`；rule `rules-2026-11-27-v1`；prompt `advisor-2026-11-27-v2`；schema `profile-v1`。12筆活動日期為2026-12-04至12-06，均未人工校對。
+Fixture `synthetic-2026-11-27-v1`；rule `rules-2026-11-27-v2`；prompt `advisor-2026-11-27-v3`；schema `profile-v1`。12筆活動日期為2026-12-04至12-06，均未人工校對。
 
 對話、檔案與媒合僅在分頁記憶體，reload清除。Export JSON含版本、時間、訊息來源及引用，`publicSharingApproved:false`，只下載不公開。使用者須人工脫敏，沒有自動去識別保證。禁止真實個資／未成年日程／證照影像進公開Git。
+
+語言：POST以Accept-Language判斷錯誤文（預設en，zh開頭為繁中）；有效chat請求的locale可覆蓋。英文畫面與AI說明使用相同活動／規則翻譯，原始使用者引用保留原語言。

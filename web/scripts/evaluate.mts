@@ -215,7 +215,7 @@ function metrics(method: "baseline" | "actual") {
   };
 }
 const result = {
-  runId: "rule-comparison-v1",
+  runId: "rule-comparison-v2",
   executedAt: new Date().toISOString(),
   kind: "synthetic_deterministic_comparison",
   humanReviewStatus: "unreviewed_developer_authored_expectations",
@@ -239,7 +239,7 @@ const result = {
   ],
 };
 const destination = fileURLToPath(
-  new URL("../../docs/evidence/rule-evaluation-v1.json", import.meta.url),
+  new URL("../../docs/evidence/rule-evaluation-v2.json", import.meta.url),
 );
 await mkdir(fileURLToPath(new URL("../../docs/evidence/", import.meta.url)), {
   recursive: true,

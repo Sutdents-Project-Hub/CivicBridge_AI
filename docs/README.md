@@ -47,4 +47,4 @@
 
 - [網站與簡報視覺規範](design-system.md)：使用者原始Bento prompt，這次未製作簡報。
 - [實測與未完成驗收](waicy-evidence-and-iteration.md)：單元、API mock、規則對照、瀏覽器與真實模型邊界。
-- [合成規則原始結果](evidence/rule-evaluation-v1.json)：20組事先固定案例，未獨立人工標註，無LLM呼叫。
+- [合成規則原始結果](evidence/rule-evaluation-v2.json)：20組事先固定案例，未獨立人工標註，無LLM呼叫。

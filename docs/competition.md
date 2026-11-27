@@ -40,4 +40,4 @@ An AI-powered volunteer advisor that combines natural-language understanding wit
 
 ## 首版實作狀態（2026-11-27）
 
-已具本機Web、三persona、12筆合成活動、三態規則、可解釋排序、OpenAI管線與中英文UI。51個unit/API mock及20個無LLM的合成候選對照可重現；這不是實際模型或真實志工研究證據。活動人工審核、key實測、同模型Baseline、最終10輪對話、公開網址、英文PDF／簡報與正式送件仍待完成。使用者已指定Bento風格並要求這次先不做簡報；原始prompt見design-system.md。
+已具本機Web、三persona、12筆合成活動、三態規則、可解釋排序、OpenAI管線與英文優先UI（保留繁中）。66個unit/API mock及20個無LLM的合成候選對照可重現；這不是實際模型或真實志工研究證據。活動人工審核、key實測、同模型Baseline、最終10輪對話、公開網址、英文PDF／簡報與正式送件仍待完成。使用者已指定Bento風格並要求這次先不做簡報；原始prompt見design-system.md。
