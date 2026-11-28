@@ -1,6 +1,6 @@
 # Prompt Engineering、Agent 指令邊界與版本管理
 
-> 現行實作：`web/lib/server/chat.ts` prompt `advisor-2026-11-27-v5`，profile schema `profile-v2`，profile evidence `evidence-2026-11-27-v3`。合成案例已有實際多輪模型對話，尚無真實志工或人工品質評估，也未部署。下方為政策，實際 prompt 以程式為準。
+> 現行實作：`web/lib/server/chat.ts` prompt `advisor-2026-11-27-v5`，profile schema `profile-v2`，profile evidence `evidence-2026-11-28-v4`。合成案例已有實際多輪模型對話，已部署至公開展示站，尚無真實志工或人工品質評估。下方為政策，實際 prompt 以程式為準。
 
 ## 1. 顧問的受限角色
 
@@ -58,3 +58,5 @@ CivicBridge 是「志工服務機會建議助手」。擅長理解使用者希�
 ## 6. 迭代證據
 
 目前有效版本標籤以 API 契約為準。`paired-v3-v4.json` 保留相同 gpt-4.1-mini 的 12 次呼叫，v4 是中途候選；`final-conversation.json` 保留 v5/gpt-5.4-mini low 的 12 輪合成對話。兩者均非人工品質研究，歷史原始結果不可重標或改寫成最終 v5 比較。正式報告不可引用空白示意表或把功能對話描述成使用者研究。
+
+2026-11-28 補做 [v2–v5 四版固定模型對照](evidence/prompt-comparison.en.md)。證據驗證 v4 識別明確撤回監護同意及年齡後接技能的陳述，保留最新回合引文與確認鎖定；憑證自述會提示先向組織確認查驗方式。

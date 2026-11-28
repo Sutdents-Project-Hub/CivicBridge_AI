@@ -38,6 +38,6 @@ An AI-powered volunteer advisor that combines natural-language understanding wit
 
 官方與授權來源請參見 sources-and-licenses.md。
 
-## 首版實作狀態（2026-11-27）
+## 目前狀態（2026-11-28）
 
-已具本機Web、三persona、12筆合成活動、三態規則、可解釋排序、OpenAI管線與英文優先UI（保留繁中）。90個unit/API mock/模型介接、20個無LLM候選對照、六題同模型V3/V4配對、三角色真實對話與最終12輪紀錄已保存；合成測試不是人類志工研究。已依 Bento 風格製作[英文 PDF](submission/LLM_High_CivicBridgeAI.pdf)（公開版 27 頁；含成員資料的送件版 28 頁，只在本機），含公開站操作流程與同模型對照實驗。活動人工審核、公開網站 AI 對話驗收、聯絡人、指導者等表單資料與正式送件仍待完成。
+已部署英文優先的志工顧問（保留繁中），可操作 12 個合成活動與三種角色。四版 prompt 共完成 80 次真實模型呼叫，匿名公開站驗收涵蓋桌面、手機模擬與限流。英文 PDF 公開版 29 頁，含成員資料的桌面草稿 30 頁。參賽者本人對話、Drive 與表單尚待隊伍完成。[簡報作者交接](waicy-presentation-handoff.md) · [公開 PDF](submission/LLM_High_CivicBridgeAI.pdf)。

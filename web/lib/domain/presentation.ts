@@ -86,6 +86,15 @@ const words: Record<string, string> = {
 };
 export const activityWords = (values: string[], locale: Locale) =>
   values.map((v) => (locale === "en" ? (words[v] ?? v) : v));
+
+const credentialLabels: Record<string, Record<Locale, string>> = {
+  care_license: { en: "Care licence", zh: "照護執照" },
+  first_aid: { en: "First-aid credential", zh: "急救資格" },
+};
+
+export const credentialLabel = (code: string, locale: Locale) =>
+  credentialLabels[code]?.[locale] ?? code.replaceAll("_", " ");
+
 export function activityCopy(o: Opportunity, locale: Locale): Opportunity {
   if (locale === "zh") return o;
   return {
@@ -97,10 +106,19 @@ export function activityCopy(o: Opportunity, locale: Locale): Opportunity {
   };
 }
 export function checkCopy(c: ConstraintCheck, locale: Locale): string {
+  if (c.ruleId.startsWith("credential:")) {
+    const code = c.ruleId.slice("credential:".length);
+    const label = credentialLabel(code, locale);
+    if (locale === "zh") return c.reason.replace(code, label);
+    const reasons = {
+      fail: "you reported that you do not hold this required credential",
+      unknown: "the organizer still needs to verify this credential",
+      pass: "independent trusted verification is present",
+    };
+    return `${label}: ${reasons[c.status]}.`;
+  }
   if (locale === "zh") return c.reason;
   const state = c.status;
-  if (c.ruleId.startsWith("credential:"))
-    return `${c.ruleId.split(":")[1]}: ${state === "fail" ? "you explicitly reported not holding this required credential" : state === "unknown" ? "organizer verification is missing; a self-report is not verification" : "independent trusted verification is present"}.`;
   const reasons: Record<string, Record<ConstraintCheck["status"], string>> = {
     activity_status: {
       pass: "The synthetic activity is open.",

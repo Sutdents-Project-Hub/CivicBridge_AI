@@ -1,6 +1,6 @@
 # WAICY 2026｜評分對照與正式交件規格
 
-> 資料核對日 2026-11-27。競賽規則可能變更，提交前以官方頁面、表單和主辦通知為準。這份文件區分「官方項目」和「本團隊建議」。
+> 資料核對日 2026-11-28。競賽規則可能變更，提交前以官方頁面、表單和主辦通知為準。這份文件區分「官方項目」和「本團隊建議」。
 
 ## 1. 類別與期限
 
@@ -26,7 +26,7 @@
 
 官方評分規準：https://www.waicy.org/rubrics/ 。前兩項各 25 分是官方配分；其他對應欄為團隊規劃，不是評審保證給分。
 
-## 3. 官方 Guidebook 核對（2026-11-27）
+## 3. 官方 Guidebook 核對（2026-11-28）
 
 來源：[WAICY 2026 Guidebook](https://waicy-cdn.wholeren.cn/wp-content/uploads/2026/10/WAICY-2026-Guidebook-2.pdf)（2026-10-07 版），LLM & AI Agent Track 章節。
 
@@ -36,21 +36,21 @@
 - 截止 2026-11-29 17:00 ET（台灣 11/30 06:00）。入選隊伍：3 分鐘簡報、3 分鐘 Demo、4 分鐘問答；競賽語言英文。
 - 表單（[submission](https://www.waicy.org/2026-submission/)）：國家、賽道、作品名、參加方式、200 英文字內簡介、聯絡電話與 Email、成員姓名與年級（Email 選填）、指導者（選填）、組別、Drive 連結。
 
-**對話紀錄風險：** 簡報目前連到的 10 輪[操作紀錄](evidence/walkthrough/transcript.en.md)由瀏覽器程式在公開站執行。Guidebook 要求的是參賽者與最終版助理的對話；請參賽者本人在公開網站完成至少 10 輪，依 [walkthrough 說明](evidence/walkthrough/README.md)轉換後重建簡報（第 13 頁與連結自動更新）。
+**仍待參賽者本人對話。** 現有 10 輪[自動化操作](evidence/walkthrough/transcript.en.md)已在 PDF 標示為測試。Guidebook 要求與最終版至少 10 則交換訊息，團隊可完成 10 輪以保留較完整的流程。依 [交接說明](evidence/walkthrough/README.md)匯出並分享去識別化逐字稿，再重建桌面送件版。
 
 ## 3.1 早期整理（依上傳研究指南）
 
 - 第 4 賽道正式提交：**一份英文 PDF**；包含 AI 服務說明、至少三種使用者輪廓與個人化、開發動機、可操作 AI 助理連結、最終版真實 Chat History 連結、Prompt 及實驗迭代、限制／倫理、未來發展、結論與參考資料。
 - 研究指南整理的 Chat History：至少 10 則交換訊息；為避免定義歧義，團隊目標至少 10 輪完整問答，約 20 則訊息，並確保真的是最終模型產生。
 - 表單 Project Description 上限 200 英文字；學生英文姓名／年級／Email、指導者資訊、聯絡電話和 Email 等依表單實際欄位填寫。
-- 官方表單要求一個可公開瀏覽的 Google Drive 資料夾連結。檔案命名建議：`LLM_High_CivicBridge_AI/LLM_High_CivicBridge_AI.pdf`，以當次官方說明為最終準則。
+- 官方表單要求一個可公開瀏覽的 Google Drive 資料夾連結。檔案命名建議：`LLM_High_CivicBridgeAI/LLM_High_CivicBridgeAI.pdf`，以當次官方說明為最終準則。
 - 原指南指出 Demo 影片／第二份 PDF／GitHub 程式碼不是此賽道正式必交，不應為不必要的附加交件耽誤主要 PDF。
 - 如果是經地方正式 organizer 報名的團隊，依官網表單說明向 organizer 核對是否免自行提交。
 - 官方年齡頁面寫 6–18 歲；若資格有爭議（例如學生滿 18），應詢問主辦，不自行下判斷。
 
 ## 4. 英文 PDF 現況與早期大綱
 
-現行公開版為 [27 頁 PDF](submission/LLM_High_CivicBridgeAI.pdf)，送件版多一頁團隊與分工、共 28 頁（官方未限制頁數）。下表是製作前的規劃大綱。
+現行公開版為 [29 頁 PDF](submission/LLM_High_CivicBridgeAI.pdf)，桌面草稿多一頁團隊與分工、共 30 頁（官方未限制頁數）。下表是製作前的規劃大綱。
 
 ### 早期大綱
 

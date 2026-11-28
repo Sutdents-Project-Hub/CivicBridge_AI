@@ -52,13 +52,16 @@ const evidence = (file) => join(root, "docs/evidence", file);
 const paired = readJson(evidence("live/paired-v3-v4.json"));
 const baseline = readJson(evidence("model-baseline.json"));
 const ruleRun = readJson(evidence("rule-evaluation-v3.json"));
-// A conversation exported by the team (see session.mjs) replaces the recorded walkthrough session.
-const sessionFile = ["team-session/session.json", "walkthrough/session.json"].map(evidence).find(existsSync);
-const session = readJson(sessionFile);
+const walkthroughSession = readJson(evidence("walkthrough/session.json"));
+const participantSession = readJson(evidence("team-session/session.json"));
+const desktopSession = participantSession.kind === "team" && participantSession.link?.startsWith("https://")
+  ? participantSession
+  : walkthroughSession;
 const walkthrough = readJson(evidence("walkthrough/raw.json"));
+const promptComparison = readJson(evidence("live/prompt-comparison-v2-v5.json"));
 
-function render(team) {
-  const pages = slides({ team, shot, photo, qr, catalogue, paired, session, baseline, ruleRun, walkthrough, prompt });
+function render(team, session) {
+  const pages = slides({ team, shot, photo, qr, catalogue, paired, session, baseline, ruleRun, walkthrough, prompt, promptComparison });
   const body = pages
     .map((s, i) => `<section class="slide" id="${s.id}" aria-label="Slide ${i + 1}">${s.html.join("\n")}</section>`)
     .join("\n");
@@ -151,9 +154,9 @@ const buildDir = join(here, "output");
 mkdirSync(buildDir, { recursive: true });
 let failed = false;
 
-async function build(team, target, name) {
+async function build(team, session, target, name) {
   const html = join(buildDir, `${name}.html`);
-  writeFileSync(html, render(team));
+  writeFileSync(html, render(team, session));
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   await page.goto(pathToFileURL(html).href, { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
@@ -174,8 +177,8 @@ async function build(team, target, name) {
   if (issues.length) failed = true;
 }
 
-await build(publicTeam, join(root, "docs/submission", PDF_NAME), "deck");
+await build(publicTeam, walkthroughSession, join(root, "docs/submission", PDF_NAME), "deck");
 if (args.includes("--desktop"))
-  await build({ ...publicTeam, ...localTeam }, join(homedir(), "Desktop", PDF_NAME), "deck-desktop");
+  await build({ ...publicTeam, ...localTeam }, desktopSession, join(homedir(), "Desktop", PDF_NAME), "deck-desktop");
 await browser.close();
 process.exitCode = failed ? 1 : 0;

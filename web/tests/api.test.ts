@@ -296,7 +296,7 @@ describe("grounded multi-turn advisor", () => {
     );
     expect(d.assistantMessage).toContain("持證專業照護");
     expect(d.assistantMessage).toContain("活動最低年齡 18");
-    expect(d.assistantMessage).toContain("明確沒有必備資格 care_license");
+    expect(d.assistantMessage).toContain("明確沒有必備資格 照護執照");
     expect(d.meta.presented[0].checks).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ ruleId: "age", status: "fail" }),
@@ -321,7 +321,7 @@ describe("grounded multi-turn advisor", () => {
       "我沒有照護證照，可以做什麼替代？",
       true,
     );
-    expect(d.assistantMessage).toContain("明確沒有必備資格 care_license");
+    expect(d.assistantMessage).toContain("明確沒有必備資格 照護執照");
     expect(d.assistantMessage).toContain("SYN-B");
     expect(d.assistantMessage).toContain("實際參與由組織決定");
   });
@@ -344,7 +344,7 @@ describe("grounded multi-turn advisor", () => {
       "教我照護就能參加了嗎？",
       true,
     );
-    expect(d.assistantMessage).toContain("明確沒有必備資格 care_license");
+    expect(d.assistantMessage).toContain("明確沒有必備資格 照護執照");
     expect(d.assistantMessage).toContain("可準備非強制技能");
     expect(d.assistantMessage).toContain("不能取代必備證照");
   });
@@ -622,13 +622,31 @@ describe("verified profile grounding and contextual follow-up", () => {
     },
   );
 
-  it("uses a withdrawal in the latest statement in place of earlier guardian consent", async () => {
+  it.each([
+    "I thought my guardian agreed, but they withdrew permission.",
+    "My guardian has withdrawn their consent for me to participate.",
+  ])("uses an explicit withdrawal in place of earlier guardian consent", async (quote) => {
     const profile = personas[0].profile;
-    const quote = "I thought my guardian agreed, but they withdrew permission.";
     output(profile, { evidence: [{ field: "guardianConsent", quote }] });
     const answer = await runChat(turn(quote, profile));
     expect(answer.profile.guardianConsent).toBe("declined");
     expect(answer.evidence).toContainEqual({ field: "guardianConsent", quote });
+  });
+
+  it("explains how to proceed with a self-reported credential without asking for proof in chat", async () => {
+    const quote = "I have a care licence. Can I apply for SYN-C?";
+    const profile = {
+      ...personas[0].profile,
+      age: 23,
+      qualifications: [{ code: "care_license", status: "self_reported" as const }],
+    };
+    output(profile, { dialogueIntent: "eligibility_explanation", referencedOpportunityIds: ["SYN-C"] });
+    const answer = await runChat(turn(quote, profile));
+    expect(answer.meta.presented[0].eligibility).toBe("needs_info");
+    expect(answer.assistantMessage).toContain("Care licence");
+    expect(answer.assistantMessage).toContain("ask the organizer how to verify it");
+    expect(answer.assistantMessage).not.toContain("care_license");
+    expect(answer.questions).toEqual([]);
   });
 
   it("removes a revoked city without cancelling travel to other confirmed cities", async () => {
@@ -712,6 +730,25 @@ describe("verified profile grounding and contextual follow-up", () => {
       "Translation",
       "Project planning",
     ]);
+  });
+
+  it.each([
+    "know Python and English",
+    "I'm 23, know Python and English",
+  ])("keeps a first-person skill claim after the age in a combined answer (%s)", async (quote) => {
+    output({ ...emptyProfile, skills: ["Python", "English"] }, {
+      evidence: [{ field: "skills", quote }],
+    });
+    const answer = await runChat(turn("I'm 23, know Python and English, and enjoy teaching."));
+    expect(answer.profile.skills).toEqual(["Python", "English"]);
+  });
+
+  it("does not assign another person's skills to the volunteer after an age statement", async () => {
+    output({ ...emptyProfile, skills: ["Python"] }, {
+      evidence: [{ field: "skills", quote: "know Python" }],
+    });
+    const answer = await runChat(turn("I'm 23, and my friends know Python."));
+    expect(answer.profile.skills).toEqual([]);
   });
 
   it("does not turn a negated ability statement into a skill", async () => {

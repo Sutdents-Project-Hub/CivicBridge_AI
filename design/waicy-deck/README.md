@@ -1,6 +1,6 @@
 # WAICY 2026 LLM & AI Agent 英文簡報（正式 PDF 原始檔）
 
-成品有兩份：[公開版](../../docs/submission/LLM_High_CivicBridgeAI.pdf) 27 頁；`--desktop` 匯出的**送件版** 28 頁（多封面成員與團隊分工頁）。16:9、英文、可點擊連結。版面依 [設計系統](../../docs/design-system.md) 的 Bento 原始 prompt。
+成品有兩份：[公開版](../../docs/submission/LLM_High_CivicBridgeAI.pdf) 29 頁；`--desktop` 匯出的**送件草稿** 30 頁（多封面成員與團隊分工頁）。16:9、英文、可點擊連結。版面依 [設計系統](../../docs/design-system.md) 的 Bento 原始 prompt。
 
 ## 重新產生
 
@@ -24,7 +24,7 @@ node design/waicy-deck/build.mjs --shots <目錄>   # 逐頁 PNG 供人工檢視
 
 ## 內容用語
 
-依 2026-11-27 使用者指示，PDF 不放 AI 代理操作或 AI 協作說明（由使用者另寫文件）。不得把自動化紀錄寫成學生或志工本人所做；資料範圍（示範活動目錄、未經試行）保留在限制與結果頁。
+依 2026-11-27 使用者指示，AI 協作另由隊伍說明。套用真實參賽者紀錄前，PDF 第 16 頁標示「Participant chat pending」，既有對話連結明示為瀏覽器測試。套用流程見[對話交接](../../docs/evidence/walkthrough/README.md)。
 
 ## 學生與團隊資料
 
@@ -51,13 +51,13 @@ node design/waicy-deck/build.mjs --shots <目錄>   # 逐頁 PNG 供人工檢視
 
 ## 頁面與證據對照
 
-第 1–26 頁兩版相同；第 27 頁團隊頁只在送件版，公開版的 References 是第 27 頁。
+桌面草稿第 29 頁為團隊與分工，References 在第 30 頁。公開版 References 在第 29 頁。
 
 | 頁 | 段落 | 主要來源 |
 |---:|---|---|
 | 1 | 封面、成員（送件版）與連結 | README、部署文件、team.local.json |
 | 2 | 一頁總覽、QR、跳頁 | 其他頁面摘要；數字同第 21 頁 |
-| 3 | Motivation | Do Good Institute 2023、NCVO 2023、U.S. Census／AmeriCorps 2024、Statistics Canada 2025 |
+| 3 | Motivation | 台灣衛福部 2026、Do Good Institute 2023、NCVO 2023 |
 | 4 | Problem statement | project-overview.md、TravelPlanner 2024、OWASP 2025、UNICEF 2025 |
 | 5 | Specific AI service | web/lib、walkthrough 第 1 輪 |
 | 6 | 活動目錄與七種硬性檢查 | web/data/opportunities.ts（建置時讀取）、web/lib/domain/matching.ts |
@@ -65,22 +65,22 @@ node design/waicy-deck/build.mjs --shots <目錄>   # 逐頁 PNG 供人工檢視
 | 9 | Users 與追問原文 | requirements.md、persona-conversations.json、user-testing-final.json |
 | 10 | Personalisation | persona-conversations.json；高中生以 rules v3 重算（eligible 2、needs_info 1、blocked 9）；截圖 14 |
 | 11–15 | 使用者操作五步 | walkthrough/ 的公開站截圖與紀錄 |
-| 16 | Chat history／chatbot | walkthrough/session.json，或隊伍匯出的 team-session/ |
-| 17 | 迭代流程與數量 | waicy-evidence-and-iteration.md、browser-check-v1／v3.json、model-baseline.json |
+| 16 | Chat history／chatbot | walkthrough/session.json，或桌面版已分享的參賽者逐字稿 |
+| 17 | 迭代流程與數量 | iteration-summary.en.md、browser-check-v1／v3.json、model-baseline.json |
 | 18 | Prompt 修訂 | live/prompt-advisor-v2.txt 至 v5.txt（字數以空白分詞）、profile-evidence.ts |
 | 19 | v3／v4 原文與六題摘要 | live/paired-v3-v4.json（建置時讀檔）、paired-comparison.en.md |
-| 20 | 錯誤分析 | user-testing-initial／final、inspector-review.md |
-| 21–22 | 對照實驗 | model-baseline.json、rule-evaluation-v3.json（建置時讀檔） |
-| 23–26 | 原創性、限制、未來、結論 | decisions／research-ethics／security 文件、web/lib/domain/schema.ts（無姓名與性別欄位）；未來事項皆為規劃 |
-| 27 | 團隊與分工（送件版） | team.local.json |
-| 28 | References | sources-and-licenses.md |
+| 20 | 四版固定模型 prompt 對照 | prompt-comparison.en.md、live/prompt-comparison-v2-v5.json |
+| 21 | 錯誤分析 | user-testing-initial／final、inspector-review.md |
+| 22–23 | 對照實驗 | model-baseline.json、rule-evaluation-v3.json（建置時讀檔） |
+| 24–28 | 原創性、既有服務對照、限制、未來、結論 | decisions／research-ethics／security 文件、web/lib/domain/schema.ts（無姓名與性別欄位）；未來事項皆為規劃 |
+| 29 | 團隊與分工（送件版） | team.local.json |
+| 30 | References（公開版 29） | sources-and-licenses.md |
 
 模型只回傳資料（資料草稿、要追問的欄位、意圖、活動與規則 ID）；使用者看到的回覆全部由伺服器以固定文字組成（chat.ts）。改寫頁面時不可寫成模型自行撰寫問題或回覆。
 
 ## 引用數字時的限制
 
-- 國外調查描述美國、英國（大不列顛）與加拿大，不代表台灣需求，也不是本產品成效。
-- 美國 2019 年 30.0% 是由 Census 原文「2023 年 28.3% 仍低於疫情前 1.7 個百分點」推算。
+- 國外調查描述美國、大不列顛。台灣衛福部是行政參與統計。產品成效需另行驗證。
 - 技能缺口 18%→35.4% 的 2019 調查對象不限於 CEO；29%（2003）同樣不是只訪 CEO。
 - TravelPlanner 是旅行規劃 benchmark，只用來說明設計動機。
 - 6/20 對 20/20 與同模型對照的預期答案皆在開發階段設定，沒有獨立標註或保留集；附規則版 prompt 由規則引擎改寫。

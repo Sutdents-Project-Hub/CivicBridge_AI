@@ -2,7 +2,7 @@ import "server-only";
 import { z } from "zod";
 import { FIXTURE_VERSION, opportunities } from "../../data/opportunities";
 import { canonical, matchOpportunities, RULE_VERSION } from "../domain/matching";
-import { activityCopy, activityWords, checkCopy } from "../domain/presentation";
+import { activityCopy, activityWords, checkCopy, credentialLabel } from "../domain/presentation";
 import { chatRequestSchema, profileOutputSchema, profileSchema, publicProfile } from "../domain/schema";
 import type { MatchCandidate, VolunteerProfile } from "../domain/types";
 import { SafeError } from "./http";
@@ -13,7 +13,7 @@ export { modelName } from "./model";
 export const PROMPT_VERSION = "advisor-2026-11-27-v5";
 export const SCHEMA_VERSION = "profile-v2";
 const fieldSchema = z.enum(profileFields);
-const extractionSchema = z.object({
+export const extractionSchema = z.object({
   profile: profileOutputSchema,
   evidence: z.array(z.object({ field: fieldSchema, quote: z.string().min(1).max(400) }).strict()).max(30),
   questionFields: z.array(fieldSchema).max(2),
@@ -40,15 +40,8 @@ const followUps = {
   supervision: { en: "Has the organizer confirmed adult supervision?", zh: "組織已確認有成人監督嗎？" },
 } satisfies Partial<Record<ProfileField, Record<Locale, string>>>;
 
-export async function runChat(input: ChatInput) {
-  const locale = input.locale ?? "en";
-  const en = locale === "en";
-  if (!process.env.OPENAI_API_KEY?.trim())
-    throw new SafeError(503, "ai_not_configured", en
-      ? "OpenAI is not configured. You can explore synthetic personas and rule-based matching."
-      : "尚未設定 OpenAI API 金鑰；可先使用合成角色與規則媒合。");
-  const current = publicProfile(input.profile);
-  const ruleContext = matchOpportunities(current, opportunities).map((match) => {
+export function buildRuleContext(profile: VolunteerProfile, locale: Locale) {
+  return matchOpportunities(profile, opportunities).map((match) => {
     const activity = activityCopy(match.opportunity, locale);
     return {
       id: match.opportunityId,
@@ -67,6 +60,17 @@ export async function runChat(input: ChatInput) {
       })),
     };
   });
+}
+
+export async function runChat(input: ChatInput) {
+  const locale = input.locale ?? "en";
+  const en = locale === "en";
+  if (!process.env.OPENAI_API_KEY?.trim())
+    throw new SafeError(503, "ai_not_configured", en
+      ? "OpenAI is not configured. You can explore synthetic personas and rule-based matching."
+      : "尚未設定 OpenAI API 金鑰；可先使用合成角色與規則媒合。");
+  const current = publicProfile(input.profile);
+  const ruleContext = buildRuleContext(current, locale);
   const failure = new SafeError(502, "model_unavailable", en
     ? "AI is temporarily unavailable or returned an invalid format. Your existing profile has not changed; please try again."
     : "AI 暫時無法回覆或輸出格式無效；你的既有資料未被變更，請稍後重試。");
@@ -146,7 +150,8 @@ function questionForCheck(ruleId: string, profile: VolunteerProfile, target: Mat
   if (ruleId.startsWith("credential:")) {
     const code = ruleId.slice("credential:".length);
     const selfReported = profile.qualifications.some((item) => item.code === code && item.status === "self_reported");
-    return selfReported ? undefined : en ? `Do you hold the required ${code} credential? The organizer would need to verify it.` : `你持有必備的 ${code} 資格嗎？仍須由組織查驗。`;
+    const label = credentialLabel(code, locale);
+    return selfReported ? undefined : en ? `Do you hold this required credential: ${label}? The organizer will need to verify it.` : `你持有必備的「${label}」嗎？仍須由組織查驗。`;
   }
 }
 
@@ -174,8 +179,15 @@ function explain(match: MatchCandidate, profile: VolunteerProfile, locale: Local
     : en ? "needs more information" : "待補資料";
   const checks = match.checks.filter((check) => check.status !== "pass").sort((a, b) =>
     Number(b.status === "fail") - Number(a.status === "fail") ||
-    Number(references.includes(b.ruleId)) - Number(references.includes(a.ruleId)));
-  return `${summary} — ${state}.\n${checks.slice(0, 2).map((check) => checkCopy(check, locale)).join(" ")}`;
+    Number(references.includes(b.ruleId)) - Number(references.includes(a.ruleId))).slice(0, 2);
+  const reasons = checks.map((check) => checkCopy(check, locale));
+  const reported = checks.some(({ status, ruleId }) => status === "unknown" &&
+    ruleId.startsWith("credential:") && profile.qualifications.some(({ code, status }) =>
+      ruleId === `credential:${code}` && status === "self_reported"));
+  if (reported) reasons.push(en
+    ? "For a real opportunity, ask the organizer how to verify it before you apply. Keep the document and credential number out of this chat."
+    : "若是實際招募，請在申請前向主辦單位確認查驗方式。請勿在這段對話上傳證件或填寫證號。");
+  return `${summary} — ${state}.\n${reasons.join(" ")}`;
 }
 
 const exercises: Record<string, Record<Locale, string>> = {

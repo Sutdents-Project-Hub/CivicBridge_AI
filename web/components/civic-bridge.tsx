@@ -27,6 +27,7 @@ import { copy, type Locale } from "./copy";
 import {
   activityCopy,
   activityWords,
+  credentialLabel,
   checkCopy,
   profileCopy,
   personaPrompt,
@@ -46,6 +47,7 @@ type Status = {
   publicAiEnabled?: boolean;
   model: string | null;
   promptVersion?: string;
+  profileEvidenceVersion?: string;
   ruleVersion?: string;
   fixtureVersion?: string;
 };
@@ -1053,7 +1055,7 @@ export default function CivicBridge() {
                                 ? profile.qualifications
                                     .map(
                                       (q) =>
-                                        `${q.code.replaceAll("_", " ")}: ${q.status === "absent" ? t.absent : q.status === "unknown" ? t.unknown : t.selfReported}`,
+                                        `${credentialLabel(q.code, locale)}: ${q.status === "absent" ? t.absent : q.status === "unknown" ? t.unknown : t.selfReported}`,
                                     )
                                     .join("; ")
                                 : t.unknown}
@@ -1304,7 +1306,7 @@ export default function CivicBridge() {
               </div>
               <div>
                 <dt>{t.credentials}</dt>
-                <dd>{detail.requiredCredentials.join(", ") || t.none}</dd>
+                <dd>{detail.requiredCredentials.map((code) => credentialLabel(code, locale)).join(", ") || t.none}</dd>
               </div>
               <div>
                 <dt>{t.guardian}</dt>

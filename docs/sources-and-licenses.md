@@ -76,3 +76,9 @@ AmeriCorps 與 UNV／ILO 原站拒絕自動讀取，因此簡報不引用其頁�
 - NCVO / Rei Kanemura, *Time Well Spent 2023*, 7. Barriers and enablers to volunteering (2023-06-27). [原始調查](https://www.ncvo.org.uk/news-and-insights/news-index/time-well-spent-2023/volunteering-barriers-enablers/)，2026-11-27查閱。用於時間、彈性與技能／興趣障礙的背景；英國樣本不是台灣需求驗證，沒有主張產品已改善這些障礙。
 - OpenAI, [GPT-5.4 mini](https://developers.openai.com/api/docs/models/gpt-5.4-mini)，2026-11-27查閱。核對Responses、Structured Outputs及low effort支援；帳戶實測metadata記錄實際snapshot，沒有把文件價格當成已查帳單。
 - 原創橋梁 SVG：本專案AI協助設計（web/app/icon.svg與BridgeMark），沒有第三方圖片素材。PNG畫面全部取自合成情境的本機瀏覽器；詳見截圖索引。
+
+## 2026-11-28 台灣背景與既有服務
+
+- 衛生福利部 2026-11-25 公告，2025 年底 1,164,629 名志工、約 2 萬團隊與 1 億 1,027 萬小時。屬行政參與統計。[官方原文](https://www.mohw.gov.tw/cp-7405-88608-1.html)。
+- 新北市志願服務整合資訊平臺提供服務／地區／招募類型查詢、服務時段、報名入口；教學亦說明依專長與服務偏好媒合。比較僅涵蓋公開功能，活動目錄仍用合成資料。[招募頁](https://vtc.ntpc.gov.tw/Volunteer) · [官方教學](https://vtc.ntpc.gov.tw/ResourceSupply/SupplyTeach)。
+- 官方交件規則採 [2026 年 10 月版 Guidebook](https://waicy-cdn.wholeren.cn/wp-content/uploads/2026/10/WAICY-2026-Guidebook-2.pdf)。

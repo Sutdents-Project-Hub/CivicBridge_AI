@@ -26,7 +26,7 @@ MatchCandidate：opportunity、opportunityId、eligibility、checks、score?、s
 
 | 路由 | 輸入 | 輸出 |
 |---|---|---|
-| GET /api/status | 無 | aiConfigured、model、reasoningEffort、promptVersion、ruleVersion、fixtureVersion、publicAiEnabled |
+| GET /api/status | 無 | aiConfigured、model、reasoningEffort、promptVersion、profileEvidenceVersion、ruleVersion、fixtureVersion、publicAiEnabled |
 | GET /api/opportunities | 無 | opportunities、fixtureVersion |
 | POST /api/matches | `{profile}`，confirmed=true | `{matches,fixtureVersion,ruleVersion}` |
 | POST /api/chat | `{messages:[{role:'user'\|'assistant',content}],profile,locale?:'zh'\|'en'}` | `{assistantMessage,profile,questions,evidence:[{field,quote}],meta:{model,configuredModel,responseId,reasoningEffort,usage,promptHash,attempts,fallbackUsed,promptVersion,schemaVersion,profileEvidenceVersion,ruleVersion,fixtureVersion,...}}` |

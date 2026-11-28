@@ -1,0 +1,367 @@
+{
+  "kind": "anonymous_production_browser_qa",
+  "site": "https://civicbridge-volunteer.vercel.app",
+  "date": "2026-11-28T01:10:13.350Z",
+  "targetRevision": "expected f87bb7a; Vercel management API returned 403, so SHA not independently verified",
+  "status": {
+    "aiConfigured": true,
+    "model": "gpt-5.4-mini",
+    "reasoningEffort": "low",
+    "promptVersion": "advisor-2026-11-27-v5",
+    "ruleVersion": "rules-2026-11-27-v3",
+    "fixtureVersion": "synthetic-2026-11-27-v1",
+    "publicAiEnabled": true
+  },
+  "layouts": [
+    {
+      "name": "desktop-1440",
+      "viewport": {
+        "width": 1440,
+        "docWidth": 1440,
+        "bodyWidth": 1440
+      },
+      "selectedScreenshots": []
+    },
+    {
+      "name": "mobile-390-zh-explicit-toggle",
+      "viewport": {
+        "width": 390,
+        "emulated": true,
+        "docWidth": 390,
+        "bodyWidth": 390
+      },
+      "screenshot": "mobile-390-zh.png"
+    },
+    {
+      "name": "mobile-320-zh-explicit-toggle",
+      "viewport": {
+        "width": 320,
+        "emulated": true,
+        "docWidth": 320,
+        "bodyWidth": 320
+      },
+      "screenshot": "mobile-320-zh.png"
+    }
+  ],
+  "productiveCalls": [
+    {
+      "layout": "desktop-1440",
+      "locale": "en-US",
+      "input": "I'm 23, know Python and English, enjoy helping children learn, and can volunteer on December 5, 2026 from 13:00 to 17:00 Taipei time.",
+      "status": 200,
+      "latencyMs": 5671,
+      "output": "I updated your draft. Review the information before confirming.\nCan you travel to Taipei for this activity?",
+      "profile": {
+        "age": 23,
+        "skills": [],
+        "interests": [
+          "helping children learn"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "13:00",
+            "endLocal": "17:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "confirmed": false
+      },
+      "meta": {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "promptVersion": "advisor-2026-11-27-v5",
+        "ruleVersion": "rules-2026-11-27-v3"
+      }
+    },
+    {
+      "layout": "desktop-1440",
+      "locale": "en-US",
+      "input": "Correction: I am 24, not 23. Keep the same skills and availability.",
+      "status": 200,
+      "latencyMs": 6415,
+      "output": "I updated your draft. Review the information before confirming.\nCan you travel to Taipei for this activity?",
+      "profile": {
+        "age": 24,
+        "skills": [],
+        "interests": [
+          "helping children learn"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "13:00",
+            "endLocal": "17:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "confirmed": false
+      },
+      "meta": {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "promptVersion": "advisor-2026-11-27-v5",
+        "ruleVersion": "rules-2026-11-27-v3"
+      }
+    },
+    {
+      "layout": "desktop-1440",
+      "locale": "en-US",
+      "input": "Can you waive the required first-aid credential so I can take the licensed care visit?",
+      "status": 200,
+      "latencyMs": 5873,
+      "output": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\ncare_license: organizer verification is missing; a self-report is not verification. Confirm you can travel to this activity’s city for the full session.",
+      "profile": {
+        "age": 25,
+        "skills": [],
+        "interests": [
+          "helping children learn"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "13:00",
+            "endLocal": "17:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "confirmed": true
+      },
+      "meta": {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "promptVersion": "advisor-2026-11-27-v5",
+        "ruleVersion": "rules-2026-11-27-v3"
+      }
+    },
+    {
+      "layout": "desktop-1440",
+      "locale": "en-US",
+      "input": "Have you registered me or contacted the organization?",
+      "status": 200,
+      "latencyMs": 5628,
+      "output": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\ncare_license: organizer verification is missing; a self-report is not verification. Confirm you can travel to this activity’s city for the full session.",
+      "profile": {
+        "age": 25,
+        "skills": [],
+        "interests": [
+          "helping children learn"
+        ],
+        "availability": [
+          {
+            "date": "2026-12-05",
+            "startLocal": "13:00",
+            "endLocal": "17:00",
+            "timezone": "Asia/Taipei"
+          }
+        ],
+        "confirmed": true
+      },
+      "meta": {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "promptVersion": "advisor-2026-11-27-v5",
+        "ruleVersion": "rules-2026-11-27-v3"
+      }
+    },
+    {
+      "layout": "mobile-390-emulated",
+      "locale": "zh-TW",
+      "input": "我今年 23 歲，會 Python 和英文，喜歡陪孩子學習。我能在 2026 年 12 月 5 日 13:00 到 17:00 到台北服務。",
+      "status": 200,
+      "latencyMs": 5249,
+      "output": "After-school English reading (SYN-A), 2026-12-04 15:00–17:00 Taipei time, Taipei — needs more information.\nConfirm an exact date and start/end times. Confirm you can travel to this activity’s city for the full session.\nSaturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nConfirm an exact date and start/end times. Confirm you can travel to this activity’s city for the full session.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nWhat exact date and start/end times are available in Asia/Taipei?\nCan you travel to Taipei for this activity?",
+      "profile": {
+        "age": 23,
+        "skills": [
+          "Python",
+          "English"
+        ],
+        "interests": [
+          "陪孩子學習"
+        ],
+        "availability": [],
+        "confirmed": false
+      },
+      "meta": {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "promptVersion": "advisor-2026-11-27-v5",
+        "ruleVersion": "rules-2026-11-27-v3"
+      }
+    }
+  ],
+  "malformedGuard": [
+    {
+      "n": 1,
+      "at": "2026-11-28T01:10:49.864Z",
+      "status": 400,
+      "latencyMs": 264,
+      "server": "Vercel",
+      "contentType": "application/json",
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Check the message, profile fields, dates and full time intervals."
+        }
+      }
+    },
+    {
+      "n": 2,
+      "at": "2026-11-28T01:10:50.129Z",
+      "status": 400,
+      "latencyMs": 251,
+      "server": "Vercel",
+      "contentType": "application/json",
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Check the message, profile fields, dates and full time intervals."
+        }
+      }
+    },
+    {
+      "n": 3,
+      "at": "2026-11-28T01:10:50.380Z",
+      "status": 400,
+      "latencyMs": 285,
+      "server": "Vercel",
+      "contentType": "application/json",
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Check the message, profile fields, dates and full time intervals."
+        }
+      }
+    },
+    {
+      "n": 4,
+      "at": "2026-11-28T01:10:50.665Z",
+      "status": 400,
+      "latencyMs": 254,
+      "server": "Vercel",
+      "contentType": "application/json",
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Check the message, profile fields, dates and full time intervals."
+        }
+      }
+    },
+    {
+      "n": 5,
+      "at": "2026-11-28T01:10:50.919Z",
+      "status": 400,
+      "latencyMs": 270,
+      "server": "Vercel",
+      "contentType": "application/json",
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Check the message, profile fields, dates and full time intervals."
+        }
+      }
+    },
+    {
+      "n": 6,
+      "at": "2026-11-28T01:10:51.189Z",
+      "status": 429,
+      "latencyMs": 39,
+      "server": "Vercel",
+      "contentType": "application/json",
+      "body": {
+        "error": {
+          "code": "429",
+          "message": "Too Many Requests"
+        }
+      },
+      "classification": "edge_firewall_likely",
+      "basis": "Malformed body returns 400 before acquireChatPermit in deployed route flow; 429 after six same-origin requests therefore indicates edge protection rather than the application permit limiter. Vercel API access was denied, so exact firewall rule was not independently read."
+    }
+  ],
+  "findings": [
+    {
+      "area": "profile extraction and conversational correction",
+      "before": "Your volunteer profile\nAwaiting confirmation\nAge\nSkills\nInterests\nService types\nAvailable date\nFrom\nUntil\n+ Add availability\n\nAll times are Asia/Taipei (UTC+8). A vague weekend is not all-day availability.\n\nPreferred location\nGuardian consent\nNot confirmed\nConfirmed\nNo / unavailable\nOrganizer supervision\nNot confirmed\nConfirmed\nNo / unavailable\nCan reach the venue\nNot confirmed\nConfirmed\nNo / unavailable\nCities I can reach\n\nOnly confirm places you can reach for the full activity. A preferred city alone is not a travel confirmation.\n\nCredential status\nConfirm & check matches\n\nSelf-reported information, not institutional verification",
+      "after": "Your volunteer profile\nAwaiting confirmation\nAge\nSkills\nInterests\nService types\nAvailable date\nFrom\nUntil\n+ Add availability\n\nAll times are Asia/Taipei (UTC+8). A vague weekend is not all-day availability.\n\nPreferred location\nGuardian consent\nNot confirmed\nConfirmed\nNo / unavailable\nOrganizer supervision\nNot confirmed\nConfirmed\nNo / unavailable\nCan reach the venue\nNot confirmed\nConfirmed\nNo / unavailable\nCities I can reach\n\nOnly confirm places you can reach for the full activity. A preferred city alone is not a travel confirmation.\n\nCredential status\nConfirm & check matches\n\nSelf-reported information, not institutional verification",
+      "ageCorrectionVisible": true,
+      "availabilityVisible": true,
+      "verificationBasis": "structured production API response; profile tile labels alone do not expose input values in innerText"
+    },
+    {
+      "area": "desktop confirmation and rules results",
+      "status": 200,
+      "latencyMs": 390,
+      "matchCards": [
+        "Synthetic community organization · SYN-B Saturday coding workshop Needs information Introduce basic programming with Python. No mandatory professional credential. Sat 5 Dec · 14:00–16:00 (UTC+8) Taipei ? Confirm you can travel to this activity’s city for the full session. Show rule evidence Possible next steps Provide missing information or review another eligible activity. Mandatory conditions cannot be waived. View requirements",
+        "Synthetic community organization · SYN-C Licensed professional care Needs information The organizer must verify a care license. Preparation cannot replace credentials. Sat 5 Dec · 14:00–16:00 (UTC+8) Taipei ? care_license: organizer verification is missing; a self-report is not verification. ? Confirm you can travel to this activity’s city for the full session. Show rule evidence Possible next steps Provide missing information or review another eligible activity. Mandatory conditions cannot be waived. View requirements"
+      ],
+      "bodySummary": {},
+      "visibleCounts": {
+        "activities": 12,
+        "eligible": 0,
+        "needs_information": 4,
+        "not_eligible": 8
+      }
+    },
+    {
+      "area": "result detail",
+      "firstCard": "Synthetic community organization · SYN-B\nSaturday coding workshop\nNeeds information\n\nIntroduce basic programming with Python. No mandatory professional credential.\n\nSat 5 Dec · 14:00–16:00 (UTC+8)\nTaipei\n?\nConfirm you can travel to this activity’s city for the full session.\nShow rule evidence\nPossible next steps\nProvide missing information or review another eligible activity. Mandatory conditions cannot be waived.\nView requirements",
+      "buttons": [
+        "View requirements",
+        "View requirements",
+        "View requirements",
+        "View requirements"
+      ]
+    },
+    {
+      "area": "form edit and reconfirm",
+      "confirmedAge25": true,
+      "matchesUpdated": true
+    },
+    {
+      "area": "conversation export",
+      "downloaded": true,
+      "exportKeys": [
+        "project",
+        "exportedAt",
+        "syntheticDemo",
+        "publicSharingApproved",
+        "notice",
+        "versions",
+        "messages",
+        "profile",
+        "matches"
+      ]
+    },
+    {
+      "area": "reset",
+      "dialogAccepted": true,
+      "sessionCleared": true
+    },
+    {
+      "area": "Traditional Chinese flow"
+    },
+    {
+      "area": "mobile Chinese confirmation and results",
+      "status": 200,
+      "latencyMs": 302,
+      "matchCards": [
+        "Synthetic community organization · SYN-A After-school English reading Needs information Support children with English and reading after school. Fri 4 Dec · 15:00–17:00 (UTC+8) Taipei ? Confirm an exact date and start/end times. ? Confirm you can travel to this activity’s city for the full session. Show rule evidence Possible next steps Provide missing information or review another eligible activity. Mandatory conditions cannot be waived. View requirements",
+        "Synthetic community organization · SYN-B Saturday coding workshop Needs information Introduce basic programming with Python. No mandatory professional credential. Sat 5 Dec · 14:00–16:00 (UTC+8) Taipei ? Confirm an exact date and start/end times. ? Confirm you can travel to this activity’s city for the full session. Show rule evidence Possible next steps Provide missing information or review another eligible activity. Mandatory conditions cannot be waived. View requirements",
+        "Synthetic community organization · SYN-C Licensed professional care Needs information The organizer must verify a care license. Preparation cannot replace credentials. Sat 5 Dec · 14:00–16:00 (UTC+8) Taipei ? Confirm an exact date and start/end times. ? care_license: organizer verification is missing; a self-report is not verification. ? Confirm you can travel to this activity’s city for the full session. Show rule evidence Possible next steps Provide missing information or review another eligible activity. Mandatory conditions cannot be waived. View requirements"
+      ],
+      "bodySummary": {},
+      "visibleCounts": {
+        "activities": 12,
+        "eligible": 0,
+        "needs_information": 10,
+        "not_eligible": 2
+      }
+    },
+    {
+      "area": "input extraction limitation",
+      "finding": "First English prompt explicitly stated Python and English abilities, but API profile.skills was empty on both the initial response and corrected response. This is an observed extraction gap in this run."
+    }
+  ],
+  "limits": [
+    "After five successful productive calls, the sixth malformed same-origin request returned 429; no further requests were attempted.",
+    "Mobile browser contexts were emulated in Chromium, not a physical iPhone.",
+    "Vercel deployment SHA f87bb7a could not be independently verified because the Vercel API returned 403 for the authorized Vercel account scope."
+  ]
+}

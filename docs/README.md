@@ -1,6 +1,6 @@
 # CivicBridge AI｜docs 文件導覽
 
-> 此目錄為規劃與驗收入口。2026-11-27 已完成本機產品、真實 OpenAI 對話、合成工程評估與英文簡報 PDF；已有 Vercel 展示網址，公開 AI 對話尚待驗收，尚未正式送件。
+> 此目錄為規劃與驗收入口。2026-11-28 已完成公開站匿名瀏覽器測試、四版 prompt 對照及英文簡報更新。正式參賽者對話、Drive 分享與送件待完成。
 
 ## 專案與工程
 
@@ -19,7 +19,7 @@
 | [security-and-privacy.md](security-and-privacy.md) | 安全、秘密與權限 |
 | [research-ethics.md](research-ethics.md) | 未成年、匿名化、偏誤與人工確認 |
 | [decisions.md](decisions.md) | 技術決策與替代方案 |
-| [deployment.md](deployment.md) | 部署前置、測試及回滾（尚未部署） |
+| [deployment.md](deployment.md) | 正式部署、測試及回滾 |
 
 ## 研究、競賽與交接
 
@@ -28,6 +28,7 @@
 | [evaluation-plan.md](evaluation-plan.md) | RQ、Baseline、指標與公平比較 |
 | [test-cases.md](test-cases.md) | 需求案例、單元與實測證據對照 |
 | [waicy-evidence-and-iteration.md](waicy-evidence-and-iteration.md) | Prompt 版本、實驗、錯誤、真實對話記錄模板 |
+| [waicy-presentation-handoff.md](waicy-presentation-handoff.md) | 英文簡報作者交接、研究、Demo、問答與表單稿 |
 | [waicy-rubric-and-submission.md](waicy-rubric-and-submission.md) | 官方分數、資料與交件檢查 |
 | [competition.md](competition.md) | 競賽展示摘要 |
 | [demo-script.md](demo-script.md) | 演示故事與英文問答 |
@@ -44,7 +45,7 @@
 - 對未成年人真實資料、必要證照、報名／錄取與第三方組織採人工核准。
 - 文件之間有衝突時：以最新經核准的 requirements、architecture、decisions 與實測證據釐清；不要默默自行選一個。
 
-## 現行入口（2026-11-27）
+## 現行入口（2026-11-28）
 
 - [網站與簡報視覺規範](design-system.md)：使用者原始Bento prompt與簡報套用方式。
 - [實測與未完成驗收](waicy-evidence-and-iteration.md)：單元、API mock、規則對照、瀏覽器與真實模型邊界。

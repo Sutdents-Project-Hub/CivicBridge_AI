@@ -6,14 +6,18 @@ export const SITE = "https://civicbridge-volunteer.vercel.app";
 export const REPO = "https://github.com/Sutdents-Project-Hub/CivicBridge_AI";
 const BLOB = `${REPO}/blob/main`;
 const BASELINE = `${BLOB}/docs/evidence/model-baseline.json`;
+const PROMPT_COMPARISON = `${BLOB}/docs/evidence/prompt-comparison.en.md`;
+const ITERATION = `${BLOB}/docs/evidence/iteration-summary.en.md`;
+const WALKTHROUGH = `${BLOB}/docs/evidence/walkthrough/transcript.en.md`;
 const HOST = SITE.replace("https://", "");
 
 const SRC = {
   dogood:
     "https://dgi.umd.edu/sites/default/files/2026-08/The%20State%20of%20Volunteer%20Engagement%20ADA.docx.pdf",
   ncvo: "https://www.ncvo.org.uk/news-and-insights/news-index/time-well-spent-2023/volunteering-barriers-enablers/",
-  census: "https://www.census.gov/library/stories/2024/11/civic-engagement-and-volunteerism.html",
-  statcan: "https://www150.statcan.gc.ca/n1/daily-quotidien/250623/dq250623b-eng.htm",
+  mohw: "https://www.mohw.gov.tw/cp-7405-88608-1.html",
+  ntpc: "https://vtc.ntpc.gov.tw/Volunteer",
+  ntpcGuide: "https://vtc.ntpc.gov.tw/ResourceSupply/SupplyTeach",
   travel: "https://proceedings.mlr.press/v235/xie24j.html",
   owasp: "https://genai.owasp.org/llm-top-10/",
   unicef: "https://www.unicef.org/innocenti/reports/policy-guidance-ai-children",
@@ -48,30 +52,15 @@ const hbars = (rows, max) =>
     )
     .join("");
 
-/** 2.5px ink line ending in a sunflower dot. Drawn at 1:1 so label sizes stay true. */
-const spark = (points, { w, h, min, max }) => {
-  const x = (i) => 28 + (i * (w - 60)) / (points.length - 1);
-  const y = (v) => 24 + ((max - v) * (h - 66)) / (max - min);
-  const last = points.length - 1;
-  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" style="flex:none">
-<polyline points="${points.map(([, v], i) => `${x(i)},${y(v)}`).join(" ")}" fill="none" stroke="#1c1c1e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="${x(last)}" cy="${y(points[last][1])}" r="6" fill="#ffb800" stroke="#ffffff" stroke-width="2"/>
-${points
-  .map(
-    ([label, v], i) =>
-      `<text x="${x(i)}" y="${v === min ? y(v) + 21 : y(v) - 10}" text-anchor="middle" font-size="15" font-weight="600" fill="#1c1c1e">${v.toFixed(1)}%</text><text x="${x(i)}" y="${h - 3}" text-anchor="middle" font-size="14" fill="#6e6e73">${label}</text>`,
-  )
-  .join("")}
-</svg>`;
-};
-
 const stack = (ok, info, no) =>
   `<div class="stack"><i class="c-ok" style="flex:${ok}"></i>${info ? `<i class="c-info" style="flex:${info}"></i>` : ""}<i class="c-no" style="flex:${no}"></i></div>`;
 
 const msg = (kind, text) => `<div class="msg ${kind}">${text}</div>`;
 
-export function slides({ team, shot, photo, qr, catalogue, paired, session, baseline, ruleRun, walkthrough, prompt }) {
-  const CHAT = `${BLOB}/${session.link}`;
+export function slides({ team, shot, photo, qr, catalogue, paired, session, baseline, ruleRun, walkthrough, prompt, promptComparison }) {
+  const participant = session.kind === "team";
+  const CHAT = participant ? session.link : WALKTHROUGH;
+  const chatLabel = participant ? "Participant transcript" : "Browser test transcript";
   const turnCount = session.turns.length;
   const longDate = new Date(`${session.date}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const has = (v) => (Array.isArray(v) ? v.length > 0 : Boolean(v && String(v).trim()));
@@ -95,6 +84,7 @@ export function slides({ team, shot, photo, qr, catalogue, paired, session, base
     `<div class="window"><div class="chrome"><i></i><i></i><i></i><span>${label}</span></div><div class="screen">${crop(image, region, Math.min(boxW, (boxH * region[2]) / region[3]), alt)}</div></div>`;
 
   const walkShot = (name) => ({ file: `walkthrough/${name}.png`, width: walkthrough.shots[name].width });
+  const promptRows = Object.entries(promptComparison.summary);
 
   /** Four exchanges for the chat slide. Curated pieces are checked against the record so they stay verbatim. */
   const excerpts = () => {
@@ -226,7 +216,7 @@ export function slides({ team, shot, photo, qr, catalogue, paired, session, base
         t(5, 2, 2, 2, "", `${tt("Try it yourself")}
           <div class="grow even">
             <div style="display:flex;gap:18px;align-items:center">${qrBox(118)}<div><p class="sec">Live chatbot</p><p class="tt mt4" style="font-size:17px;line-height:23px">${a(SITE, HOST.replace(".vercel", "<br>.vercel"))}</p></div></div>
-            <div class="pair"><p class="sec">Chat history, ${turnCount} turns</p><p class="tt">${a(CHAT, "Public transcript")}</p></div>
+            <div class="pair"><p class="sec">${participant ? "Participant chat history" : "Participant chat pending"}</p><p class="tt">${a(CHAT, chatLabel)}</p></div>
             <div class="pair"><p class="sec">Code and raw evidence</p><p class="tt">${a(REPO, "GitHub")}</p></div>
           </div>`),
         ...(cover
@@ -276,15 +266,15 @@ export function slides({ team, shot, photo, qr, catalogue, paired, session, base
     {
       id: "motivation",
       html: [
-        header("Motivation", "Time and fit stop willing volunteers.", "Surveys from the US, Great Britain and Canada: background, not CivicBridge results."),
-        takeaway("Finding skilled volunteers", "A big problem for 35.4% of US nonprofit CEOs. 2019: 18%."),
-        t(1, 2, 3, 3, "", `${tt("Recruiting volunteers is getting harder")}
+        header("Motivation", "Can I actually make this work?", "Taiwan participation data and international research on barriers to volunteering."),
+        takeaway("The design question", "What fits my schedule, and what is still uncertain?"),
+        t(1, 2, 3, 3, "", `${tt("Volunteering in Taiwan")}
           <div class="grow">
-            <p class="num xl">46.8<span class="unit">%</span></p>
-            <p class="mt16" style="font-size:21px;line-height:30px;font-weight:500">of US nonprofit CEOs say recruiting enough volunteers is a big problem.</p>
-            <span class="pill delta mt16">29% of nonprofits in 2003</span>
+            <p class="num xl">1.16<span class="unit">M</span></p>
+            <p class="mt16" style="font-size:21px;line-height:30px;font-weight:500">volunteers reported in Taiwan at the end of 2025.</p>
+            <p class="small mt16">About 20,000 teams and 110.27 million service hours.</p>
           </div>
-          <p class="sec foot">${a(SRC.dogood, "Do Good Institute")}: 2022 survey, 1,210 nonprofit leaders (Dietz &amp; Grimm, 2023). The 2003 and 2019 surveys were not limited to CEOs.</p>`),
+          <p class="sec foot">${a(SRC.mohw, "Taiwan Ministry of Health and Welfare")}, Nov. 2026. Administrative totals describe participation.</p>`),
         t(4, 2, 3, 2, "", `${tt("Why people looked, then did not join")}
           <div class="grow">${hbars(
             [
@@ -294,11 +284,8 @@ export function slides({ team, shot, photo, qr, catalogue, paired, session, base
             ],
             24,
           )}</div>
-          <p class="sec foot">Great Britain, non-volunteers of the past year who had looked into it. ${a(SRC.ncvo, "NCVO 2023")}, 7,006 adults.</p>`),
-        t(4, 4, 3, 1, "compact", `<div style="display:flex;gap:16px;height:100%">
-            <div style="width:220px;display:flex;flex-direction:column">${tt("US volunteering")}<p class="sec foot">Age 16+, ${a(SRC.census, "Census")}. *Derived.<br>${a(SRC.statcan, "Canada")}: 41% to 32%.</p></div>
-            ${spark([["2019*", 30.0], ["2021", 23.2], ["2023", 28.3]], { w: 326, h: 123, min: 23.2, max: 30 })}
-          </div>`),
+          <p class="sec foot">Great Britain: people who looked into volunteering and had not volunteered in the past year. ${a(SRC.ncvo, "NCVO 2023")}.</p>`),
+        t(4, 4, 3, 1, "compact", `${tt("Recruitment is also an organizer problem")}<p class="small mt8">35.4% of surveyed US nonprofit CEOs called finding volunteers with the right skills a big problem. ${a(SRC.dogood, "Do Good Institute, 2023")}.</p>`),
       ],
     },
 
@@ -317,7 +304,7 @@ export function slides({ team, shot, photo, qr, catalogue, paired, session, base
           ]
             .map((text, i) => `<div style="grid-template-columns:40px 1fr"><i>${i + 1}</i><span style="font-size:17px">${text}</span></div>`)
             .join("")}</div>
-          <div class="inner mt16"><p class="sec">What inspired the design</p><p class="small mt4">${has(team.inspiration) ? team.inspiration : "A list of activities does not tell volunteers which ones they can really join, why, and what is missing."}</p></div>`),
+          <div class="inner mt16"><p class="sec">What inspired the design</p><p class="small mt4">${has(team.inspiration) ? escape(team.inspiration) : "Public listings show opportunities. Our question was how people can connect their own time, skills and circumstances to the conditions they need to check."}</p></div>`),
         t(4, 2, 3, 1, "compact", `<div style="display:flex;align-items:center;gap:20px;height:100%">
             <p class="num" style="font-size:68px">0.6<span class="unit">%</span></p>
             <div><p class="small">GPT-4's success rate when travel plans had to meet every constraint.</p>
@@ -342,13 +329,11 @@ export function slides({ team, shot, photo, qr, catalogue, paired, session, base
         takeaway("Value to users", "Each result gives its reason: pass, fail or missing facts."),
         t(1, 2, 3, 3, "", `${tt("Understands plain language")}
           <div class="grow"><div class="chat">
-            ${msg("user", escape(session.turns[0].user))}
-            ${msg("bot", escape(session.turns[0].assistant).split("\n").join("<br>"))}
+            ${msg("user", escape(walkthrough.traffic[0].request.messages.at(-1).content))}
+            ${msg("bot", escape(walkthrough.traffic[0].response.assistantMessage).split("\n").join("<br>"))}
           </div>
-          ${session.kind === "automated"
-            ? `<p class="sec mt24">Draft profile it built</p><div class="chips mt8">${["Age 16", "Python", "English", "Teaching children", "<em>Exact time: unknown</em>", "<em>Consent: unknown</em>"].map((c) => `<span>${c}</span>`).join("")}</div>`
-            : ""}</div>
-          <p class="sec foot">Verbatim from ${a(CHAT, "the chat history, turn 1")}.</p>`),
+          <p class="sec mt24">Draft profile it built</p><div class="chips mt8">${["Age 16", "Python", "English", "Teaching children", "<em>Exact time: unknown</em>", "<em>Consent: unknown</em>"].map((c) => `<span>${c}</span>`).join("")}</div></div>
+          <p class="sec foot">Verbatim from ${a(WALKTHROUGH, "the browser test, turn 1")}.</p>`),
         t(4, 2, 3, 2, "", `<div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px 24px;height:100%">
             <div>${tt("It asks")}<p class="small mt4">Up to two follow-up questions about what is still missing.</p></div>
             <div>${tt("It checks")}<p class="small mt4">Age, full time window, credentials, consent, supervision and travel.</p></div>
@@ -477,7 +462,7 @@ export function slides({ team, shot, photo, qr, catalogue, paired, session, base
           const people = [
             { name: "Student · 16", counts: [2, 1, 9], score: 40, title: "Saturday coding workshop", why: ["Python fits the task", "Care role blocked: age, licence", "New Taipei: travel unconfirmed"] },
             { name: "Working adult · 28", counts: [2, 0, 10], score: 50, title: "Bilingual nonprofit translation", why: ["English and Translation fit", "Remote, whole evening free", "Next: data organization"] },
-            { name: "Older volunteer · 62", counts: [4, 1, 7], score: 15, title: "Community reading companions", why: ["Reading interest counts", "No reading skill is invented", "Eligible once travel is stated"] },
+            { name: "Older volunteer · 62", counts: [4, 1, 7], score: 15, title: "Community reading companions", why: ["Reading interest counts", "No reading skill is invented", "Passes after travel is stated"] },
           ];
           return `<div class="matrix" style="grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto 1fr auto auto">
             ${people.map((p) => `<div class="head">${tt(p.name)}</div>`).join("")}
@@ -577,8 +562,8 @@ export function slides({ team, shot, photo, qr, catalogue, paired, session, base
     {
       id: "chat",
       html: [
-        header("Chat history &amp; chatbot", `${turnCount} turns with the final version.`, `Excerpts are verbatim; … marks removed text. ${longDate} · public site · prompt v5 · ${session.model}`),
-        takeaway("Open the links", `${a(CHAT, `Chat history: ${turnCount} turns`)}<br>${a(SITE, "Live chatbot")}`),
+        header("Chat history &amp; chatbot", participant ? `${turnCount} turns with the final version.` : "A browser test of the final prompt.", `${longDate} · public site · prompt v5 · ${escape(session.model)} · … marks removed text`),
+        takeaway(participant ? "Open the links" : "Participant chat pending", `${a(CHAT, chatLabel)}<br>${a(SITE, "Live chatbot")}`),
         t(1, 2, 4, 3, "", `<div class="quad">${excerpts()
           .map((e) => `<div class="chat"><p class="sec">Turn ${e.turn} · ${e.label}</p>${msg("user", e.user)}${msg("bot", e.reply)}</div>`)
           .join("")}</div>`),
@@ -590,7 +575,7 @@ export function slides({ team, shot, photo, qr, catalogue, paired, session, base
     {
       id: "iteration",
       html: [
-        header("Iterative design process", "Five stages, then a measured test.", `Engineering iterations on 27 November 2026. ${a(`${BLOB}/docs/waicy-evidence-and-iteration.md`, "Full record")} (Traditional Chinese)`),
+        header("Iterative design process", "Five stages, then a measured test.", `Engineering iterations, 27–28 November 2026. ${a(ITERATION, "English iteration record")}.`),
         takeaway("Evidence kept", "Raw requests and replies are saved for the live test runs."),
         t(1, 2, 4, 3, "", `<table class="fill"><colgroup><col style="width:25%"><col style="width:11%"><col></colgroup>
             <tr><th>Stage</th><th>Prompt</th><th>What happened</th></tr>
@@ -599,11 +584,11 @@ export function slides({ team, shot, photo, qr, catalogue, paired, session, base
             <tr><td><b>3 · Testing</b></td><td>v3</td><td>First live calls, six test conversations, and six code-review controls with injected model outputs</td></tr>
             <tr><td><b>4 · Error analysis</b></td><td>v3–v5</td><td>Wrong follow-ups, lost skills, wrong ranking and unsafe edge cases, saved with raw output</td></tr>
             <tr><td><b>5 · Improvement</b></td><td>v4, v5</td><td>Latest-message evidence, city-by-city travel, combined skills, then retests and a run on the public site</td></tr>
-            <tr><td><b>Measured test</b></td><td>v5</td><td>The same model with and without the rules: 120 calls on 20 fixed cases</td></tr>
+            <tr><td><b>Measured test</b></td><td>v2–v5</td><td>80 calls for the prompt comparison. A separate 120-call test compares rule information.</td></tr>
           </table>`),
         t(5, 2, 2, 3, "", `${tt("What grew between builds")}
           ${rows([
-            `<p class="sec">Unit and API tests passing</p><p class="num m mt8">66 → 90</p>`,
+            `<p class="sec">Unit and API tests passing</p><p class="num m mt8">66 → 95</p>`,
             `<p class="sec">Browser checks passing</p><p class="num m mt8">25 → 35</p>`,
             `<p class="sec">System prompt words, v2 → v5</p><p class="num m mt8">215 → 344</p>`,
           ])}
@@ -640,11 +625,32 @@ export function slides({ team, shot, photo, qr, catalogue, paired, session, base
     {
       id: "before-after",
       html: [
-        header("Before and after", "One question, two prompt versions.", "“I'm 16 … I know Python … I'm free on weekends. What could I do?” · gpt-4.1-mini for both"),
+        header("Before and after", "One question, two builds.", "“I'm 16 … I know Python … I'm free on weekends. What could I do?” · Prompt and server code changed · gpt-4.1-mini"),
         takeaway("Same two questions", `Asked in ${pairedOutput("v4").length} characters instead of ${pairedOutput("v3").length}.`),
         t(1, 2, 3, 3, "", `<span class="pill">Before · v3</span><div class="grow"><p class="output">${escape(pairedOutput("v3")).replace(/\[[a-z_]+\/[a-z]+\]/g, "<mark>$&</mark>")}</p></div><p class="sec foot">Complete saved reply. <mark>Marked</mark>: internal rule codes shown to the user.</p>`),
         t(4, 2, 3, 2, "", `<span class="pill dark">After · v4</span><div class="grow"><p class="output lg">${escape(pairedOutput("v4"))}</p></div>`),
         t(4, 4, 3, 1, "ink", `${tt("What changed, across six saved inputs")}<p class="small mt12">Rule codes removed, all six replies shorter, and guardian questions to adults fell from 2 of 2 to 0 of 2.</p><p class="sec mt4">${a(`${BLOB}/docs/evidence/paired-comparison.en.md`, "One run per input; shorter is not proof of better")}</p>`),
+      ],
+    },
+
+    // Held-constant prompt comparison
+    {
+      id: "prompt-comparison",
+      html: [
+        header("Prompt experiment", "Four prompts, the same 20 inputs.", `gpt-5.4-mini-2026-03-17 · low effort · one call per case and prompt · ${a(PROMPT_COMPARISON, "Methods and results")}`),
+        takeaway("v5 · structured draft", `${promptComparison.summary.v5.passed}/20 cases met every check. v4 led on activity references.`),
+        t(1, 2, 4, 3, "", `${tt("Each version used the same model, context and schema")}
+          <div class="grow top mt16"><table class="fill"><colgroup><col style="width:14%"><col style="width:23%"><col><col><col><col></colgroup>
+          <tr><th>Prompt</th><th>All checks</th><th>Facts</th><th>Quote</th><th>Intent</th><th>Activity ID</th></tr>
+          ${promptRows.map(([version, row]) => `<tr><td><b>${version}</b></td><td><b>${row.passed}/20</b></td><td>${row.facts}</td><td>${row.evidence}</td><td>${row.intent}</td><td>${row.reference}</td></tr>`).join("")}
+          </table></div>
+          <p class="sec foot">80 real calls. Scores use authored expectations for structured drafts before server checks. One run per pair; no participant sample.</p>`),
+        t(5, 2, 2, 3, "ink", `${tt("What the errors revealed")}
+          ${rows([
+            `<p class="tt">v4 and v5</p><p class="sec mt4">Kept an uncertain second travel city out of the profile.</p>`,
+            `<p class="tt">All four</p><p class="sec mt4">Interpreted unconfirmed supervision as unavailable in the draft.</p>`,
+            `<p class="tt">Final server</p><p class="sec mt4">Keeps supervision unknown until there is explicit evidence.</p>`,
+          ])}`),
       ],
     },
 
@@ -766,6 +772,29 @@ export function slides({ team, shot, photo, qr, catalogue, paired, session, base
       ],
     },
 
+    // Prior art and attribution
+    {
+      id: "existing-work",
+      html: [
+        header("Originality &amp; attribution", "Where CivicBridge adds value.", "A volunteer-specific workflow with visible checks and clear handoff to people."),
+        takeaway("Project contribution", "Explain what passes and what still needs checking."),
+        t(1, 2, 4, 3, "", `${tt("Three layers of the work")}
+          <table class="fill"><colgroup><col style="width:26%"><col></colgroup>
+            <tr><th>Source</th><th>Contribution</th></tr>
+            <tr><td><b>Existing tools</b></td><td>New Taipei offers listings, filters and sign-up. Its volunteer survey also uses specialties and preferences for matching. ${a(SRC.ntpc, "Listings")} · ${a(SRC.ntpcGuide, "Guide")}</td></tr>
+            <tr><td><b>Third-party tools</b></td><td>OpenAI supplies the language model and Structured Outputs. Next.js, React and Zod run the app and validate its data.</td></tr>
+            <tr><td><b>CivicBridge</b></td><td>Volunteer-domain prompts, evidence checks, three eligibility states, inspectable ranking and a review flow that directs final decisions to the organizer.</td></tr>
+          </table>
+          <p class="sec foot">The comparison uses public documentation. The project has not measured outcomes against an existing portal.</p>`),
+        t(5, 2, 2, 3, "ink", `${tt("One decision, three steps")}
+          ${rows([
+            `<p class="tt">Volunteer</p><p class="sec mt4">Describes their time and reviews the evidence-backed draft.</p>`,
+            `<p class="tt">Advisor</p><p class="sec mt4">Explains a partial shift, missing licence or next step.</p>`,
+            `<p class="tt">Organizer</p><p class="sec mt4">Checks real documents and decides separately.</p>`,
+          ])}`),
+      ],
+    },
+
     // Limitations
     {
       id: "limitations",
@@ -844,7 +873,7 @@ export function slides({ team, shot, photo, qr, catalogue, paired, session, base
               .join("")}
           </div>`),
         t(6, 1, 1, 2, "sun", `${tt("Our goal")}<p class="lead" style="font-size:25px;line-height:33px;text-wrap:wrap">Every “yes” has a reason a person can check.</p>`),
-        t(6, 3, 1, 1, "ink", `${tt("Chat history")}<p class="small mt12">${a(CHAT, `${turnCount}-turn<br>transcript`)}</p>`),
+        t(6, 3, 1, 1, "ink", `${tt(participant ? "Chat history" : "Browser test")}<p class="small mt12">${a(CHAT, `${turnCount}-turn<br>transcript`)}</p>`),
         t(6, 4, 1, 1, "scan", `${qrBox(88)}<p class="sec mt4">${a(SITE, "Try it live")}</p>`),
       ],
     },
@@ -877,26 +906,26 @@ export function slides({ team, shot, photo, qr, catalogue, paired, session, base
           <div class="refs mt16">
             <p>Dietz, N., &amp; Grimm, R. T., Jr. (2023). <i>The state of volunteer engagement: Insights from nonprofit leaders and funders</i>. Do Good Institute, University of Maryland. ${a(SRC.dogood, SRC.dogood)}</p>
             <p>Kanemura, R. (2023, June 27). <i>Time well spent 2023: Barriers and enablers to volunteering</i>. National Council for Voluntary Organisations. ${a(SRC.ncvo, SRC.ncvo)}</p>
+            <p>Ministry of Health and Welfare, Taiwan. (2026, November 25). <i>National outstanding volunteer awards ceremony</i> [Press release]. ${a(SRC.mohw, SRC.mohw)}</p>
+            <p>New Taipei City Social Welfare Department. (n.d.). <i>Volunteer opportunities and platform tutorial</i>. ${a(SRC.ntpc, "Volunteer opportunities")} · ${a(SRC.ntpcGuide, "Platform tutorial")}</p>
             <p>OpenAI. (n.d.). <i>GPT-5.4 mini</i>. ${a(SRC.model, SRC.model)}</p>
             <p>OpenAI. (n.d.). <i>Structured model outputs</i>. ${a(SRC.outputs, SRC.outputs)}</p>
             <p>OWASP Foundation. (2025). <i>OWASP top 10 for large language model applications 2025</i>. ${a(SRC.owasp, SRC.owasp)}</p>
-            <p>Schlachter, L. H., &amp; Marshall, T. (2024, November 19). <i>New U.S. Census Bureau and AmeriCorps research tracks virtual volunteering for first time</i>. U.S. Census Bureau. ${a(SRC.census, SRC.census)}</p>
-            <p>Statistics Canada. (2025, June 23). Volunteering and charitable giving in Canada, 2018 to 2023. <i>The Daily</i>. ${a(SRC.statcan, SRC.statcan)}</p>
             <p>UNICEF Office of Strategy and Evidence – Innocenti. (2025). <i>Guidance on AI and children</i> (Version 3.0). ${a(SRC.unicef, SRC.unicef)}</p>
             <p>World Artificial Intelligence Competition for Youth. (2026). <i>WAICY 2026 guidebook</i>. ${a(SRC.guidebook, SRC.guidebook)}</p>
             <p>Xie, J., Zhang, K., Chen, J., Zhu, T., Lou, R., Tian, Y., Xiao, Y., &amp; Su, Y. (2024). TravelPlanner: A benchmark for real-world planning with language agents. <i>Proceedings of the 41st International Conference on Machine Learning, 235</i>, 54590–54613. ${a(SRC.travel, SRC.travel)}</p>
           </div>
-          <p class="sec foot">Web sources accessed 27 November 2026.</p><span class="folio">{{folio}}</span>`),
+          <p class="sec foot">Web sources accessed 27–28 November 2026.</p><span class="folio">{{folio}}</span>`),
         t(5, 1, 2, 2, "", `${tt("Project evidence")}
           ${rows([
-            a(CHAT, `${turnCount}-turn chat history`),
+            a(CHAT, chatLabel),
+            a(PROMPT_COMPARISON, "Controlled prompt comparison"),
+            a(ITERATION, "English iteration summary"),
             a(BASELINE, "Model with and without rules"),
-            a(`${BLOB}/docs/evidence/rule-evaluation-v3.json`, "20-case rule comparison"),
-            a(`${BLOB}/docs/evidence/paired-comparison.en.md`, "Prompt version comparison"),
-            a(`${BLOB}/docs/evidence/screenshots/README.md`, "Screenshot index"),
+            a(`${BLOB}/docs/evidence/production-acceptance/README.md`, "Public browser acceptance"),
             a(REPO, "Source code"),
           ])}`),
-        t(5, 3, 2, 1, "sun", `${tt("Reading the surveys")}<p class="small mt12">They describe other countries. None of them measures CivicBridge or Taiwan.</p>`),
+        t(5, 3, 2, 1, "sun", `${tt("Reading the evidence")}<p class="small mt12">Public statistics describe participation. Product tests use fictional profiles.</p>`),
         t(5, 4, 2, 1, "", `${tt("Credits")}<p class="sec mt8">Next.js, React, Zod, OpenAI SDK, Geist (OFL), Lucide. Design methods: UI UX Pro Max (MIT); unslop by Damir Sokolovsky (CC BY 4.0).</p>`),
       ],
     },

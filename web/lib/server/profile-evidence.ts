@@ -17,7 +17,7 @@ export const profileFields = [
 ] as const;
 
 export type ProfileField = (typeof profileFields)[number];
-export const PROFILE_EVIDENCE_VERSION = "evidence-2026-11-27-v3";
+export const PROFILE_EVIDENCE_VERSION = "evidence-2026-11-28-v4";
 type Evidence = { field: ProfileField; quote: string };
 type Slot = VolunteerProfile["availability"][number];
 type Message = { role: "assistant" | "user"; content: string };
@@ -39,6 +39,22 @@ const uncertainty =
   /\b(?:not sure|don't think|not confirmed|haven't confirmed|hasn't confirmed|thought|used to)\b|不確定|沒確認|未確認|以為|本來/i;
 const correction =
   /\b(?:instead|actually|changed|replace|new schedule|only)\b|改為|改成|改到|更正|只有|只剩/i;
+const explicitSkill =
+  /\b(?:i (?:know|use|do|teach|speak|work with|can|have experience|am skilled|am proficient)|(?:my )?skills (?:are|in|include)|i'm (?:skilled|proficient))\b|(?:我)?(?:會|擅長|熟悉|能使用|曾經|有.+經驗)/i;
+const ageIntroduction = /^(?:i am|i'm)\s+\d{1,3}(?:\s+years? old)?,\s*(?:and\s+)?/i;
+const coordinatedSkill = /^(?:know|use|teach|speak|work with)\s/i;
+
+function supportsSkill(quote: string, factualSentences: string[]) {
+  const text = normalized(quote);
+  if (conflict.test(text)) return false;
+  if (explicitSkill.test(text)) return true;
+  if (coordinatedSkill.test(text.replace(ageIntroduction, "")) && ageIntroduction.test(text)) return true;
+  // A short model quote can omit the subject when it begins immediately after the first-person age clause.
+  return coordinatedSkill.test(text) && factualSentences.some((sentence) => {
+    const source = normalized(sentence);
+    return ageIntroduction.test(source) && source.replace(ageIntroduction, "").startsWith(text);
+  });
+}
 
 const month =
   "January|February|March|April|May|June|July|August|September|October|November|December".split(
@@ -278,7 +294,7 @@ export function applyProfileEvidence(
       )
     ) {
       if (
-        /\b(?:declined|refused|said no|will not allow|withdrew (?:their )?(?:consent|permission)|(?:consent|permission) (?:was |has been )?withdrawn)\b|拒絕|不同意|不允許|撤回同意/i.test(
+        /\b(?:declined|refused|said no|will not allow|(?:withdrew|(?:has|have) withdrawn) (?:their )?(?:consent|permission)|(?:consent|permission) (?:was |has been )?withdrawn)\b|拒絕|不同意|不允許|撤回同意/i.test(
           text,
         )
       ) {
@@ -393,11 +409,7 @@ export function applyProfileEvidence(
   ] as const) {
     const supported = support(field).filter(
       ({ quote }) =>
-        field !== "skills" ||
-        (!conflict.test(normalized(quote)) &&
-          /\b(?:i (?:know|use|do|teach|speak|work with|can|have experience|am skilled|am proficient)|(?:my )?skills (?:are|in|include)|i'm (?:skilled|proficient))\b|(?:我)?(?:會|擅長|熟悉|能使用|曾經|有.+經驗)/i.test(
-            quote,
-          )),
+        field !== "skills" || supportsSkill(quote, factualSentences),
     );
     if (!supported.length) continue;
     if (field === "skills")

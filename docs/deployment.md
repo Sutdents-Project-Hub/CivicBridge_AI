@@ -40,3 +40,5 @@ CivicBridge AI 使用 Vercel Hobby。正式網址為 [civicbridge-volunteer.verc
 2. 在 [Vercel Deployments](https://vercel.com/felix-eeed/civicbridge-ai/deployments) 確認 Production 為 `Ready` 且 Git commit 對應 `main`。用未登入視窗確認首頁及合成角色規則媒合可用。
 3. `GET /api/status` 提供模型與規則版本。設定 Production 金鑰並重新部署後，確認 `aiConfigured` 與 `publicAiEnabled` 為 `true`，再以合成角色送出問題及追問，以畫面出現模型回覆為驗收。
 4. 版本發生問題時，在 Vercel 將上一個已驗證版本切回 Production。需要暫停模型請求時，把 `CIVICBRIDGE_PUBLIC_AI_ENABLED` 改為 `false` 並重新部署。
+
+11/28 匿名桌面、手機模擬、公開模型及 429 的驗收證據見 [公開站驗收](evidence/production-acceptance/README.md)。測試用合成資料，無須本機 Docker。

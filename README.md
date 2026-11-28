@@ -2,7 +2,7 @@
 
 Connecting the Right Volunteers to the Right Opportunities, with AI.
 
-**目前狀態：已實作可執行網站、三態規則、OpenAI Responses 串接與 Bento 介面。已以自有金鑰驗證本機 OpenAI 對話；正式環境的建置、金鑰與驗收流程見下方部署說明。** 最後核對：2026-11-27。
+**目前狀態：已實作可執行網站、三態規則、OpenAI Responses 串接與 Bento 介面。已以自有金鑰驗證本機 OpenAI 對話；正式環境的建置、金鑰與驗收流程見下方部署說明。** 最後核對：2026-11-28。
 
 ## 現在能做什麼
 
@@ -51,13 +51,13 @@ pnpm start
 
 ## 驗證與 WAICY 狀態
 
-- 90 項單元／API mock／模型介接測試通過；含年齡、缺資格、時間部分重疊、注入、解析失敗、限額與確認資料保護。
+- 95 項單元／API mock／模型介接測試通過；含年齡、缺資格、時間部分重疊、注入、解析失敗、限額與確認資料保護。
 - 最終production build通過35項瀏覽器回歸，涵蓋中英文、320–1440px、確認摘要、全部blocked、錯誤重試、延遲回覆與活動dialog；另驗證匯出、重設與基本可及性。不是實機iPhone／螢幕閱讀器驗收。
 - 20 個事先固定的合成候選情境已實跑 B0 關鍵字／V3 規則對照，結果見 [原始 JSON](docs/evidence/rule-evaluation-v3.json)。同 20 題另以 gpt-5.4-mini 不經規則引擎各跑 3 次：只給任務描述 43/60（12/48 次把不符合或缺資料判為 eligible），附上文字版規則 58/60（0/48），見 [model-baseline.json](docs/evidence/model-baseline.json)。標準答案未經獨立人工審核，不能視為真實準確率。
-- 已保存真實三種角色對話、相同 gpt-4.1-mini 的 V3/V4 六題配對（12 次呼叫），以及最終 V5 的 12 輪瀏覽器對話。英文簡報 PDF 已產出；正式環境的模型驗收、活動人工校對、獨立使用者研究、團隊資料補齊與送件仍未完成。V4 為中途候選，不能當成最終 V5 對照。
+- 四版 prompt 對同一組 20 題完成 80 次真實模型呼叫，完全符合作者預設檢查的題數為 12／13／14／15 題。實驗評估結構化草稿，另有整個 V3/V4 build 的同模型六題比較。[方法與逐案結果](docs/evidence/prompt-comparison.en.md)。
 - 完整 Bento prompt 與霧灰／墨黑／向日葵黃配色：[設計系統](docs/design-system.md)。
 
-截圖可直接作為 PDF 素材：[英文截圖索引](docs/evidence/screenshots/README.md) · [12 輪真實對話](docs/evidence/final-chat.en.md) · [參賽就緒度自評](docs/waicy-readiness-review.md)。
+簡報素材：[英文交接與表單文案](docs/waicy-presentation-handoff.md) · [英文迭代摘要](docs/evidence/iteration-summary.en.md)。截圖與歷史紀錄：[英文截圖索引](docs/evidence/screenshots/README.md) · [12 輪合成角色實測](docs/evidence/final-chat.en.md) · [參賽就緒度自評](docs/waicy-readiness-review.md)。
 
 完整驗證證據與限制：[waicy-evidence-and-iteration.md](docs/waicy-evidence-and-iteration.md)。WAICY 規則與提交要求仍以官方最新文件為準，見 [競賽檢核](docs/waicy-rubric-and-submission.md)。
 
@@ -65,17 +65,17 @@ pnpm start
 
 [公開展示網址](https://civicbridge-volunteer.vercel.app) · [建置、環境變數與驗收](docs/deployment.md)
 
-2026-11-27 檢查：13:00 左右 `aiConfigured` 為 `false`；13:22 起為 `true`。14:30 以瀏覽器程式在公開站完成 10 輪對話，10 次 `/api/chat` 皆回 HTTP 200，紀錄與截圖見 [walkthrough](docs/evidence/walkthrough/README.md)。尚未做實機手機與非開發者人工驗收。
+2026-11-28 以全新匿名瀏覽器確認公開 AI、資料確認、匯出與重設；桌面及 320／390px 模擬手機有畫面證據，也觀察到限流 429。參賽者對話、實機手機與真人使用研究仍待完成。[公開站驗收](docs/evidence/production-acceptance/README.md)。
 
 ## WAICY 英文簡報 PDF
 
-[docs/submission/LLM_High_CivicBridgeAI.pdf](docs/submission/LLM_High_CivicBridgeAI.pdf)（公開版 27 頁，依官方 LLM & AI Agent 賽道段落編排，含一頁總覽、活動規則、系統 prompt 解析、五步使用者操作流程與同模型對照實驗，主要背景數據為國外調查）。原始檔、重建指令與來源對照見 [design/waicy-deck](design/waicy-deck/README.md)：
+[docs/submission/LLM_High_CivicBridgeAI.pdf](docs/submission/LLM_High_CivicBridgeAI.pdf)（公開版 29 頁，含台灣志工統計、活動規則、五步操作、四版 prompt 對照及與既有服務的差異）。原始檔、重建指令與來源對照見 [design/waicy-deck](design/waicy-deck/README.md)：
 
 ```sh
 node design/waicy-deck/build.mjs --desktop
 ```
 
-本 repository 公開，版本控制內的 PDF 只含隊名 The Bridge Builders。成員姓名、年級與照片放在 Git 忽略的本機檔案，只進入 `--desktop` 匯出的 28 頁正式送件版。
+本 repository 公開，版本控制內的 PDF 只含隊名 The Bridge Builders。成員姓名、年級與照片放在 Git 忽略的本機檔案，只進入 `--desktop` 匯出的 30 頁送件用草稿。等參賽者本人完成公開站對話並填入可供評審開啟的連結後，再輸出送件版。[對話交接](docs/evidence/walkthrough/README.md)。
 
 ## 專案與文件
 
