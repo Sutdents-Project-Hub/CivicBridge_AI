@@ -7,10 +7,10 @@
 - Project slug：`civicbridge-ai`
 - Local Docker Compose project：`civicbridge_ai`
 - Stage：`competition`
-- Product type：`web`
+- Product type：Web 為主，另有 iOS／Android App
 - UI language：英文為預設（WAICY評審操作），繁體中文為可選語言
-- Bootstrap mode：`scaffold`（已由官方 initializer 建立可執行 Next.js）
-- Deployment：`planned`
+- Bootstrap mode：`executable`（Next.js、Expo）
+- Deployment：Web 使用 Vercel；App 目前為本機開發版
 - Team collaboration：`true`
 - Technology policy：未指定時採公司技術基線
 - Structure exception：無；使用固定 component root
@@ -22,6 +22,7 @@
 ## 元件
 
 - `web`：path=`web`，kind=`web`，framework=`Next.js`，package_manager=`pnpm`，quality=lint, typecheck, test, build，technology_source=`specified`
+- `app`：path=`app`，kind=`app`，framework=`Expo / React Native`，package_manager=`pnpm`，quality=typecheck, test, build。
 
 ## 功能領域
 
@@ -36,7 +37,7 @@
 
 ## 專案限制
 
-- 已獲 2026-11-27 開發授權，單一 web/ 實作；不建立獨立 backend／database
+- Web 為主要產品與競賽入口，App 是原生延伸，使用 Web 的共用 API。
 - WAICY 2026 AI Large Language Models/LLM & AI Agent 賽道，核心聚焦可操作 AI 服務與迭代
 - 強制資格與年齡/時間限制不得由 LLM 推測或放行；缺資料=待確認，不能視為合格
 - 不自動代替公益組織錄取、批准改班或發出承諾，僅提供媒合與人工確認建議
@@ -55,20 +56,20 @@
 
 ## 假設
 
-- 維持單一 Next.js Web 元件，Route Handlers 包含 server-side LLM proxy 與規則媒合；不為競賽額外建 NestJS 或 database
+- Next.js Route Handlers 負責 OpenAI proxy 與規則媒合；Expo App 經 HTTP 存取。
 - 已驗證 Node.js 24.16.0、pnpm 11.16.0、Next.js16.4.6、React19.3.0、TypeScript5.9.3
 - 已建立12筆匿名合成fixture，標示unreviewed，尚待人工校對；不對接即時志工平台或真正報名
 - 三種主要志工角色：未成年學生、上班族技能志工、銀髮志工；公益組織管理員另為審核者
 - 匿名 demo 不要求登入；互動資料以本機 session 為主，紀錄匯出須人工檢查與去識別化
 - 初期採規則+結構化結果+語意訊號的可解釋排序；未驗證前不宣稱公平、客觀或已校準
-- LLM主供應商已定OpenAI，預設gpt-5.4-mini、low effort，可配置gpt-5.4備援；已獲授權用自有key完成實際呼叫，部署平台未定
+- LLM主供應商已定OpenAI，預設gpt-5.4-mini、low effort，可配置gpt-5.4備援；已用自有金鑰完成 Web 的實際測試，部署資訊見 deployment.md
 - 真實青年志工 30–50 位、活動 10–20 種及 >=100 對候選比對為原企劃研究目標，並非已完成資料
 
 ## 未決定事項
 
 - 學生姓名、年齡、指導者與分工、實際受訪志工/公益組織同意與研究審查流程
 - 公開部署的持久／分散式額度保護、實際帳單費用（目前只留token用量，未查帳單）
-- 實際用於公開試用的部署網址與無痕視窗可操作性
+- App 商店帳號與簽章歸屬、公開隱私政策、實機與發行版本驗收
 - 是否可取得公益單位書面授權之真實活動內容、年齡規範、資格與排班資料
 - 評分權重及人工標準答案的共同制定與偏誤檢查
 - 是否有未成年人資料使用所需家長/監護人同意及適用隱私要求

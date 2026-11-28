@@ -19,7 +19,8 @@
 | [security-and-privacy.md](security-and-privacy.md) | 安全、秘密與權限 |
 | [research-ethics.md](research-ethics.md) | 未成年、匿名化、偏誤與人工確認 |
 | [decisions.md](decisions.md) | 技術決策與替代方案 |
-| [deployment.md](deployment.md) | 正式部署、測試及回滾 |
+| [deployment.md](deployment.md) | Web 部署與回滾、App 發行準備 |
+| [App README](../app/README.md) | 手機流程、本機執行、品質檢查 |
 
 ## 研究、競賽與交接
 

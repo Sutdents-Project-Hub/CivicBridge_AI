@@ -1,6 +1,6 @@
 # 給 Codex／Claude Code 的接手指南
 
-> **2026-11-27已實作本機首版。** 先讀根README確認實際版本／指令與waicy-evidence-and-iteration.md。OpenAI管線已存在但尚無真實key驗收，沒有部署。下方初始化指令保留為歷史，不可重建現有框架。
+> 先讀根 README 與實測文件。WAICY 以公開 Web 為主，原生 App 透過同一套 API 提供本機延伸。下方初始化指令保留作歷史紀錄。
 
 ## 讀檔順序（避免自作主張）
 
@@ -17,13 +17,13 @@
 ## 不可違反的行為
 
 - 勿將 P1/P2 當作 P0；先做能評審操作的真實 LLM 對話與三態媒合。
-- 不要默默創建 NestJS、PostgreSQL、CMS、App、Docker／Compose；只有 web/ component 被核准。
+- 已核准的執行元件是 `web/`、`app/`。共用 API 由 Next.js 負責；新增獨立服務之前先核對 ADR 與授權。
 - 不准讓 LLM 決定是否通過強制資格，亦不可把 unknown 解釋成通過。
 - 不得聲稱使用真實公益資料／30–50 位志工／100 個 pairs／高準確率，除非提供可檢驗的實際證據。
 - 真實未成年人的姓名、學校、電話、地址、聯絡資訊、身份文件與金鑰不得進 Git、Demo、Prompt log、公開對話。
 - 不做真實報名、錄取、聯繫組織或排班變更；這些需要正式授權與組織人工審核。
 - 不在未經授權下建立 GitHub repository、remote、push、部署或付費服務。
-- 使用既有學生專案初始化規則：component manifest 直接在 web/，單一 Git 根；依實際安裝後的版本更新 README。
+- 使用既有學生專案初始化規則：component manifest 直接在各自的元件根目錄，單一 Git 根；依實際安裝後的版本更新 README。
 
 ## 一個任務的標準交付
 

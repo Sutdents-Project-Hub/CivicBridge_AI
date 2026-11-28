@@ -42,3 +42,12 @@ CivicBridge AI 使用 Vercel Hobby。正式網址為 [civicbridge-volunteer.verc
 4. 版本發生問題時，在 Vercel 將上一個已驗證版本切回 Production。需要暫停模型請求時，把 `CIVICBRIDGE_PUBLIC_AI_ENABLED` 改為 `false` 並重新部署。
 
 11/28 匿名桌面、手機模擬、公開模型及 429 的驗收證據見 [公開站驗收](evidence/production-acceptance/README.md)。測試用合成資料，無須本機 Docker。
+
+## iOS／Android App
+
+1. 先讓預定的 HTTPS API 環境支援 `GET /api/mobile/v1/demo` 與 `POST /api/matches?presentation=mobile-v1`，並用相同合成檔案對照 Web 與 App 的資格判斷。發行後需保留舊版 App 所用契約；回滾 Web 前先確認目標版本相容。
+2. App 根目錄為 `app/`。在 EAS 的 `preview`、`production` 環境分別設定公開 HTTPS origin `EXPO_PUBLIC_API_URL`。確認 Expo project、Apple／Google 帳號與簽章歸屬，以及暫用識別名稱 `org.thebridgebuilders.civicbridge` 是否採用。 [Expo EAS 設定](https://docs.expo.dev/eas/json/)。
+3. 從 `app/` 使用 [eas.json](../app/eas.json) 的 `preview` 產生內測建置。以 iPhone 與 Android 實機確認鍵盤、多語、同意提示、AI 對話、三態結果、離線錯誤與重試。通過後以 `production` 建置簽署版本，經 TestFlight／Google Play 內部測試後安排送審。 [Expo 商店發行流程](https://docs.expo.dev/deploy/submit-to-app-stores/)。
+4. 送審前確認資料處理與保留政策，提供 App 內和商店可開啟的公開隱私政策，完成 App Privacy／Data safety、評審說明、截圖與測試。 [Apple 審查規範](https://developer.apple.com/app-store/review/guidelines/) · [Google Play Data safety](https://support.google.com/googleplay/android-developer/answer/10787469)。
+
+目前已有本機 App 與 EAS 設定。新版 API 發布、EAS 專案連結、簽章與商店提交仍待執行。

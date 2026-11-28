@@ -28,10 +28,13 @@ MatchCandidate：opportunity、opportunityId、eligibility、checks、score?、s
 |---|---|---|
 | GET /api/status | 無 | aiConfigured、model、reasoningEffort、promptVersion、profileEvidenceVersion、ruleVersion、fixtureVersion、publicAiEnabled |
 | GET /api/opportunities | 無 | opportunities、fixtureVersion |
+| GET /api/mobile/v1/demo | 無 | fixtureVersion、emptyProfile、雙語 opportunities、personas 與 credentials |
 | POST /api/matches | `{profile}`，confirmed=true | `{matches,fixtureVersion,ruleVersion}` |
 | POST /api/chat | `{messages:[{role:'user'\|'assistant',content}],profile,locale?:'zh'\|'en'}` | `{assistantMessage,profile,questions,evidence:[{field,quote}],meta:{model,configuredModel,responseId,reasoningEffort,usage,promptHash,attempts,fallbackUsed,promptVersion,schemaVersion,profileEvidenceVersion,ruleVersion,fixtureVersion,...}}` |
 
-所有 API 回應 no-store。POST 接受 application/json、最多24,000 bytes；chat 最多16則／單則2,500字元／合計12,000字元，最後一則須為user。UI保留完整本機對話，傳送最近16則。profile evidence 必須出自最新使用者回合的明確事實句；不確定、疑問、撤回、假設、任意歷史引用不更新資料。模型引用與支援句仍經 server-side 規則核對。confirmed profile 在 chat 中不被覆寫；修正須先在 UI 解鎖，再重新確認。
+原生 App 呼叫 `POST /api/matches?presentation=mobile-v1` 時，每項 check 額外回傳 `displayReason: {en, zh}`。規則結果與排序沿用同一份計算。TypeScript 契約見 `web/lib/domain/mobile.ts`。瀏覽器帶 Origin 時仍需符合原有同源檢查，原生請求可省略瀏覽器標頭。
+
+所有 API 回應 no-store。POST 接受 application/json、最多24,000 bytes；chat 最多16則／單則2,500字元／合計12,000字元，最後一則須為user。UI 保留完整工作階段對話。Web 傳最近 16 則，App 同時考量 UTF-8 JSON byte 上限、總字元數及則數後傳送近期對話。profile evidence 必須出自最新使用者回合的明確事實句；不確定、疑問、撤回、假設、任意歷史引用不更新資料。模型引用與支援句仍經 server-side 規則核對。confirmed profile 在 chat 中不被覆寫；修正須先在 UI 解鎖，再重新確認。
 
 OpenAI 實際負責擷取、意圖及活動／規則引用；assistantMessage 的主要內容由伺服器依模型意圖、規則結果與可信活動資料組合，不是整篇自由生成。LLM 不能新增活動或改規則。
 
@@ -51,6 +54,6 @@ OpenAI 實際負責擷取、意圖及活動／規則引用；assistantMessage �
 
 目前版本：fixture `synthetic-2026-11-27-v1`；rule `rules-2026-11-27-v3`；prompt `advisor-2026-11-27-v5`；schema `profile-v2`；profile evidence `evidence-2026-11-27-v3`。12 筆活動日期為 2026-12-04 至 12-06，均未人工校對。舊實驗紀錄保留原版本；見 `docs/evidence/live/` 索引及 `waicy-evidence-and-iteration.md`。
 
-對話、檔案與媒合僅在分頁記憶體，reload清除。Export JSON含版本、時間、訊息來源及引用，`publicSharingApproved:false`，只下載不公開。使用者須人工脫敏，沒有自動去識別保證。禁止真實個資／未成年日程／證照影像進公開Git。
+對話、檔案與媒合僅在瀏覽器分頁或 App 工作階段的記憶體，重載清除。Web 的 Export JSON含版本、時間、訊息來源及引用，`publicSharingApproved:false`，只下載不公開。使用者須人工脫敏，沒有自動去識別保證。禁止真實個資／未成年日程／證照影像進公開Git。
 
 語言：POST以Accept-Language判斷錯誤文（預設en，zh開頭為繁中）；有效chat請求的locale可覆蓋。英文畫面與AI說明使用相同活動／規則翻譯，原始使用者引用保留原語言。

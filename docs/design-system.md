@@ -75,3 +75,7 @@ Create a presentation in the 'Bento' theme, a modular tile grid in the style of 
 
 Use this theme for my slides. Ask me what the presentation is about first, then apply the theme to every slide.
 ```
+
+## 原生 App 介面
+
+沿用橋拱圖示、向日葵黃重點與清楚的資格文字。手機使用系統字體、安全區域、四個底部頁籤及原生活動詳情視窗。固定顯示檔案確認按鈕，讓使用者在長表單中也能找到下一步。

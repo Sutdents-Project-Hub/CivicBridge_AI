@@ -2,7 +2,7 @@
 
 Connecting the Right Volunteers to the Right Opportunities, with AI.
 
-**目前狀態：已實作可執行網站、三態規則、OpenAI Responses 串接與 Bento 介面。已以自有金鑰驗證本機 OpenAI 對話；正式環境的建置、金鑰與驗收流程見下方部署說明。** 最後核對：2026-11-28。
+**Web 是主要產品與 WAICY 展示入口。** 已上線的 Web 提供志工顧問、三態規則媒合與活動目錄；本機開發版新增 Expo／React Native App（iOS／Android），透過同一套 Next.js API 運作。App 及新增的雙語 API 尚待發布。
 
 ## 現在能做什麼
 
@@ -17,7 +17,7 @@ Connecting the Right Volunteers to the Right Opportunities, with AI.
 
 ## 本機執行
 
-實測環境：Node.js **24.16.0**、pnpm **11.16.0**；Next.js **16.4.6**、React **19.3.0**、TypeScript **5.9.3**。唯一 framework root 為 `web/`。
+實測環境：Node.js **24.16.0**、pnpm **11.16.0**；Next.js **16.4.6**、React **19.3.0**、TypeScript **5.9.3**。Web 的 framework root 為 `web/`。
 
 ```sh
 cd web
@@ -40,18 +40,30 @@ pnpm start
 
 `evaluate` 重跑並覆寫版本化的**合成規則對照**結果。`start` 啟動 production build，公開 AI 預設關閉；不代表已部署。
 
+### iOS／Android App
+
+先啟動上述 Web，再於另一個終端從專案根目錄執行。
+
+```sh
+cd app
+pnpm install --frozen-lockfile
+pnpm ios # Android 模擬器使用 pnpm android
+```
+
+App 支援英文／繁中、虛構角色、AI 顧問、手動檔案確認、活動目錄及三態媒合。實體手機連線、品質指令與環境設定見 [App README](app/README.md)，發布準備見 [部署說明](docs/deployment.md#iosandroid-app)。
+
 ## OpenAI 與資料邊界
 
 - 預設 `gpt-5.4-mini` + `OPENAI_REASONING_EFFORT=low`；SDK 7.64.0、Responses API、Structured Outputs、`store:false`、30 秒 timeout、0 SDK 自動重試；GPT-5/6 最多 4,096 output tokens。可配置 `OPENAI_FALLBACK_MODEL=gpt-5.4`，僅在暫時錯誤或模型輸出失敗時多試一次；認證、配額與無效請求不重送。
 - 模型擷取欄位、選擇對話意圖及活動／規則引用；伺服器以即時重算規則呈現資格說明，避免自由生成文字放行。
 - `OPENAI_API_KEY` 僅 server；其他額度設定見 [web/.env.example](web/.env.example)。本機基本額度為每分鐘 10 次、同時 2 次、每 process 100 次。
 - Production 以 Vercel Firewall 限制公開聊天流量，應用程式保留單一執行程序的額度控制。OpenAI 用量在供應商專案管理。
-- 對話存在分頁記憶體，重新整理即清除；傳送文字會交 OpenAI 處理。`store:false` 不表示供應商零保留。不要輸入真實姓名、學校、住址、電話或證照。
+- Web 與 App 各自在工作階段記憶體保存對話與檔案，重載或重設即清除；AI 聊天內容會交 OpenAI 處理。`store:false` 不表示供應商零保留。不要輸入真實姓名、學校、住址、電話或證照。
 - 匯出只下載到本機，需人工審查與去識別化後才可公開。沒有自動發布聊天記錄。
 
 ## 驗證與 WAICY 狀態
 
-- 95 項單元／API mock／模型介接測試通過；含年齡、缺資格、時間部分重疊、注入、解析失敗、限額與確認資料保護。
+- 96 項單元／API mock／模型介接測試通過；含年齡、缺資格、時間部分重疊、注入、解析失敗、限額與確認資料保護。
 - 最終production build通過35項瀏覽器回歸，涵蓋中英文、320–1440px、確認摘要、全部blocked、錯誤重試、延遲回覆與活動dialog；另驗證匯出、重設與基本可及性。不是實機iPhone／螢幕閱讀器驗收。
 - 20 個事先固定的合成候選情境已實跑 B0 關鍵字／V3 規則對照，結果見 [原始 JSON](docs/evidence/rule-evaluation-v3.json)。同 20 題另以 gpt-5.4-mini 不經規則引擎各跑 3 次：只給任務描述 43/60（12/48 次把不符合或缺資料判為 eligible），附上文字版規則 58/60（0/48），見 [model-baseline.json](docs/evidence/model-baseline.json)。標準答案未經獨立人工審核，不能視為真實準確率。
 - 四版 prompt 對同一組 20 題完成 80 次真實模型呼叫，完全符合作者預設檢查的題數為 12／13／14／15 題。實驗評估結構化草稿，另有整個 V3/V4 build 的同模型六題比較。[方法與逐案結果](docs/evidence/prompt-comparison.en.md)。
@@ -81,7 +93,7 @@ node design/waicy-deck/build.mjs --desktop
 
 ```text
 web/
-  app/             # 單頁流程與四個 server-side API
+  app/             # Web 介面與兩端共用的 server-side API
   components/      # Bento UI、中英文文案
   data/            # 12 筆合成活動、三個虛構角色
   lib/domain/      # Schema、三態規則與排序
@@ -89,6 +101,7 @@ web/
   scripts/         # 可重跑的合成規則對照
   tests/           # Domain／API mock tests
   package.json     # manifest 與 lockfile 直接位於 web/
+app/              # Expo／React Native 原生介面、獨立 manifest 與 lockfile
 design/waicy-deck/ # WAICY 英文簡報原始檔與建置腳本
 docs/              # 需求、架構、資料、設計、實測與參賽文件
   submission/      # 匯出的英文 PDF

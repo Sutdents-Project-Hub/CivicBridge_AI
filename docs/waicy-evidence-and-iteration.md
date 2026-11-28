@@ -4,7 +4,7 @@
 
 ## 現行版本與模型選擇
 
-- 單一 web/；Node24.16.0、pnpm11.16.0、Next16.4.6、React19.3.0。
+- 競賽 Web 實測版本為 Node 24.16.0、pnpm 11.16.0、Next.js 16.4.6、React 19.3.0。原生 App 為延伸開發，實測另列於本文末。
 - prompt `advisor-2026-11-27-v5`、schema `profile-v2`、來源驗證 `evidence-2026-11-28-v4`、規則 `rules-2026-11-27-v3`、活動 `synthetic-2026-11-27-v1`。
 - 主模型 `gpt-5.4-mini`、low effort；最終實測實際 snapshot 為 `gpt-5.4-mini-2026-03-17`。選用 mini 是依本作品結構化理解與受控說明的工作範圍及實際結果作工程判斷，沒有做跨模型盲測，也不聲稱最強／最便宜。
 - 配置 `gpt-5.4` 備援：只在特定錯誤或模型輸出失敗多試一次，不因認證、配額或無效請求重送。本次 live 沒有觸發備援，備援流程僅以 mock 驗證。
@@ -120,3 +120,12 @@ V3與V4使用相同gpt-4.1-mini、同六個保存的輸入、固定合成資料�
 - 活動均synthetic/unreviewed；沒有真實訪談、組織資格查驗、報名、錄取、聯繫或服務成效。
 - provider capture僅本機明確開啟，用於合成資料；正式環境停用。store:false不承諾零供應商保留，沒有查核實際帳單。
 - 公開網站 AI 對話驗收、活動人工校對、獨立使用者驗證、學生實際分工、學生本人執行的對話紀錄與送件仍未完成。GitHub push不等於部署驗收或競賽接受。
+
+## 原生 App 本機驗證
+
+2026-11-28 在 `feat/native-app` 以合成資料驗證，供本機 App 開發交接。
+
+- Web 的 `pnpm lint`、`pnpm typecheck`、`pnpm test`（96 項）與 `pnpm build` 通過。Playwright 從 `http://localhost:3014` 載入高中生並確認檔案，顯示 2 筆符合、1 筆待補資料、9 筆不符合。
+- App 的 frozen install、`pnpm typecheck`、`pnpm test`（2 項，涵蓋繁中 UTF-8 請求上限）、Expo 相容檢查及 Expo Doctor（20 項）通過；`pnpm build` 成功匯出 iOS 與 Android JavaScript 套件。
+- iPhone 17／iOS 26.4 在 Expo Go 跑通同一高中生案例、條件理由、繁中切換、監護欄位修改後清除舊結果。AI 無金鑰時仍能媒合。另用本機 OpenAI 協定替身確認傳送前同意、回覆及原文引用，無使用付費模型。
+- Android API 36 在 Expo Go 啟動並顯示原生顧問與從同一 API 取得的虛構角色，完成啟動冒煙檢查。Android 全流程、兩端實體手機、正式 AI 連線、簽署建置與商店審查待驗證。
