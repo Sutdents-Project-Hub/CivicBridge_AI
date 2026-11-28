@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { profileSchema, publicProfile } from "../../../lib/domain/schema";
 import { matchOpportunities, RULE_VERSION } from "../../../lib/domain/matching";
+import { checkCopy } from "../../../lib/domain/presentation";
+import type { MobileMatch } from "../../../lib/domain/mobile";
 import { opportunities, FIXTURE_VERSION } from "../../../data/opportunities";
 import {
   errorResponse,
@@ -25,11 +27,16 @@ export async function POST(request: Request) {
         "needs_confirmation",
         "請先核對並確認自述資料。",
       );
+    const matches = matchOpportunities(publicProfile(parsed.data.profile), opportunities);
+    const localized = new URL(request.url).searchParams.get("presentation") === "mobile-v1";
     return json({
-      matches: matchOpportunities(
-        publicProfile(parsed.data.profile),
-        opportunities,
-      ),
+      matches: localized ? matches.map((match): MobileMatch => ({
+        ...match,
+        checks: match.checks.map((check) => ({
+          ...check,
+          displayReason: { en: checkCopy(check, "en"), zh: checkCopy(check, "zh") },
+        })),
+      })) : matches,
       fixtureVersion: FIXTURE_VERSION,
       ruleVersion: RULE_VERSION,
     });

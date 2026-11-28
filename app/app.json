@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "CivicBridge AI",
+    "slug": "civicbridge-ai",
+    "version": "0.1.0",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "org.thebridgebuilders.civicbridge",
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "org.thebridgebuilders.civicbridge",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFB800",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      }
+    },
+    "plugins": [
+      "expo-font"
+    ]
+  }
+}

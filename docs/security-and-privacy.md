@@ -33,3 +33,10 @@
 - AI回應等待中不能解鎖檔案，資料修改亦使舊回應失效，避免舊confirmed回覆蓋過新草稿。
 - profile evidence 僅採最新使用者回合明確、非疑問／假設／不確定／撤回的原文；任意歷史引用不更新硬條件。旅行確認需明確城市與可前往陳述，居住或偏好地點不等於交通承諾。
 - provider evidence capture 預設關閉；僅 development 且明確設定 `CIVICBRIDGE_CAPTURE_SYNTHETIC_EVIDENCE=true` 時保存合成 request/result，不含 headers/key；production 不執行該保存路徑。不可因此改用真實個資測試。
+
+## 原生 App
+
+- `EXPO_PUBLIC_API_URL` 是公開 API 網址，會編入 App。發行版只接受 HTTPS；開發環境可使用本機或區域網路 HTTP。
+- App 使用同一組 Web API 限流、資格降級與輸入驗證。原生 HTTP 客戶端依既有契約可省略瀏覽器 Origin 標頭；既有跨站瀏覽器 POST 檢查仍適用。
+- 第一次傳送訊息前先取得單次工作階段的明確同意，提示訊息與檔案會由 OpenAI 處理。拒絕時仍可使用示範資料與規則媒合，重設工作階段會清除同意與草稿。
+- 正式上架使用的隱私政策網址、商店資料揭露及實機驗收見 [部署說明](deployment.md#iosandroid-app)。

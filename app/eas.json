@@ -1,0 +1,14 @@
+{
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "environment": "preview",
+      "node": "24.16.0"
+    },
+    "production": {
+      "distribution": "store",
+      "environment": "production",
+      "node": "24.16.0"
+    }
+  }
+}

@@ -84,3 +84,8 @@ AmeriCorps 與 UNV／ILO 原站拒絕自動讀取，因此簡報不引用其頁�
 - [臺北市十二年國民基本教育資訊網常見問答](https://12basic.tp.edu.tw/category/faq/faq_01/)（2026-11-28 讀取）：115 學年度基北區免試入學，111 學年度起入學者每學期服務滿 6 小時得 4 分、採計三學期、上限 12 分。只用來說明學生尋找服務機會的背景；本產品的示範活動不採計任何時數，也沒有宣稱參賽者適用該規定。
 - 簡報自 2026-11-28 起不再引用 Do Good Institute（R01）。
 - 官方交件規則採 [2026 年 10 月版 Guidebook](https://waicy-cdn.wholeren.cn/wp-content/uploads/2026/10/WAICY-2026-Guidebook-2.pdf)。
+
+## 原生 App 來源
+
+- Expo 官方 TypeScript 範本提供啟動入口與基礎設定，MIT 聲明見 [EXPO-TEMPLATE-LICENSE](../app/EXPO-TEMPLATE-LICENSE)。[Expo 範本工具](https://docs.expo.dev/more/create-expo/)。
+- 導覽列圖示使用 Expo 的 Ionicons，依其套件 MIT 授權。App 圖示由既有橋梁 SVG 轉為 PNG。[Ionicons 授權](https://github.com/ionic-team/ionicons/blob/main/LICENSE)。

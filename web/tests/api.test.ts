@@ -9,6 +9,8 @@ import { POST as chat } from "../app/api/chat/route";
 import { POST as matches } from "../app/api/matches/route";
 import { GET as status } from "../app/api/status/route";
 import { GET as catalog } from "../app/api/opportunities/route";
+import { GET as mobileDemo } from "../app/api/mobile/v1/demo/route";
+import type { MobileDemo, MobileMatches } from "../lib/domain/mobile";
 import { resetLimitsForTests, acquireChatPermit } from "../lib/server/limits";
 import { personas } from "../data/personas";
 import { emptyProfile } from "../lib/domain/schema";
@@ -54,6 +56,41 @@ beforeEach(() => {
   parse.mockReset();
 });
 describe("API validation and security", () => {
+  it("serves the same demo fixtures and rule decisions to the native app without browser headers", async () => {
+    const response = mobileDemo();
+    const demo: MobileDemo = await response.json();
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(demo.personas).toHaveLength(3);
+    expect(demo.opportunities.en).toHaveLength(12);
+    expect(demo.opportunities.en[1].title).toBe("Saturday coding workshop");
+    expect(demo.opportunities.zh[1].id).toBe(demo.opportunities.en[1].id);
+
+    const nativeRequest = (suffix: string, confirmed: boolean, origin?: string) =>
+      new Request(`http://localhost:3000/api/matches${suffix}`, {
+        method: "POST",
+        headers: { "content-type": "application/json", ...(origin ? { origin } : {}) },
+        body: JSON.stringify({ profile: { ...demo.personas[0].profile.en, confirmed } }),
+      });
+    const presentation = "?presentation=mobile-v1";
+    expect((await matches(nativeRequest(presentation, false))).status).toBe(409);
+    expect((await matches(nativeRequest(presentation, true, "https://other.example"))).status).toBe(403);
+    const nativeResponse = await matches(nativeRequest(presentation, true));
+    expect(nativeResponse.status).toBe(200);
+    const native: MobileMatches = await nativeResponse.json();
+    const original = await (await matches(nativeRequest("", true))).json();
+    expect(native.fixtureVersion).toBe(demo.fixtureVersion);
+    expect(native.matches.map((match) => ({
+      ...match,
+      checks: match.checks.map(({ displayReason, ...check }) => {
+        expect(displayReason.en).toBeTruthy();
+        expect(displayReason.zh).toBeTruthy();
+        return check;
+      }),
+    }))).toEqual(original.matches);
+    expect(native.matches.find((match) => match.opportunityId === "SYN-B")?.eligibility).toBe("eligible");
+    expect(native.matches.find((match) => match.opportunityId === "SYN-C")?.eligibility).toBe("blocked");
+  });
+
   it("status/catalog metadata no key leakage", async () => {
     expect(JSON.stringify(await (await status()).json())).not.toContain(
       "unit-test-placeholder",

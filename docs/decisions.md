@@ -1,6 +1,6 @@
 # Architecture Decision Records（ADR）
 
-> 文件狀態：初始設計決議及 2026-11-27 實作補記。現有單一 web 產品已可本機執行，並以合成資料完成多輪真實 API 對話；尚未部署、沒有真實志工評估。後續調整保留歷史原因與版本。
+> 歷史決策依時間保留，原生 App 與共用 API 的現行元件邊界見 ADR-013。
 
 ## ADR-001｜專案名稱
 
@@ -8,7 +8,7 @@
 - 理由：使用者明確更正專案名稱，避免誤用其他學生作品 CareKitchen。
 - 影響：全部文件與未來 GitHub Repo 不得使用原先誤寫名稱。
 
-## ADR-002｜單一 Web 元件，短期不建獨立後端
+## ADR-002｜初始以單一 Web 元件開發（元件範圍更新見 ADR-013）
 
 - 決定：以 web/（Next.js、TypeScript、pnpm）為唯一預計可執行 component；LLM 與規則檢查由 server-side Route Handlers 負責。
 - 理由：WAICY 優先驗收可互動 AI，額外 NestJS、PostgreSQL、worker 增加維護與交付風險。
@@ -71,3 +71,10 @@
 - 決定：profile evidence 只接受最新 user turn 中明確、非假設／疑問／不確定／撤回的事實；引用舊對話不能自行改寫現況。偏好或居住地點不代表能前往，travel pass 必須有明確可前往城市且與活動城市相符。
 - 理由：避免多輪對話中的過期、模糊或試探文字變成資格判斷依據。
 - 實作版本：`evidence-2026-11-27-v3`、`profile-v2`、`rules-2026-11-27-v3`。正向技能句 `My skills are ...` 曾被 server-side evidence guard 漏判；模型擷取正確，修正 guard 並加入正向／否定句回歸覆蓋。具體契約見 API 與媒合設計文件。
+
+## ADR-013｜Web 優先，原生 App 共用 Next.js API
+
+- 決定：新增 `app/`（Expo／React Native）承載 iOS、Android 操作。主要網站與競賽入口留在 `web/`，API、資格規則、活動資料與 OpenAI 整合由 Next.js 統一執行。
+- 理由：現有 Route Handlers 已具備兩端需要的伺服器能力。以版本化雙語合成資料與媒合呈現擴充契約，保持網站原有 API 呼叫方式。
+- 發行：Vercel 繼續從 `web/` 建置。App 可獨立建置，發行版連至支援 mobile v1 的同一 HTTPS API。App 的本機開發與商店發行分開驗收。
+- 未來拆分時機：登入、真實活動或報名資料、背景處理或 API 需要獨立部署時，再以明確責任與遷移計畫建立 `backend/`。

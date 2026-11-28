@@ -7,8 +7,8 @@
 - 目前階段：競賽／展示。部署平台：Vercel Hobby，設定與驗收見 `docs/deployment.md`。
 - Git repository 名稱：`CivicBridge_AI`。全新專案的初始 branch 為 `main`。
 
-- 產品型態：`web`
-- Bootstrap 模式：`scaffold`
+- 產品型態：Web 為主，另有 iOS／Android App
+- Bootstrap 模式：`executable`
 - 未指定技術時採公司基線：Node.js 24 LTS、TypeScript、pnpm；Web 使用 Next.js、APP 使用 React Native with Expo、CMS 使用 Payload CMS、Backend 使用 NestJS、Database 使用 PostgreSQL。
 - 結構例外：無；使用公司固定 component root。
 
@@ -25,7 +25,7 @@
 
 ### 專案限制
 
-- 已獲 2026-11-27 使用者明確開發授權；目前為單一 web/ 可執行產品開發，OpenAI API 為主要模型整合
+- Web 為主要產品與競賽入口；原生 App 重用同一套 Next.js API、OpenAI 管線與資格規則。
 - WAICY 2026 AI Large Language Models/LLM & AI Agent 賽道，核心聚焦可操作 AI 服務與迭代
 - 強制資格與年齡/時間限制不得由 LLM 推測或放行；缺資料=待確認，不能視為合格
 - 不自動代替公益組織錄取、批准改班或發出承諾，僅提供媒合與人工確認建議
@@ -55,7 +55,8 @@
 
 以自然語言理解、可審核的強制條件驗證及可解釋排序，幫助青年志工與公益組織找到合適服務機會；提供培訓、衝突替代建議及服務後回饋，人工保留最終決策權。
 
-- `web`：Web 前端；依 `Next.js` 的官方慣例維護，不可把其他元件的秘密或責任移入此處。
+- `web/`：Next.js 網站及 Web／App 共用 API，負責資格判定與伺服器端 OpenAI 整合。
+- `app/`：Expo／React Native iOS、Android 介面，透過 HTTP API 連線；可引用共用契約型別，執行時不匯入 `web/` 程式。
 
 - Repository 與新專案根目錄名稱維持 `CivicBridge_AI`；技術資源優先使用 `civicbridge-ai` 或平台既有慣例。
 - 新 repository 名稱使用 ASCII 品牌大小寫並以 `_` 分隔多字名稱；不得使用空白、句點或 `-`。Project slug 與一般多字技術名稱使用 lowercase kebab-case。
@@ -139,7 +140,7 @@
 
 - 介面以英文為預設，供WAICY評審直接操作；保留繁中切換，示範人物與規則說明亦須提供英文。
 - 產品的真正定位為智慧志工媒合助手，非 CareKitchen 或其他既有專案；不得沿用他們的測試結果、AI 金鑰、deploy URL 或真實資料。
-- P0 只需單一 web/；先不建立獨立 backend／worker／database／CMS。添加新執行元件需紀錄 ADR 並取得相應核准。
+- WAICY P0 維持 Web 公開展示；已核准 `app/` 作為延伸客戶端，見 ADR-013。API 與規則保留在 `web/`。新增獨立 backend／worker／database／CMS 等執行元件需紀錄 ADR 並取得相應核准。
 - LLM 只負責理解、追問與以已驗證資料解釋。年齡、必備資格、完整時段、活動狀態交由 deterministic rule engine；unknown=needs_info，不是 eligible。
 - 志工條件與組織規則需要來源證據。示範合成資料不可被稱為真實招募，媒合分數不是錄取率。
 - 不能自行核准組織資格、錄取、排班、聯繫或證明；未成年人的行程、真實個資與證照不得公開。
