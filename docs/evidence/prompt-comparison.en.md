@@ -32,7 +32,7 @@ On November 28, 2026, the four saved advisor prompts completed **80 real model c
 
 - [Six-input before/after comparison](paired-comparison.en.md) changes both prompt and server build. Use it to illustrate what a volunteer saw.
 - [20 rule cases](rule-evaluation-v3.json) exercise the deterministic decision layer. [Model baseline](model-baseline.json) tests whether the same model can make the decision on its own.
-- [Public browser acceptance](production-acceptance/README.md) measures the deployed experience with test personas. The procedures and denominators are separate.
+- [Public site checks](production-acceptance/README.en.md) measures the deployed experience with test personas. The procedures and denominators are separate.
 
 ## Reproduce
 

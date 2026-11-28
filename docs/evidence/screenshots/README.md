@@ -4,7 +4,7 @@ All images are genuine local browser captures. People and activities are **synth
 
 Recommended story: **01 → 02 → 03 → 05 → 06 → 09 → 14 → 16 → 18**. Use the full desktop AI images for readable quotations; 17 is a scrollable mobile excerpt, not the whole response. The final 12-turn [readable transcript](../final-chat.en.md) and [raw JSON](../live/final-conversation.json) supply complete text.
 
-AI captures use gpt-5.4-mini-2026-03-17, low effort, prompt advisor-2026-11-27-v5, evidence-v3, rules-v3. The 12-turn and persona sessions were development-server captures; the additional mobile AI capture used the local production build temporarily enabled for that test. Deployment remains pending. The final CSS change only stacks the mobile hero; it does not change model behavior. Captures may show a scrolled conversation region. Source and SHA-256 are in [manifest.json](manifest.json).
+AI captures use gpt-5.4-mini-2026-03-17, low effort, prompt advisor-2026-11-27-v5, evidence-v3, rules-v3. The 12-turn and persona sessions were development-server captures; the additional mobile AI capture used the local production build temporarily enabled for that test. These captures date from 27 November, before the public deployment. The final CSS change only stacks the mobile hero; it does not change model behavior. Captures may show a scrolled conversation region. Source and SHA-256 are in [manifest.json](manifest.json).
 
 | Image | English caption | Source / context |
 |---|---|---|

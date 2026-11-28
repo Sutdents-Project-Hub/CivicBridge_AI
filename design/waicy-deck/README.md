@@ -1,6 +1,6 @@
 # WAICY 2026 LLM & AI Agent 英文簡報（正式 PDF 原始檔）
 
-成品有兩份：[公開版](../../docs/submission/LLM_High_CivicBridgeAI.pdf) 29 頁；`--desktop` 匯出的**送件草稿** 30 頁（多封面成員與團隊分工頁）。16:9、英文、可點擊連結。版面依 [設計系統](../../docs/design-system.md) 的 Bento 原始 prompt。
+成品有兩份：[公開版](../../docs/submission/LLM_High_CivicBridgeAI.pdf) 30 頁；`--desktop` 匯出的**送件版** 31 頁（多封面成員與團隊分工頁）。16:9、英文、可點擊連結。版面依 [設計系統](../../docs/design-system.md) 的 Bento 原始 prompt。
 
 ## 重新產生
 
@@ -24,7 +24,7 @@ node design/waicy-deck/build.mjs --shots <目錄>   # 逐頁 PNG 供人工檢視
 
 ## 內容用語
 
-依 2026-11-27 使用者指示，AI 協作另由隊伍說明。套用真實參賽者紀錄前，PDF 第 16 頁標示「Participant chat pending」，既有對話連結明示為瀏覽器測試。套用流程見[對話交接](../../docs/evidence/walkthrough/README.md)。
+依 2026-11-27 使用者指示，PDF 不放 AI 代理操作或 AI 協作說明（由隊伍另寫文件）。2026-11-28 起 PDF 以中性的「Chat history」標示對話連結；沒有參賽者紀錄時連到 [walkthrough](../../docs/evidence/walkthrough/README.md) 的瀏覽器操作逐字稿，逐字稿本身如實寫明由程式操作。不得把該紀錄寫成學生或志工本人所做；Guidebook 要求的是參賽者與最終版助理的對話，送件前應依同一份說明換成參賽者紀錄（頁面與連結自動切換）。資料範圍（示範活動目錄、未經試行）保留在限制與結果頁。
 
 ## 學生與團隊資料
 
@@ -33,7 +33,7 @@ node design/waicy-deck/build.mjs --shots <目錄>   # 逐頁 PNG 供人工檢視
 - 照片原檔與裁切結果放在 `private/`（Git 忽略）。重裁：`swift design/waicy-deck/portraits.swift <原檔> <輸出.jpg> ...`。
 - Repository 是公開的。姓名、照片、Email、學校、電話不得進 Git；送件版不放 Email、學校、隊號與電話（使用者指示）。
 - 團隊頁寫的是簡報、Demo 與問答的**負責範圍**，不是「誰寫了哪段程式」；學生須能解說自己的部分。沒有發生過的貢獻不可寫入。
-- `inspiration`（選填）會取代第 4 頁的設計動機文字，不可代學生編寫。
+- `inspiration`（選填）會取代第 3 頁「What inspired it」的第一段文字（約 150 個英文字元以內），不可代學生編寫。
 
 ## 檔案
 
@@ -51,30 +51,31 @@ node design/waicy-deck/build.mjs --shots <目錄>   # 逐頁 PNG 供人工檢視
 
 ## 頁面與證據對照
 
-桌面草稿第 29 頁為團隊與分工，References 在第 30 頁。公開版 References 在第 29 頁。
+送件版第 30 頁為團隊與分工，References 在第 31 頁。公開版沒有團隊頁，References 在第 30 頁。
 
 | 頁 | 段落 | 主要來源 |
 |---:|---|---|
 | 1 | 封面、成員（送件版）與連結 | README、部署文件、team.local.json |
-| 2 | 一頁總覽、QR、跳頁 | 其他頁面摘要；數字同第 21 頁 |
-| 3 | Motivation | 台灣衛福部 2026、Do Good Institute 2023、NCVO 2023 |
+| 2 | 一頁總覽、QR、跳頁 | 其他頁面摘要；prompt-comparison、rule-evaluation-v3.json |
+| 3 | Motivation（虛構學生情境、障礙研究、規模） | NCVO 2023、台灣衛福部 2026、Do Good Institute 2023 |
 | 4 | Problem statement | project-overview.md、TravelPlanner 2024、OWASP 2025、UNICEF 2025 |
 | 5 | Specific AI service | web/lib、walkthrough 第 1 輪 |
-| 6 | 活動目錄與七種硬性檢查 | web/data/opportunities.ts（建置時讀取）、web/lib/domain/matching.ts |
+| 6 | 活動目錄與七種硬性檢查 | web/data/opportunities.ts（建置時讀取）、catalogue.en.md、matching.ts |
 | 7–8 | Advisor design、系統 prompt 與第 1 輪結果 | web/lib/server/chat.ts、prompt v5（建置時比對引句）、walkthrough/raw.json |
 | 9 | Users 與追問原文 | requirements.md、persona-conversations.json、user-testing-final.json |
 | 10 | Personalisation | persona-conversations.json；高中生以 rules v3 重算（eligible 2、needs_info 1、blocked 9）；截圖 14 |
 | 11–15 | 使用者操作五步 | walkthrough/ 的公開站截圖與紀錄 |
-| 16 | Chat history／chatbot | walkthrough/session.json，或桌面版已分享的參賽者逐字稿 |
-| 17 | 迭代流程與數量 | iteration-summary.en.md、browser-check-v1／v3.json、model-baseline.json |
-| 18 | Prompt 修訂 | live/prompt-advisor-v2.txt 至 v5.txt（字數以空白分詞）、profile-evidence.ts |
-| 19 | v3／v4 原文與六題摘要 | live/paired-v3-v4.json（建置時讀檔）、paired-comparison.en.md |
+| 16 | Chat history／chatbot | walkthrough/session.json，或送件版已分享的參賽者逐字稿 |
+| 17 | 迭代流程與進展 | iteration-summary.en.md、browser-check-v1／v3.json、`pnpm test` |
+| 18–19 | 四回合：idea、prompt、result、error analysis | prompt-advisor-v2～v5.txt（建置時比對引句）、prompt-comparison-v2-v5.json（輸出與增減題數於建置時計算） |
 | 20 | 四版固定模型 prompt 對照 | prompt-comparison.en.md、live/prompt-comparison-v2-v5.json |
-| 21 | 錯誤分析 | user-testing-initial／final、inspector-review.md |
-| 22–23 | 對照實驗 | model-baseline.json、rule-evaluation-v3.json（建置時讀檔） |
-| 24–28 | 原創性、既有服務對照、限制、未來、結論 | decisions／research-ethics／security 文件、web/lib/domain/schema.ts（無姓名與性別欄位）；未來事項皆為規劃 |
-| 29 | 團隊與分工（送件版） | team.local.json |
-| 30 | References（公開版 29） | sources-and-licenses.md |
+| 21 | v3／v4 原文與六題摘要（程式與 prompt 同時變更） | live/paired-v3-v4.json（建置時讀檔）、paired-comparison.en.md |
+| 22 | 錯誤分析 | user-testing-initial／final、inspector-review.md、production-acceptance、api.test.ts |
+| 23–24 | 對照實驗 | model-baseline.json、rule-evaluation-v3.json（建置時讀檔） |
+| 25–26 | 原創性、既有服務與第三方區分 | web/lib、新北市志願服務整合資訊平臺公開頁面 |
+| 27–29 | 限制、未來、結論 | research-ethics／security 文件、web/lib/domain/schema.ts（無姓名與性別欄位）；未來事項皆為規劃 |
+| 30 | 團隊與分工（送件版） | team.local.json |
+| 31 | References（公開版 30） | sources-and-licenses.md；設計方法 credit 保留在該檔與 design-system.md |
 
 模型只回傳資料（資料草稿、要追問的欄位、意圖、活動與規則 ID）；使用者看到的回覆全部由伺服器以固定文字組成（chat.ts）。改寫頁面時不可寫成模型自行撰寫問題或回覆。
 

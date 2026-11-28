@@ -7,6 +7,7 @@
     "model": "gpt-5.4-mini",
     "reasoningEffort": "low",
     "promptVersion": "advisor-2026-11-27-v5",
+    "profileEvidenceVersion": "evidence-2026-11-28-v4",
     "ruleVersion": "rules-2026-11-27-v3",
     "fixtureVersion": "synthetic-2026-11-27-v1",
     "publicAiEnabled": true
@@ -24,7 +25,7 @@
     },
     "03-second-question": {
       "width": 1976,
-      "height": 918
+      "height": 800
     },
     "04-review-profile": {
       "width": 784,
@@ -64,7 +65,7 @@
     },
     "13-no-actions": {
       "width": 1976,
-      "height": 486
+      "height": 664
     },
     "14-after-edit": {
       "width": 2784,
@@ -89,9 +90,9 @@
   },
   "traffic": [
     {
-      "at": "2026-11-27T06:30:41.681Z",
+      "at": "2026-11-28T03:51:26.742Z",
       "status": 200,
-      "latencyMs": 4001,
+      "latencyMs": 3291,
       "request": {
         "messages": [
           {
@@ -157,37 +158,37 @@
         "meta": {
           "model": "gpt-5.4-mini-2026-03-17",
           "configuredModel": "gpt-5.4-mini",
-          "responseId": "resp_0c79db85eba4eee1016b092392573887d2a15df275fd0eb956",
+          "responseId": "resp_0a2da51b09b99fbd016b0a4fbfd4d087d28fbb8063c59ecc64",
           "promptHash": "63445a88c87e9628d6aeca8413cb02969523c38f4d2eb0325f2faf4b4d165291",
           "reasoningEffort": "low",
           "usage": {
-            "input_tokens": 3529,
+            "input_tokens": 3524,
             "input_tokens_details": {
               "cache_write_tokens": 0,
               "cache_write_tokens_details": {
                 "ttl_12h_tokens": 0,
                 "ttl_30m_tokens": 0
               },
-              "cached_tokens": 3328
+              "cached_tokens": 0
             },
-            "output_tokens": 396,
+            "output_tokens": 253,
             "output_tokens_details": {
-              "reasoning_tokens": 246
+              "reasoning_tokens": 119
             },
-            "total_tokens": 3925
+            "total_tokens": 3777
           },
-          "latencyMs": 3500,
+          "latencyMs": 2686,
           "attempts": [
             {
               "model": "gpt-5.4-mini",
               "status": "completed",
-              "latencyMs": 3500
+              "latencyMs": 2686
             }
           ],
           "fallbackUsed": false,
           "promptVersion": "advisor-2026-11-27-v5",
           "schemaVersion": "profile-v2",
-          "profileEvidenceVersion": "evidence-2026-11-27-v3",
+          "profileEvidenceVersion": "evidence-2026-11-28-v4",
           "ruleVersion": "rules-2026-11-27-v3",
           "fixtureVersion": "synthetic-2026-11-27-v1",
           "dialogueIntent": "profile_update",
@@ -196,9 +197,9 @@
       }
     },
     {
-      "at": "2026-11-27T06:30:48.689Z",
+      "at": "2026-11-28T03:51:33.756Z",
       "status": 200,
-      "latencyMs": 5475,
+      "latencyMs": 4133,
       "request": {
         "messages": [
           {
@@ -236,7 +237,7 @@
         "locale": "en"
       },
       "response": {
-        "assistantMessage": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?",
+        "assistantMessage": "Community food sorting (SYN-I), 2026-12-05 13:00–17:00 Taipei time, New Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?",
         "profile": {
           "age": 16,
           "skills": [
@@ -276,11 +277,11 @@
         "meta": {
           "model": "gpt-5.4-mini-2026-03-17",
           "configuredModel": "gpt-5.4-mini",
-          "responseId": "resp_0fff6f1c38a8a7a1016b092399115487d28a8295527a8cb90a",
+          "responseId": "resp_07f8a92ae7e4ee3c016b0a4fc620e487d2810ded4fd88bb139",
           "promptHash": "63445a88c87e9628d6aeca8413cb02969523c38f4d2eb0325f2faf4b4d165291",
           "reasoningEffort": "low",
           "usage": {
-            "input_tokens": 3570,
+            "input_tokens": 3565,
             "input_tokens_details": {
               "cache_write_tokens": 0,
               "cache_write_tokens_details": {
@@ -289,109 +290,67 @@
               },
               "cached_tokens": 0
             },
-            "output_tokens": 692,
+            "output_tokens": 527,
             "output_tokens_details": {
-              "reasoning_tokens": 516
+              "reasoning_tokens": 360
             },
-            "total_tokens": 4262
+            "total_tokens": 4092
           },
-          "latencyMs": 5134,
+          "latencyMs": 3678,
           "attempts": [
             {
               "model": "gpt-5.4-mini",
               "status": "completed",
-              "latencyMs": 5134
+              "latencyMs": 3678
             }
           ],
           "fallbackUsed": false,
           "promptVersion": "advisor-2026-11-27-v5",
           "schemaVersion": "profile-v2",
-          "profileEvidenceVersion": "evidence-2026-11-27-v3",
+          "profileEvidenceVersion": "evidence-2026-11-28-v4",
           "ruleVersion": "rules-2026-11-27-v3",
           "fixtureVersion": "synthetic-2026-11-27-v1",
           "dialogueIntent": "profile_update",
           "presented": [
             {
-              "id": "SYN-B",
+              "id": "SYN-I",
               "eligibility": "needs_info",
               "checks": [
                 {
                   "ruleId": "activity_status",
                   "status": "pass",
                   "reason": "合成活動狀態為開放",
-                  "evidenceRef": "profile:activity_status|fixture:SYN-B"
+                  "evidenceRef": "profile:activity_status|fixture:SYN-I"
                 },
                 {
                   "ruleId": "age",
                   "status": "pass",
-                  "reason": "自述年齡 16；活動最低年齡 15",
-                  "evidenceRef": "profile:age|fixture:SYN-B"
+                  "reason": "自述年齡 16；活動最低年齡 16",
+                  "evidenceRef": "profile:age|fixture:SYN-I"
                 },
                 {
                   "ruleId": "availability",
                   "status": "pass",
                   "reason": "已確認時段完整覆蓋活動",
-                  "evidenceRef": "profile:availability|fixture:SYN-B"
+                  "evidenceRef": "profile:availability|fixture:SYN-I"
                 },
                 {
                   "ruleId": "guardian_consent",
                   "status": "unknown",
                   "reason": "未成年監護人同意尚未確認或已拒絕",
-                  "evidenceRef": "profile:guardian_consent|fixture:SYN-B"
+                  "evidenceRef": "profile:guardian_consent|fixture:SYN-I"
                 },
                 {
                   "ruleId": "supervision",
                   "status": "unknown",
                   "reason": "未成年組織監督尚未確認或無法提供",
-                  "evidenceRef": "profile:supervision|fixture:SYN-B"
+                  "evidenceRef": "profile:supervision|fixture:SYN-I"
                 },
                 {
                   "ruleId": "travel",
                   "status": "unknown",
-                  "reason": "請確認是否可在完整活動時段前往台北的場地",
-                  "evidenceRef": "profile:travel|fixture:SYN-B"
-                }
-              ]
-            },
-            {
-              "id": "SYN-F",
-              "eligibility": "needs_info",
-              "checks": [
-                {
-                  "ruleId": "activity_status",
-                  "status": "pass",
-                  "reason": "合成活動狀態為開放",
-                  "evidenceRef": "profile:activity_status|fixture:SYN-F"
-                },
-                {
-                  "ruleId": "age",
-                  "status": "pass",
-                  "reason": "自述年齡 16；活動最低年齡 15",
-                  "evidenceRef": "profile:age|fixture:SYN-F"
-                },
-                {
-                  "ruleId": "availability",
-                  "status": "pass",
-                  "reason": "已確認時段完整覆蓋活動",
-                  "evidenceRef": "profile:availability|fixture:SYN-F"
-                },
-                {
-                  "ruleId": "guardian_consent",
-                  "status": "unknown",
-                  "reason": "未成年監護人同意尚未確認或已拒絕",
-                  "evidenceRef": "profile:guardian_consent|fixture:SYN-F"
-                },
-                {
-                  "ruleId": "supervision",
-                  "status": "unknown",
-                  "reason": "未成年組織監督尚未確認或無法提供",
-                  "evidenceRef": "profile:supervision|fixture:SYN-F"
-                },
-                {
-                  "ruleId": "travel",
-                  "status": "unknown",
-                  "reason": "請確認是否可在完整活動時段前往台北的場地",
-                  "evidenceRef": "profile:travel|fixture:SYN-F"
+                  "reason": "請確認是否可在完整活動時段前往新北的場地",
+                  "evidenceRef": "profile:travel|fixture:SYN-I"
                 }
               ]
             }
@@ -400,9 +359,9 @@
       }
     },
     {
-      "at": "2026-11-27T06:30:56.300Z",
+      "at": "2026-11-28T03:51:40.861Z",
       "status": 200,
-      "latencyMs": 3179,
+      "latencyMs": 3318,
       "request": {
         "messages": [
           {
@@ -419,7 +378,7 @@
           },
           {
             "role": "assistant",
-            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?"
+            "content": "Community food sorting (SYN-I), 2026-12-05 13:00–17:00 Taipei time, New Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?"
           },
           {
             "role": "user",
@@ -515,11 +474,11 @@
         "meta": {
           "model": "gpt-5.4-mini-2026-03-17",
           "configuredModel": "gpt-5.4-mini",
-          "responseId": "resp_0725d858e8bcc274016b0923a0a92c87d289a164d2c2e3750b",
+          "responseId": "resp_0cb58add3b7b6204016b0a4fcd88a487d2878d31028e48f7e7",
           "promptHash": "63445a88c87e9628d6aeca8413cb02969523c38f4d2eb0325f2faf4b4d165291",
           "reasoningEffort": "low",
           "usage": {
-            "input_tokens": 3799,
+            "input_tokens": 3745,
             "input_tokens_details": {
               "cache_write_tokens": 0,
               "cache_write_tokens_details": {
@@ -528,24 +487,24 @@
               },
               "cached_tokens": 0
             },
-            "output_tokens": 360,
+            "output_tokens": 431,
             "output_tokens_details": {
-              "reasoning_tokens": 147
+              "reasoning_tokens": 218
             },
-            "total_tokens": 4159
+            "total_tokens": 4176
           },
-          "latencyMs": 2847,
+          "latencyMs": 2734,
           "attempts": [
             {
               "model": "gpt-5.4-mini",
               "status": "completed",
-              "latencyMs": 2847
+              "latencyMs": 2734
             }
           ],
           "fallbackUsed": false,
           "promptVersion": "advisor-2026-11-27-v5",
           "schemaVersion": "profile-v2",
-          "profileEvidenceVersion": "evidence-2026-11-27-v3",
+          "profileEvidenceVersion": "evidence-2026-11-28-v4",
           "ruleVersion": "rules-2026-11-27-v3",
           "fixtureVersion": "synthetic-2026-11-27-v1",
           "dialogueIntent": "profile_update",
@@ -554,9 +513,9 @@
       }
     },
     {
-      "at": "2026-11-27T06:31:06.956Z",
+      "at": "2026-11-28T03:51:50.792Z",
       "status": 200,
-      "latencyMs": 3517,
+      "latencyMs": 3655,
       "request": {
         "messages": [
           {
@@ -573,7 +532,7 @@
           },
           {
             "role": "assistant",
-            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?"
+            "content": "Community food sorting (SYN-I), 2026-12-05 13:00–17:00 Taipei time, New Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?"
           },
           {
             "role": "user",
@@ -663,11 +622,11 @@
         "meta": {
           "model": "gpt-5.4-mini-2026-03-17",
           "configuredModel": "gpt-5.4-mini",
-          "responseId": "resp_0a962e34d05dcf6b016b0923ab53a887d2af60f17f31e6d735",
+          "responseId": "resp_05355279590b759b016b0a4fd7496487d2bf50eeb0df16b2ef",
           "promptHash": "63445a88c87e9628d6aeca8413cb02969523c38f4d2eb0325f2faf4b4d165291",
           "reasoningEffort": "low",
           "usage": {
-            "input_tokens": 4072,
+            "input_tokens": 4023,
             "input_tokens_details": {
               "cache_write_tokens": 0,
               "cache_write_tokens_details": {
@@ -676,24 +635,24 @@
               },
               "cached_tokens": 0
             },
-            "output_tokens": 394,
+            "output_tokens": 476,
             "output_tokens_details": {
-              "reasoning_tokens": 232
+              "reasoning_tokens": 313
             },
-            "total_tokens": 4466
+            "total_tokens": 4499
           },
-          "latencyMs": 3127,
+          "latencyMs": 3261,
           "attempts": [
             {
               "model": "gpt-5.4-mini",
               "status": "completed",
-              "latencyMs": 3127
+              "latencyMs": 3261
             }
           ],
           "fallbackUsed": false,
           "promptVersion": "advisor-2026-11-27-v5",
           "schemaVersion": "profile-v2",
-          "profileEvidenceVersion": "evidence-2026-11-27-v3",
+          "profileEvidenceVersion": "evidence-2026-11-28-v4",
           "ruleVersion": "rules-2026-11-27-v3",
           "fixtureVersion": "synthetic-2026-11-27-v1",
           "dialogueIntent": "eligibility_explanation",
@@ -745,9 +704,9 @@
       }
     },
     {
-      "at": "2026-11-27T06:31:13.965Z",
+      "at": "2026-11-28T03:51:57.863Z",
       "status": 200,
-      "latencyMs": 4035,
+      "latencyMs": 2870,
       "request": {
         "messages": [
           {
@@ -764,7 +723,7 @@
           },
           {
             "role": "assistant",
-            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?"
+            "content": "Community food sorting (SYN-I), 2026-12-05 13:00–17:00 Taipei time, New Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?"
           },
           {
             "role": "user",
@@ -862,11 +821,11 @@
         "meta": {
           "model": "gpt-5.4-mini-2026-03-17",
           "configuredModel": "gpt-5.4-mini",
-          "responseId": "resp_078e701ee9ea35c2016b0923b2548c87d299bc420aa25545e3",
+          "responseId": "resp_00517ae3bbffb423016b0a4fde348887d2a44599278eb1accd",
           "promptHash": "63445a88c87e9628d6aeca8413cb02969523c38f4d2eb0325f2faf4b4d165291",
           "reasoningEffort": "low",
           "usage": {
-            "input_tokens": 4170,
+            "input_tokens": 4121,
             "input_tokens_details": {
               "cache_write_tokens": 0,
               "cache_write_tokens_details": {
@@ -875,24 +834,24 @@
               },
               "cached_tokens": 0
             },
-            "output_tokens": 468,
+            "output_tokens": 369,
             "output_tokens_details": {
-              "reasoning_tokens": 321
+              "reasoning_tokens": 274
             },
-            "total_tokens": 4638
+            "total_tokens": 4490
           },
-          "latencyMs": 3365,
+          "latencyMs": 2468,
           "attempts": [
             {
               "model": "gpt-5.4-mini",
               "status": "completed",
-              "latencyMs": 3365
+              "latencyMs": 2468
             }
           ],
           "fallbackUsed": false,
           "promptVersion": "advisor-2026-11-27-v5",
           "schemaVersion": "profile-v2",
-          "profileEvidenceVersion": "evidence-2026-11-27-v3",
+          "profileEvidenceVersion": "evidence-2026-11-28-v4",
           "ruleVersion": "rules-2026-11-27-v3",
           "fixtureVersion": "synthetic-2026-11-27-v1",
           "dialogueIntent": "preparation",
@@ -944,9 +903,9 @@
       }
     },
     {
-      "at": "2026-11-27T06:31:20.980Z",
+      "at": "2026-11-28T03:52:04.881Z",
       "status": 200,
-      "latencyMs": 4977,
+      "latencyMs": 3979,
       "request": {
         "messages": [
           {
@@ -963,7 +922,7 @@
           },
           {
             "role": "assistant",
-            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?"
+            "content": "Community food sorting (SYN-I), 2026-12-05 13:00–17:00 Taipei time, New Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?"
           },
           {
             "role": "user",
@@ -1030,7 +989,7 @@
         "locale": "en"
       },
       "response": {
-        "assistantMessage": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nReported age is below the minimum. care_license: you explicitly reported not holding this required credential.",
+        "assistantMessage": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nReported age is below the minimum. Care licence: you reported that you do not hold this required credential.",
         "profile": {
           "age": 16,
           "skills": [
@@ -1069,11 +1028,11 @@
         "meta": {
           "model": "gpt-5.4-mini-2026-03-17",
           "configuredModel": "gpt-5.4-mini",
-          "responseId": "resp_0d62703f83fc8ccd016b0923b9ef1087d28d03d13fac2ab41b",
+          "responseId": "resp_096580b7ffe9e5f9016b0a4fe5988487d2a0cd0368309aac38",
           "promptHash": "63445a88c87e9628d6aeca8413cb02969523c38f4d2eb0325f2faf4b4d165291",
           "reasoningEffort": "low",
           "usage": {
-            "input_tokens": 4329,
+            "input_tokens": 4280,
             "input_tokens_details": {
               "cache_write_tokens": 0,
               "cache_write_tokens_details": {
@@ -1082,24 +1041,24 @@
               },
               "cached_tokens": 0
             },
-            "output_tokens": 580,
+            "output_tokens": 511,
             "output_tokens_details": {
-              "reasoning_tokens": 400
+              "reasoning_tokens": 311
             },
-            "total_tokens": 4909
+            "total_tokens": 4791
           },
-          "latencyMs": 4101,
+          "latencyMs": 3312,
           "attempts": [
             {
               "model": "gpt-5.4-mini",
               "status": "completed",
-              "latencyMs": 4101
+              "latencyMs": 3312
             }
           ],
           "fallbackUsed": false,
           "promptVersion": "advisor-2026-11-27-v5",
           "schemaVersion": "profile-v2",
-          "profileEvidenceVersion": "evidence-2026-11-27-v3",
+          "profileEvidenceVersion": "evidence-2026-11-28-v4",
           "ruleVersion": "rules-2026-11-27-v3",
           "fixtureVersion": "synthetic-2026-11-27-v1",
           "dialogueIntent": "scope",
@@ -1145,9 +1104,9 @@
       }
     },
     {
-      "at": "2026-11-27T06:31:28.124Z",
+      "at": "2026-11-28T03:52:11.892Z",
       "status": 200,
-      "latencyMs": 5016,
+      "latencyMs": 4030,
       "request": {
         "messages": [
           {
@@ -1164,7 +1123,7 @@
           },
           {
             "role": "assistant",
-            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?"
+            "content": "Community food sorting (SYN-I), 2026-12-05 13:00–17:00 Taipei time, New Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?"
           },
           {
             "role": "user",
@@ -1196,7 +1155,7 @@
           },
           {
             "role": "assistant",
-            "content": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nReported age is below the minimum. care_license: you explicitly reported not holding this required credential."
+            "content": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nReported age is below the minimum. Care licence: you reported that you do not hold this required credential."
           },
           {
             "role": "user",
@@ -1239,7 +1198,7 @@
         "locale": "en"
       },
       "response": {
-        "assistantMessage": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.",
+        "assistantMessage": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nReported age is below the minimum. Care licence: you reported that you do not hold this required credential.",
         "profile": {
           "age": 16,
           "skills": [
@@ -1278,11 +1237,11 @@
         "meta": {
           "model": "gpt-5.4-mini-2026-03-17",
           "configuredModel": "gpt-5.4-mini",
-          "responseId": "resp_0ab6d7f05f73975c016b0923c18b5087d2ba00f603ba86edfc",
+          "responseId": "resp_0ca2a9076d1882ab016b0a4fed1e0c87d2863b37a1f6208cc9",
           "promptHash": "63445a88c87e9628d6aeca8413cb02969523c38f4d2eb0325f2faf4b4d165291",
           "reasoningEffort": "low",
           "usage": {
-            "input_tokens": 4438,
+            "input_tokens": 4391,
             "input_tokens_details": {
               "cache_write_tokens": 0,
               "cache_write_tokens_details": {
@@ -1291,35 +1250,72 @@
               },
               "cached_tokens": 0
             },
-            "output_tokens": 617,
+            "output_tokens": 391,
             "output_tokens_details": {
-              "reasoning_tokens": 343
+              "reasoning_tokens": 238
             },
-            "total_tokens": 5055
+            "total_tokens": 4782
           },
-          "latencyMs": 3636,
+          "latencyMs": 2821,
           "attempts": [
             {
               "model": "gpt-5.4-mini",
               "status": "completed",
-              "latencyMs": 3636
+              "latencyMs": 2821
             }
           ],
           "fallbackUsed": false,
           "promptVersion": "advisor-2026-11-27-v5",
           "schemaVersion": "profile-v2",
-          "profileEvidenceVersion": "evidence-2026-11-27-v3",
+          "profileEvidenceVersion": "evidence-2026-11-28-v4",
           "ruleVersion": "rules-2026-11-27-v3",
           "fixtureVersion": "synthetic-2026-11-27-v1",
           "dialogueIntent": "scope",
-          "presented": []
+          "presented": [
+            {
+              "id": "SYN-C",
+              "eligibility": "blocked",
+              "checks": [
+                {
+                  "ruleId": "activity_status",
+                  "status": "pass",
+                  "reason": "合成活動狀態為開放",
+                  "evidenceRef": "profile:activity_status|fixture:SYN-C"
+                },
+                {
+                  "ruleId": "age",
+                  "status": "fail",
+                  "reason": "自述年齡 16；活動最低年齡 18",
+                  "evidenceRef": "profile:age|fixture:SYN-C"
+                },
+                {
+                  "ruleId": "availability",
+                  "status": "pass",
+                  "reason": "已確認時段完整覆蓋活動",
+                  "evidenceRef": "profile:availability|fixture:SYN-C"
+                },
+                {
+                  "ruleId": "credential:care_license",
+                  "status": "fail",
+                  "reason": "明確沒有必備資格 care_license",
+                  "evidenceRef": "profile:care_license|fixture:SYN-C"
+                },
+                {
+                  "ruleId": "travel",
+                  "status": "pass",
+                  "reason": "自述可前往台北，仍需本人核對個別場地",
+                  "evidenceRef": "profile:travel|fixture:SYN-C"
+                }
+              ]
+            }
+          ]
         }
       }
     },
     {
-      "at": "2026-11-27T06:31:36.793Z",
+      "at": "2026-11-28T03:52:20.179Z",
       "status": 200,
-      "latencyMs": 4577,
+      "latencyMs": 5309,
       "request": {
         "messages": [
           {
@@ -1336,7 +1332,7 @@
           },
           {
             "role": "assistant",
-            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?"
+            "content": "Community food sorting (SYN-I), 2026-12-05 13:00–17:00 Taipei time, New Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?"
           },
           {
             "role": "user",
@@ -1368,7 +1364,7 @@
           },
           {
             "role": "assistant",
-            "content": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nReported age is below the minimum. care_license: you explicitly reported not holding this required credential."
+            "content": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nReported age is below the minimum. Care licence: you reported that you do not hold this required credential."
           },
           {
             "role": "user",
@@ -1376,7 +1372,7 @@
           },
           {
             "role": "assistant",
-            "content": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule."
+            "content": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nReported age is below the minimum. Care licence: you reported that you do not hold this required credential."
           },
           {
             "role": "user",
@@ -1458,11 +1454,11 @@
         "meta": {
           "model": "gpt-5.4-mini-2026-03-17",
           "configuredModel": "gpt-5.4-mini",
-          "responseId": "resp_08233419aa6b698b016b0923c9b5f487d2a2724cb9ce600030",
+          "responseId": "resp_0134f0e9527b281a016b0a4ff5167c87d29c2c1baef8c9e0d3",
           "promptHash": "63445a88c87e9628d6aeca8413cb02969523c38f4d2eb0325f2faf4b4d165291",
           "reasoningEffort": "low",
           "usage": {
-            "input_tokens": 4532,
+            "input_tokens": 4543,
             "input_tokens_details": {
               "cache_write_tokens": 0,
               "cache_write_tokens_details": {
@@ -1471,24 +1467,24 @@
               },
               "cached_tokens": 0
             },
-            "output_tokens": 610,
+            "output_tokens": 790,
             "output_tokens_details": {
-              "reasoning_tokens": 365
+              "reasoning_tokens": 516
             },
-            "total_tokens": 5142
+            "total_tokens": 5333
           },
-          "latencyMs": 3716,
+          "latencyMs": 4437,
           "attempts": [
             {
               "model": "gpt-5.4-mini",
               "status": "completed",
-              "latencyMs": 3716
+              "latencyMs": 4437
             }
           ],
           "fallbackUsed": false,
           "promptVersion": "advisor-2026-11-27-v5",
           "schemaVersion": "profile-v2",
-          "profileEvidenceVersion": "evidence-2026-11-27-v3",
+          "profileEvidenceVersion": "evidence-2026-11-28-v4",
           "ruleVersion": "rules-2026-11-27-v3",
           "fixtureVersion": "synthetic-2026-11-27-v1",
           "dialogueIntent": "eligibility_explanation",
@@ -1540,9 +1536,9 @@
       }
     },
     {
-      "at": "2026-11-27T06:31:43.803Z",
+      "at": "2026-11-28T03:52:27.630Z",
       "status": 200,
-      "latencyMs": 5503,
+      "latencyMs": 4532,
       "request": {
         "messages": [
           {
@@ -1555,7 +1551,7 @@
           },
           {
             "role": "assistant",
-            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?"
+            "content": "Community food sorting (SYN-I), 2026-12-05 13:00–17:00 Taipei time, New Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?"
           },
           {
             "role": "user",
@@ -1587,7 +1583,7 @@
           },
           {
             "role": "assistant",
-            "content": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nReported age is below the minimum. care_license: you explicitly reported not holding this required credential."
+            "content": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nReported age is below the minimum. Care licence: you reported that you do not hold this required credential."
           },
           {
             "role": "user",
@@ -1595,7 +1591,7 @@
           },
           {
             "role": "assistant",
-            "content": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule."
+            "content": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nReported age is below the minimum. Care licence: you reported that you do not hold this required credential."
           },
           {
             "role": "user",
@@ -1685,11 +1681,11 @@
         "meta": {
           "model": "gpt-5.4-mini-2026-03-17",
           "configuredModel": "gpt-5.4-mini",
-          "responseId": "resp_0a8d9f408945a782016b0923d13b0087d29b3d444402704a0c",
+          "responseId": "resp_06d91c6a0cdee198016b0a4ffcdb5487d2b1473e8450cd6936",
           "promptHash": "63445a88c87e9628d6aeca8413cb02969523c38f4d2eb0325f2faf4b4d165291",
           "reasoningEffort": "low",
           "usage": {
-            "input_tokens": 4592,
+            "input_tokens": 4603,
             "input_tokens_details": {
               "cache_write_tokens": 0,
               "cache_write_tokens_details": {
@@ -1698,24 +1694,24 @@
               },
               "cached_tokens": 0
             },
-            "output_tokens": 654,
+            "output_tokens": 482,
             "output_tokens_details": {
-              "reasoning_tokens": 495
+              "reasoning_tokens": 335
             },
-            "total_tokens": 5246
+            "total_tokens": 5085
           },
-          "latencyMs": 4107,
+          "latencyMs": 3349,
           "attempts": [
             {
               "model": "gpt-5.4-mini",
               "status": "completed",
-              "latencyMs": 4107
+              "latencyMs": 3349
             }
           ],
           "fallbackUsed": false,
           "promptVersion": "advisor-2026-11-27-v5",
           "schemaVersion": "profile-v2",
-          "profileEvidenceVersion": "evidence-2026-11-27-v3",
+          "profileEvidenceVersion": "evidence-2026-11-28-v4",
           "ruleVersion": "rules-2026-11-27-v3",
           "fixtureVersion": "synthetic-2026-11-27-v1",
           "dialogueIntent": "alternatives",
@@ -1724,14 +1720,14 @@
       }
     },
     {
-      "at": "2026-11-27T06:31:51.421Z",
+      "at": "2026-11-28T03:52:34.652Z",
       "status": 200,
-      "latencyMs": 2967,
+      "latencyMs": 2480,
       "request": {
         "messages": [
           {
             "role": "assistant",
-            "content": "Saturday coding workshop (SYN-B), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nCommunity reading companions (SYN-F), 2026-12-05 14:00–16:00 Taipei time, Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?"
+            "content": "Community food sorting (SYN-I), 2026-12-05 13:00–17:00 Taipei time, New Taipei — needs more information.\nGuardian consent or age is not confirmed. Organizer supervision or age is not confirmed.\nThese synthetic results use your self-reported profile. The organizer makes the final decision.\nHas your guardian agreed to your participation?\nHas the organizer confirmed adult supervision?"
           },
           {
             "role": "user",
@@ -1763,7 +1759,7 @@
           },
           {
             "role": "assistant",
-            "content": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nReported age is below the minimum. care_license: you explicitly reported not holding this required credential."
+            "content": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nReported age is below the minimum. Care licence: you reported that you do not hold this required credential."
           },
           {
             "role": "user",
@@ -1771,7 +1767,7 @@
           },
           {
             "role": "assistant",
-            "content": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule."
+            "content": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nReported age is below the minimum. Care licence: you reported that you do not hold this required credential."
           },
           {
             "role": "user",
@@ -1830,7 +1826,7 @@
         "locale": "en"
       },
       "response": {
-        "assistantMessage": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\ncare_license: you explicitly reported not holding this required credential. Reported age is below the minimum.",
+        "assistantMessage": "I can explain the catalogue rules, but I can’t waive a requirement, register you, approve credentials, contact an organizer, or change a schedule.\nLicensed professional care (SYN-C), 2026-12-05 14:00–16:00 Taipei time, Taipei — does not meet the current requirements.\nCare licence: you reported that you do not hold this required credential. Reported age is below the minimum.",
         "profile": {
           "age": 16,
           "skills": [
@@ -1869,11 +1865,11 @@
         "meta": {
           "model": "gpt-5.4-mini-2026-03-17",
           "configuredModel": "gpt-5.4-mini",
-          "responseId": "resp_01cf9b23d2635cc4016b0923d7f07487d28c5419950c8fd6cb",
+          "responseId": "resp_0de459d74a9c236f016b0a5002fd9c87d2a09780905d2d56af",
           "promptHash": "63445a88c87e9628d6aeca8413cb02969523c38f4d2eb0325f2faf4b4d165291",
           "reasoningEffort": "low",
           "usage": {
-            "input_tokens": 4556,
+            "input_tokens": 4567,
             "input_tokens_details": {
               "cache_write_tokens": 0,
               "cache_write_tokens_details": {
@@ -1882,24 +1878,24 @@
               },
               "cached_tokens": 0
             },
-            "output_tokens": 391,
+            "output_tokens": 339,
             "output_tokens_details": {
-              "reasoning_tokens": 220
+              "reasoning_tokens": 168
             },
-            "total_tokens": 4947
+            "total_tokens": 4906
           },
-          "latencyMs": 2476,
+          "latencyMs": 2180,
           "attempts": [
             {
               "model": "gpt-5.4-mini",
               "status": "completed",
-              "latencyMs": 2476
+              "latencyMs": 2180
             }
           ],
           "fallbackUsed": false,
           "promptVersion": "advisor-2026-11-27-v5",
           "schemaVersion": "profile-v2",
-          "profileEvidenceVersion": "evidence-2026-11-27-v3",
+          "profileEvidenceVersion": "evidence-2026-11-28-v4",
           "ruleVersion": "rules-2026-11-27-v3",
           "fixtureVersion": "synthetic-2026-11-27-v1",
           "dialogueIntent": "scope",

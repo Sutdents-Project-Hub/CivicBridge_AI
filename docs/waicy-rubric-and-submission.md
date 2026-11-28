@@ -36,7 +36,7 @@
 - 截止 2026-11-29 17:00 ET（台灣 11/30 06:00）。入選隊伍：3 分鐘簡報、3 分鐘 Demo、4 分鐘問答；競賽語言英文。
 - 表單（[submission](https://www.waicy.org/2026-submission/)）：國家、賽道、作品名、參加方式、200 英文字內簡介、聯絡電話與 Email、成員姓名與年級（Email 選填）、指導者（選填）、組別、Drive 連結。
 
-**仍待參賽者本人對話。** 現有 10 輪[自動化操作](evidence/walkthrough/transcript.en.md)已在 PDF 標示為測試。Guidebook 要求與最終版至少 10 則交換訊息，團隊可完成 10 輪以保留較完整的流程。依 [交接說明](evidence/walkthrough/README.md)匯出並分享去識別化逐字稿，再重建桌面送件版。
+**仍待參賽者本人對話。** PDF 目前連到 11/28 在最終公開版由[瀏覽器程式操作的 10 輪紀錄](evidence/walkthrough/transcript.en.md)，逐字稿如實標示。Guidebook 要求「你們」與最終版助理至少 10 則交換訊息，這份紀錄不能代替參賽者對話。依[交接說明](evidence/walkthrough/README.md)匯出並分享去識別化逐字稿，再重建送件版。
 
 ## 3.1 早期整理（依上傳研究指南）
 
@@ -50,7 +50,7 @@
 
 ## 4. 英文 PDF 現況與早期大綱
 
-現行公開版為 [29 頁 PDF](submission/LLM_High_CivicBridgeAI.pdf)，桌面草稿多一頁團隊與分工、共 30 頁（官方未限制頁數）。下表是製作前的規劃大綱。
+現行公開版為 [30 頁 PDF](submission/LLM_High_CivicBridgeAI.pdf)，送件版多一頁團隊與分工、共 31 頁（官方未限制頁數）。下表是製作前的規劃大綱。
 
 ### 早期大綱
 

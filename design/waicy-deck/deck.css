@@ -250,3 +250,20 @@ table.dense td { padding-top: 4px; padding-bottom: 4px; }
 .sun .measure { border-color: #1c1c1e33; }
 .pair { border-top: 1px solid #e2e2e6; padding-top: 10px; }
 .tile.scan { align-items: center; justify-content: center; padding: 10px; }
+
+/* Two headline figures side by side */
+.duo { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-content: center; align-items: start; }
+.duo > div + div { border-left: 1px solid #e2e2e6; padding-left: 24px; }
+
+/* Prompt rounds: idea, prompt, result, error analysis */
+.round-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.round-top p { font-size: 15px; color: #3a3a3f; }
+.round-top b { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; color: #1c1c1e; margin-right: 4px; }
+/* Fixed row heights keep the same step level in neighbouring rounds. */
+.turns { flex: 1; min-height: 0; display: grid; grid-template-rows: 78px 116px 128px minmax(0, 1fr); margin-top: 10px; }
+.turns > div { display: grid; grid-template-columns: 112px 1fr; align-items: center; column-gap: 10px; border-top: 1px solid #e2e2e6; padding: 6px 0; }
+.turns > div > b { font-size: 14px; font-weight: 600; color: #6e6e73; }
+.turns p { font-size: 15px; line-height: 1.38; color: #3a3a3f; }
+.turns mark { color: #1c1c1e; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 2px; }
+.turns p + p { margin-top: 3px; }
+.turns code { display: block; margin-top: 4px; font-family: "Geist Mono", monospace; font-size: 14px; line-height: 19px; color: #1c1c1e; background: #efeff1; border-radius: 8px; padding: 6px 10px; overflow-wrap: anywhere; }

@@ -69,13 +69,13 @@ pnpm start
 
 ## WAICY 英文簡報 PDF
 
-[docs/submission/LLM_High_CivicBridgeAI.pdf](docs/submission/LLM_High_CivicBridgeAI.pdf)（公開版 29 頁，含台灣志工統計、活動規則、五步操作、四版 prompt 對照及與既有服務的差異）。原始檔、重建指令與來源對照見 [design/waicy-deck](design/waicy-deck/README.md)：
+[docs/submission/LLM_High_CivicBridgeAI.pdf](docs/submission/LLM_High_CivicBridgeAI.pdf)（公開版 30 頁，含動機與台灣脈絡、活動規則、五步操作、四回合 prompt 迭代與對照及與既有服務的差異）。原始檔、重建指令與來源對照見 [design/waicy-deck](design/waicy-deck/README.md)：
 
 ```sh
 node design/waicy-deck/build.mjs --desktop
 ```
 
-本 repository 公開，版本控制內的 PDF 只含隊名 The Bridge Builders。成員姓名、年級與照片放在 Git 忽略的本機檔案，只進入 `--desktop` 匯出的 30 頁送件用草稿。等參賽者本人完成公開站對話並填入可供評審開啟的連結後，再輸出送件版。[對話交接](docs/evidence/walkthrough/README.md)。
+本 repository 公開，版本控制內的 PDF 只含隊名 The Bridge Builders。成員姓名、年級與照片放在 Git 忽略的本機檔案，只進入 `--desktop` 匯出的 31 頁送件版。送件前請依[對話交接](docs/evidence/walkthrough/README.md)換成參賽者本人與公開站的對話。
 
 ## 專案與文件
 

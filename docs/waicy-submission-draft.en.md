@@ -12,9 +12,9 @@ Our contribution combines conversational clarification, inspectable checks and h
 
 ## Links for the submission
 
-- PDF to submit: the 30-page Desktop export (`node design/waicy-deck/build.mjs --desktop`). The [repository copy](submission/LLM_High_CivicBridgeAI.pdf) leaves out member details.
+- PDF to submit: the 31-page Desktop export (`node design/waicy-deck/build.mjs --desktop`). The [repository copy](submission/LLM_High_CivicBridgeAI.pdf) leaves out member details.
 - Chatbot: https://civicbridge-volunteer.vercel.app
-- Chat history: participant link pending. Follow the [export workflow](evidence/walkthrough/README.md) to replace the browser QA link on the Desktop version.
+- Chat history: the PDF currently links to the [28 November session on the final build](evidence/walkthrough/transcript.en.md), run by a browser script. Replace it with a participant conversation through the [export workflow](evidence/walkthrough/README.md) before submitting.
 
 ## Information the team still has to supply
 
@@ -28,8 +28,8 @@ Supplied on 27 November 2026: team name The Bridge Builders, project display nam
 | Consent of both members and a guardian for names and photos in the submitted PDF | Keep with the team |
 | Country organizer, if registered through one | Form; may replace self-submission |
 | Participation: virtual or onsite | Form |
-| Real personal inspiration for the project | PDF slide 4 |
-| Confirmation that the roles on the team slide are right, and rehearsal of each part | PDF slide 29, finalist presentation and Q&A |
+| Real personal inspiration for the project | PDF slide 3 |
+| Confirmation that the roles on the team slide are right, and rehearsal of each part | PDF slide 30, finalist presentation and Q&A |
 | A participant conversation on the final public chatbot (official minimum 10 exchanged messages; suggested 10 turns) | Chat history link and PDF slide 16 |
 | Separate statement on AI assistance and automated testing (the team writes it) | Submit with the folder |
 | Public Google Drive folder link containing the PDF | Form |
@@ -44,19 +44,19 @@ Supplied on 27 November 2026: team name The Bridge Builders, project display nam
 | Users (three profiles) | 9, 10 |
 | Motivation | 3, 4 |
 | User walkthrough | 11–15 |
-| Chat history and chatbot links | 1, 2, 16, 28 |
-| Iterative design process | 17–23 |
-| Original contribution and attribution | 24, 25 |
-| Limitation | 26 |
-| Future development | 27 |
-| Conclusion | 28 |
-| Team and roles (Desktop only) | 29 |
-| Reference | 30 (29 in the repository copy) |
+| Chat history and chatbot links | 1, 2, 16, 29 |
+| Iterative design process | 17–24 |
+| Original contribution and attribution | 25, 26 |
+| Limitation | 27 |
+| Future development | 28 |
+| Conclusion | 29 |
+| Team and roles (Desktop only) | 30 |
+| Reference | 31 (30 in the repository copy) |
 
 ## Evidence
 
 - [10-turn public-site session](evidence/walkthrough/transcript.en.md) and [raw traffic](evidence/walkthrough/raw.json); earlier [12-turn local transcript](evidence/final-chat.en.md).
-- [Four prompts on 20 cases](evidence/prompt-comparison.en.md), [English iteration summary](evidence/iteration-summary.en.md), and [anonymous browser acceptance](evidence/production-acceptance/README.md).
+- [Four prompts on 20 cases](evidence/prompt-comparison.en.md), [English iteration summary](evidence/iteration-summary.en.md), [activity catalogue](evidence/catalogue.en.md), and [public site checks](evidence/production-acceptance/README.en.md).
 - [Same model with and without the rules](evidence/model-baseline.json).
 - [Screenshot index and captions](evidence/screenshots/README.md).
 - [Six-case same-model comparison](evidence/paired-comparison.en.md) and [raw V3/V4 runs](evidence/live/paired-v3-v4.json). V4 was an intermediate candidate, not the final V5 system.

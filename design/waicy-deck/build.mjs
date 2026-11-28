@@ -40,7 +40,9 @@ const shot = (name) => `data:image/png;base64,${readFileSync(join(root, "docs/ev
 // Member photos live in the gitignored private/ folder and are named in team.local.json.
 const photo = (file) => `data:image/jpeg;base64,${readFileSync(join(here, file)).toString("base64")}`;
 const qr = readFileSync(join(here, "qr-site.svg"), "utf8");
-const prompt = readFileSync(join(root, "docs/evidence/live/prompt-advisor-v5.txt"), "utf8");
+const prompts = Object.fromEntries(
+  ["v2", "v3", "v4", "v5"].map((v) => [v, readFileSync(join(root, `docs/evidence/live/prompt-advisor-${v}.txt`), "utf8")]),
+);
 const catalogue = JSON.parse(
   execFileSync(join(root, "web/node_modules/.bin/tsx"), [join(here, "catalogue.mts")], { cwd: join(root, "web"), encoding: "utf8" }),
 );
@@ -61,7 +63,7 @@ const walkthrough = readJson(evidence("walkthrough/raw.json"));
 const promptComparison = readJson(evidence("live/prompt-comparison-v2-v5.json"));
 
 function render(team, session) {
-  const pages = slides({ team, shot, photo, qr, catalogue, paired, session, baseline, ruleRun, walkthrough, prompt, promptComparison });
+  const pages = slides({ team, shot, photo, qr, catalogue, paired, session, baseline, ruleRun, walkthrough, prompts, promptComparison });
   const body = pages
     .map((s, i) => `<section class="slide" id="${s.id}" aria-label="Slide ${i + 1}">${s.html.join("\n")}</section>`)
     .join("\n");

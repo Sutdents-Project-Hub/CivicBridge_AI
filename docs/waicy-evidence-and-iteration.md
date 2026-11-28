@@ -10,6 +10,14 @@
 - 配置 `gpt-5.4` 備援：只在特定錯誤或模型輸出失敗多試一次，不因認證、配額或無效請求重送。本次 live 沒有觸發備援，備援流程僅以 mock 驗證。
 - AI 負責欄位理解、意圖與引用；硬資格由程式判定，主要回覆文字由伺服器依模型意圖與檢查結果組合。畫面標示 AI-assisted guidance，不把全部文字說成自由生成。
 
+## 2026-11-28 送件版改版（簡報 30／31 頁）
+
+- 在最終公開版（prompt v5、evidence v4、rules v3）重跑 [10 輪瀏覽器操作與截圖](evidence/walkthrough/README.md)，10 次 `/api/chat` 全部 HTTP 200，結果分頁為 eligible 2、needs_info 1、not eligible 9。舊紀錄封存於 [walkthrough-2026-11-27](evidence/walkthrough-2026-11-27/README.md)。本次新增 10 次模型呼叫，沒有新增實驗。
+- 簡報改版：動機頁改以虛構學生情境開場；新增兩頁「四回合 prompt 迭代」（idea、prompt、result、error analysis，比照官方範例），引句與模型輸出於建置時比對原始檔，增減題數由 80 次對照結果計算（v2→v3 修好 2 壞 1；v3→v4 修好 4 壞 3；v4→v5 修好 2 壞 1）。單次呼叫，題數差異可能包含執行間變異。
+- 錯誤分析加入公開站技能漏收與撤回同意兩項伺服器修正；限制頁寫明 v5 仍有 5 題未過；移除「參賽者對話待補」字樣與設計方法 credit（credit 保留於 sources-and-licenses.md）。
+- 新增英文[活動目錄](evidence/catalogue.en.md)與[公開站檢查](evidence/production-acceptance/README.en.md)，PDF 改連英文文件。
+- 版面檢查 0 項問題；封面、總覽與結論頁 QR code 由輸出頁面解碼確認。`pnpm test` 95/95。
+
 ## 2026-11-28 競賽補強與公開測試
 
 - 80 次真實模型呼叫比較 v2 至 v5 在同 20 個英文合成案例的結構化輸出。全項相符依序為 12／13／14／15 題。四版均把尚未確認的監督寫成 unavailable；伺服器對這種說法保留 unknown。v5 在指定活動引用上少通過一題。完整方法、原始 JSON 與失敗見 [固定模型對照](evidence/prompt-comparison.en.md)。

@@ -43,6 +43,22 @@
 
 證據見 [簡報作者交接](waicy-presentation-handoff.md)、[英文迭代](evidence/iteration-summary.en.md)、[公開站驗收](evidence/production-acceptance/README.md)。最終分數與名次由評審決定。
 
+### 2026-11-28 送件版改版後估計
+
+撰寫方估計，不是官方評分或得名預測。
+
+| 評分項目 | 配分 | 估計 | 主要缺口 |
+|---|---:|---:|---|
+| Specific AI Service | 25 | 21–23 | 回覆為固定句型 |
+| Iterative Development | 25 | 20–22 | 單次呼叫、開發者自訂預期答案、迭代集中兩天 |
+| Motivation & Problem Statement | 10 | 7–8 | 缺參賽者本人的動機 |
+| Limitations & Considerations | 10 | 8–9 | 尚未試行 |
+| Future Development & Clear Reference | 10 | 8–9 | 規劃尚未驗證 |
+| Originality & Creativity | 10 | 7–8 | 沒有與其他平台的成效比較 |
+| Presentation and Communication | 10 | 未評 | 未觀察口說與問答 |
+
+送件必要條件仍缺參賽者本人的對話紀錄。
+
 ## 報名前優先完成
 
 1. 參賽者本人在最終公開版完成對話，去識別化後分享給評審，更新桌面 PDF 的 Chat history 連結。[交接步驟](evidence/walkthrough/README.md)。
