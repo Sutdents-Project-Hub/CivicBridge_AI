@@ -40,6 +40,12 @@
 | [implementation-roadmap.md](implementation-roadmap.md) | M0～M5 開發順序與 DoD |
 | [handoff-to-agents.md](handoff-to-agents.md) | Codex／Claude Code 起手規範 |
 
+## WAICY 簡報備份與還原
+
+GitHub `main` 保存 31 頁公開版、簡報原始檔與 `docs/evidence/` 的公開佐證。與桌面送件版比對後，摘要與參考資料頁的文字只有總頁數或頁碼不同，第 3–30 頁文字及兩份 PDF 的連結目標一致。[公開版 PDF](submission/LLM_High_CivicBridgeAI.pdf) · [簡報原始檔與重建說明](../design/waicy-deck/README.md)
+
+清理本機前，請私下另存桌面的 32 頁送件版。若日後需要重建含成員資料的版本，一併私下保留 `design/waicy-deck/team.local.json` 與 `design/waicy-deck/private/`。`web/.env.local` 由環境設定來源另行復原，變數名稱見 [Web 環境範例](../web/.env.example)。
+
 ## 真實性與責任
 
 - planned = 尚未實作；implemented = 有程式或功能；verified = 已實測且有證據。
