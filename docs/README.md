@@ -31,6 +31,7 @@
 | [waicy-presentation-handoff.md](waicy-presentation-handoff.md) | 英文簡報作者交接、研究、Demo、問答與表單稿 |
 | [waicy-rubric-and-submission.md](waicy-rubric-and-submission.md) | 官方分數、資料與交件檢查 |
 | [competition.md](competition.md) | 競賽展示摘要 |
+| [motivation.zh-TW.md](motivation.zh-TW.md) | 隊伍提供的開發動機原文（簡報第 3 頁來源） |
 | [demo-script.md](demo-script.md) | 演示故事與英文問答 |
 | [waicy-submission-draft.en.md](waicy-submission-draft.en.md) | 表單用英文摘要（200 字內）、送件欄位與 PDF 對照 |
 | [submission/LLM_High_CivicBridgeAI.pdf](submission/LLM_High_CivicBridgeAI.pdf) | 英文簡報 PDF（原始檔見 [design/waicy-deck](../design/waicy-deck/README.md)） |

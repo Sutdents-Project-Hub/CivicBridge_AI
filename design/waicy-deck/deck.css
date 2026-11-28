@@ -246,6 +246,13 @@ table.dense td { padding-top: 4px; padding-bottom: 4px; }
 .roster img { width: 152px; height: 190px; flex: none; object-fit: cover; border-radius: 16px; background: #efeff1; }
 .roster .tt { font-size: 20px; }
 
+/* The team's closing hope on the motivation page */
+.flow.story > div { grid-template-columns: 40px 188px 1fr; }
+.flow.story strong { font-size: 17px; }
+.hope-lead { font-size: 42px; line-height: 49px; font-weight: 700; letter-spacing: -0.04em; text-wrap: balance; }
+.hope-text { font-size: 23px; line-height: 33px; font-weight: 500; letter-spacing: -0.015em; margin-top: 32px; padding-top: 28px; border-top: 1px solid #1c1c1e33; text-wrap: balance; }
+.sign { margin-top: auto; border-top: 1px solid #1c1c1e33; padding-top: 14px; font-size: 17px; font-weight: 600; }
+
 /* Work breakdown */
 table.work td { padding-top: 4px; padding-bottom: 4px; }
 

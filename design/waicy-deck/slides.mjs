@@ -235,7 +235,7 @@ export function slides({ team, shot, photo, qr, catalogue, paired, session, base
       html: [
         t(1, 1, 4, 3, "between", `
           <div style="display:flex;justify-content:space-between;align-items:flex-start">
-            <span class="pill">WAICY 2026 · LLM &amp; AI Agent Track</span>${mark(68)}
+            <span class="pill">WAICY 2026 · LLM &amp; AI Agent Track · High School</span>${mark(68)}
           </div>
           <div>
             <p class="num" style="font-size:96px">CivicBridge AI</p>
@@ -295,16 +295,35 @@ export function slides({ team, shot, photo, qr, catalogue, paired, session, base
       ],
     },
 
-    // Motivation
+    // Motivation, translated from the team's own statement in docs/motivation.zh-TW.md
     {
       id: "motivation",
       html: [
-        header("Motivation", "“Weekends” is not a shift.", "What inspired the service, what research says about barriers, and the scale of volunteering."),
-        takeaway("Why we built it", "So people can see what fits, what is missing and who decides."),
-        t(1, 2, 3, 3, "", `${tt("What inspired it")}
-          <p class="small mt8">${has(team.inspiration) ? escape(team.inspiration) : "Volunteer portals help people find openings. The harder question comes next: can I actually take this one?"}</p>
-          <div class="chat mt12">${msg("user", "I know Python and I’m free on weekends. Can I help at a coding workshop?")}</div>
-          <p class="sec mt16">A list of activities cannot answer this yet:</p>
+        header("Motivation", "Is finding an activity the only hurdle?", "Why we developed CivicBridge AI: the question we started with."),
+        t(5, 1, 2, 4, "sun hope", `${tt("What we hope for")}
+          <div class="grow"><p class="hope-lead">Community service should be more than finding an activity.</p>
+          <p class="hope-text">We want every wish to give to have the chance to find its right place.</p></div>
+          ${teamName ? `<p class="sign">${teamName}</p>` : ""}`),
+        t(1, 2, 4, 3, "", `${tt("How the idea started")}
+          <div class="flow story">${[
+            ["What we saw", `Volunteer platforms already offer search, sign-up and skill preferences. People still have to work out the tasks, hours, age limit and credentials, then judge their own fit. ${a(SRC.ntpc, "Listings")} · ${a(SRC.ntpcGuide, "guide")}`],
+            ["Who feels it", "High-school students, working adults and older volunteers differ in ability, time and needs. Even a strong wish to serve may not lead to the right opportunity."],
+            ["What research shows", `Time, the match between skills and tasks, and flexibility can all become barriers. ${a(SRC.ncvo, "NCVO 2023")}`],
+            ["What we asked", "Could AI do more than search: truly understand each volunteer’s needs and help them find a fitting direction?"],
+            ["What we set out to do", "Combine a language model with rule checks to understand skills, interests and time, ask what is missing, explain why a role fits or not, and show what to prepare."],
+          ]
+            .map(([name, text], i) => `<div><i>${i + 1}</i><strong>${name}</strong><span>${text}</span></div>`)
+            .join("")}</div>`),
+      ],
+    },
+    {
+      id: "motivation-evidence",
+      html: [
+        header("Motivation · evidence", "“Weekends” is not a shift.", "A question a list cannot answer, research on barriers, and the local context."),
+        takeaway("The gap", "A list shows openings. It cannot say whether you can take one."),
+        t(1, 2, 3, 3, "", `${tt("A question a list cannot answer")}
+          <div class="chat mt16">${msg("user", "I know Python and I’m free on weekends. Can I help at a coding workshop?")}</div>
+          <p class="sec mt16">Before anyone can say yes:</p>
           <div class="numbered">${["Which day, and are you free for the whole shift?", "Do you meet the minimum age?", "Has a guardian agreed?", "Will an adult supervise?"]
             .map((text, i) => `<div><i>${i + 1}</i><span>${text}</span></div>`)
             .join("")}</div>
@@ -928,7 +947,7 @@ export function slides({ team, shot, photo, qr, catalogue, paired, session, base
             ${[
               ["What it does", "A working advisor that adapts to a student, a working adult and an older volunteer, with rules anyone can inspect."],
               ["What testing found", `The prompt retest rose from ${promptComparison.summary.v2.passed} to ${promptComparison.summary.v5.passed} of 20. Rules passed no blocked or incomplete case; the model alone passed ${unsafePlain.passed} of ${unsafePlain.of}.`],
-              ["Why it matters", "Good matching respects time, skills and safeguards. Real-world impact is untested; organization review comes next."],
+              ["Why it matters", "Every wish to give deserves the chance to find its place, with time, skills and safeguards respected. Real-world impact is untested."],
             ]
               .map(([h, p]) => `<div style="border-top:1px solid #e2e2e6;padding-top:14px">${tt(h)}<p class="body mt8">${p}</p></div>`)
               .join("")}

@@ -40,4 +40,4 @@ An AI-powered volunteer advisor that combines natural-language understanding wit
 
 ## 目前狀態（2026-11-28）
 
-已部署英文優先的志工顧問（保留繁中），可操作 12 個合成活動與三種角色。四版 prompt 共完成 80 次真實模型呼叫，匿名公開站驗收涵蓋桌面、手機模擬與限流。英文 PDF 公開版 30 頁，含成員資料的送件版 31 頁；對話連結目前為 11/28 最終版的瀏覽器操作紀錄。參賽者本人對話、Drive 與表單尚待隊伍完成。[簡報作者交接](waicy-presentation-handoff.md) · [公開 PDF](submission/LLM_High_CivicBridgeAI.pdf)。
+已部署英文優先的志工顧問（保留繁中），可操作 12 個合成活動與三種角色。四版 prompt 共完成 80 次真實模型呼叫，匿名公開站驗收涵蓋桌面、手機模擬與限流。英文 PDF 公開版 31 頁，含成員資料的送件版 32 頁，報名組別 High School；對話連結目前為 11/28 最終版的瀏覽器操作紀錄。參賽者本人對話、Drive 與表單尚待隊伍完成。[簡報作者交接](waicy-presentation-handoff.md) · [公開 PDF](submission/LLM_High_CivicBridgeAI.pdf)。

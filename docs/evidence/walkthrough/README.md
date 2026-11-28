@@ -29,4 +29,4 @@ node design/waicy-deck/session.mjs <下載的.json> --participant --link '<可�
 node design/waicy-deck/build.mjs --desktop
 ```
 
-`--participant` 僅用於參賽者本人操作的紀錄。版本與訊息數量由轉換工具檢查，參賽者身分及分享權限須由隊伍確認。重新輸出後檢查封面、第 16 頁與結論頁的連結，以及第 16 頁的摘錄內容。
+`--participant` 僅用於參賽者本人操作的紀錄。版本與訊息數量由轉換工具檢查，參賽者身分及分享權限須由隊伍確認。重新輸出後檢查封面、第 17 頁與結論頁的連結，以及第 17 頁的摘錄內容。

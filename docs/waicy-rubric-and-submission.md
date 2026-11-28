@@ -31,7 +31,7 @@
 來源：[WAICY 2026 Guidebook](https://waicy-cdn.wholeren.cn/wp-content/uploads/2026/10/WAICY-2026-Guidebook-2.pdf)（2026-10-07 版），LLM & AI Agent Track 章節。
 
 - 繳交一份英文競賽用 PDF，內容須含：Specific AI service、至少三種使用者（身分、需求、AI 應考慮因素）、Motivation、Chat history 連結（你們與**最終版**助理至少 10 則往返訊息）、可直接操作的 Chatbot 連結、迭代流程（Idea → Advisor Design → Testing → Error Analysis → Improvement）、Limitation、Future Development、Conclusion、Reference（APA／MLA 等格式）。
-- Google Drive 資料夾 `LLM_<Elementary|Middle|High>_ProjectName`，內含同名 PDF；本案暫用 `LLM_High_CivicBridgeAI`。Guidebook 的 LLM 賽道段落寫明該賽道不分年齡組別；跨年級隊伍命名中的類別以較高年級暫定，仍待向主辦確認。權限須讓評審可讀。
+- Google Drive 資料夾 `LLM_<Elementary|Middle|High>_ProjectName`，內含同名 PDF；隊伍 2026-11-28 確認報名 High School 組別，使用 `LLM_High_CivicBridgeAI`。Guidebook 的 LLM 賽道段落寫明該賽道不分年齡組別。權限須讓評審可讀。
 - 隊伍 1–5 人，Guidebook 寫「under the age of 18」；官網另寫 6–18 歲，若有 18 歲成員須詢問主辦。
 - 截止 2026-11-29 17:00 ET（台灣 11/30 06:00）。入選隊伍：3 分鐘簡報、3 分鐘 Demo、4 分鐘問答；競賽語言英文。
 - 表單（[submission](https://www.waicy.org/2026-submission/)）：國家、賽道、作品名、參加方式、200 英文字內簡介、聯絡電話與 Email、成員姓名與年級（Email 選填）、指導者（選填）、組別、Drive 連結。
@@ -50,7 +50,7 @@
 
 ## 4. 英文 PDF 現況與早期大綱
 
-現行公開版為 [30 頁 PDF](submission/LLM_High_CivicBridgeAI.pdf)，送件版多一頁團隊與分工、共 31 頁（官方未限制頁數）。下表是製作前的規劃大綱。
+現行公開版為 [31 頁 PDF](submission/LLM_High_CivicBridgeAI.pdf)，送件版多一頁團隊與分工、共 32 頁（官方未限制頁數）。下表是製作前的規劃大綱。
 
 ### 早期大綱
 

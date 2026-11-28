@@ -2,7 +2,7 @@
 
 > 核對日期：2026-11-28。分類：已核准的競賽內容補強／證據釐清。本文供改寫 PDF、講稿與學生交接；不代表完成送件、真人研究或公益組織驗收。個人故事、姓名、照片與聯絡資料不在本文件。
 
-> 2026-11-28 本文內容已套用到簡報（公開版 30 頁、送件版 31 頁）；現行頁面對照見 [design/waicy-deck](../design/waicy-deck/README.md)。
+> 2026-11-28 本文內容已套用到簡報（公開版 31 頁、送件版 32 頁；動機頁以[隊伍原文](motivation.zh-TW.md)為準）；現行頁面對照見 [design/waicy-deck](../design/waicy-deck/README.md)。
 
 ## 1. 簡報主張與證據邊界
 
@@ -120,7 +120,7 @@
 
 - **學生本人待辦**：確認真實動機與分工；親自在最終公開版完成至少 10 輪完整問答（團隊採比官方「10 exchanged messages」更保守的目標），用 Export conversation 下載、去識別化、保留版本與時間，替換自動化逐字稿。流程見 [walkthrough README](evidence/walkthrough/README.md)。
 - **送件者待辦**：在同意範圍內確認成員姓名／年級及照片；聯絡方式填表即可，不放公開 repository。送件 PDF、公開 PDF 與學生對話連結要對上最後版本。
-- **Drive 待辦**：依主辦確認的類別使用 `LLM_<Category>_CivicBridgeAI` 資料夾及同名 PDF；目前暫定 High。Guidebook 說本賽道不分年齡組，但檔名／表單仍有組別，因此保留主辦確認項。另有年齡「under 18」與官網「6–18」差異，若適用須向主辦確認。
+- **Drive 待辦**：依主辦確認的類別使用 `LLM_<Category>_CivicBridgeAI` 資料夾及同名 PDF；隊伍 2026-11-28 確認報名 High School。Guidebook 說本賽道不分年齡組，檔名／表單仍有組別。另有年齡「under 18」與官網「6–18」差異，若適用須向主辦確認。
 - **交件前實際驗證**：以未登入瀏覽器開 Drive PDF、站點、最終逐字稿及 PDF 內連結；檢查 QR、字級與逐頁排版；確認有學生本人對話，不能用公開站自動化 QA 替代。送件與分享權限由學生／送件者處理；本文件沒有上傳、改權限或送出表單。
 - **作者收尾**：本次送件草稿已有四版對照與公開驗收連結。同步文件見 [證據與迭代](waicy-evidence-and-iteration.md)、[submission draft](waicy-submission-draft.en.md)、deck README／references。歷史 57 次呼叫清單只覆蓋所列的較早批次。
 

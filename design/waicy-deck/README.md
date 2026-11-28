@@ -1,6 +1,6 @@
 # WAICY 2026 LLM & AI Agent 英文簡報（正式 PDF 原始檔）
 
-成品有兩份：[公開版](../../docs/submission/LLM_High_CivicBridgeAI.pdf) 30 頁；`--desktop` 匯出的**送件版** 31 頁（多封面成員與團隊分工頁）。16:9、英文、可點擊連結。版面依 [設計系統](../../docs/design-system.md) 的 Bento 原始 prompt。
+成品有兩份：[公開版](../../docs/submission/LLM_High_CivicBridgeAI.pdf) 31 頁；`--desktop` 匯出的**送件版** 32 頁（多封面成員與團隊分工頁）。16:9、英文、可點擊連結。版面依 [設計系統](../../docs/design-system.md) 的 Bento 原始 prompt。
 
 ## 重新產生
 
@@ -33,7 +33,7 @@ node design/waicy-deck/build.mjs --shots <目錄>   # 逐頁 PNG 供人工檢視
 - 照片原檔與裁切結果放在 `private/`（Git 忽略）。重裁：`swift design/waicy-deck/portraits.swift <原檔> <輸出.jpg> ...`。
 - Repository 是公開的。姓名、照片、Email、學校、電話不得進 Git；送件版不放 Email、學校、隊號與電話（使用者指示）。
 - 團隊頁寫的是各項工作的**主責分配**（簡報、Demo 與問答由誰帶領），不是「誰寫了哪段程式」；學生須能解說自己的部分。沒有發生過的貢獻不可寫入。
-- `inspiration`（選填）會取代第 3 頁「What inspired it」的第一段文字（約 150 個英文字元以內），不可代學生編寫。
+- 第 3 頁的動機譯自隊伍提供的[開發動機原文](../../docs/motivation.zh-TW.md)；改寫以原文為準，不增加原文沒有的個人經歷。
 
 ## 檔案
 
@@ -51,31 +51,32 @@ node design/waicy-deck/build.mjs --shots <目錄>   # 逐頁 PNG 供人工檢視
 
 ## 頁面與證據對照
 
-送件版第 30 頁為團隊與分工，References 在第 31 頁。公開版沒有團隊頁，References 在第 30 頁。
+送件版第 31 頁為團隊與分工，References 在第 32 頁。公開版沒有團隊頁，References 在第 31 頁。
 
 | 頁 | 段落 | 主要來源 |
 |---:|---|---|
-| 1 | 封面、成員（送件版）與連結 | README、部署文件、team.local.json |
+| 1 | 封面、組別、成員（送件版）與連結 | README、部署文件、team.local.json |
 | 2 | 一頁總覽、QR、跳頁 | 其他頁面摘要；prompt-comparison、rule-evaluation-v3.json |
-| 3 | Motivation（例題、障礙研究、台灣規模與國中服務學習採計） | NCVO 2023、台灣衛福部 2026、臺北市十二年國教資訊網常見問答 |
-| 4 | Problem statement | project-overview.md、TravelPlanner 2024、OWASP 2025、UNICEF 2025 |
-| 5 | Specific AI service | web/lib、walkthrough 第 1 輪 |
-| 6 | 活動目錄與七種硬性檢查 | web/data/opportunities.ts（建置時讀取）、catalogue.en.md、matching.ts |
-| 7–8 | Advisor design、系統 prompt 與第 1 輪結果 | web/lib/server/chat.ts、prompt v5（建置時比對引句）、walkthrough/raw.json |
-| 9 | Users 與追問原文 | requirements.md、persona-conversations.json、user-testing-final.json |
-| 10 | Personalisation | persona-conversations.json；高中生以 rules v3 重算（eligible 2、needs_info 1、blocked 9）；截圖 14 |
-| 11–15 | 使用者操作五步 | walkthrough/ 的公開站截圖與紀錄 |
-| 16 | Chat history／chatbot | walkthrough/session.json，或送件版已分享的參賽者逐字稿 |
-| 17 | 迭代流程與進展 | iteration-summary.en.md、browser-check-v1／v3.json、`pnpm test` |
-| 18–19 | 四回合：idea、prompt、result、error analysis | prompt-advisor-v2～v5.txt（建置時比對引句）、prompt-comparison-v2-v5.json（輸出與增減題數於建置時計算） |
-| 20 | 四版固定模型 prompt 對照 | prompt-comparison.en.md、live/prompt-comparison-v2-v5.json |
-| 21 | v3／v4 原文與六題摘要（程式與 prompt 同時變更） | live/paired-v3-v4.json（建置時讀檔）、paired-comparison.en.md |
-| 22 | 錯誤分析 | user-testing-initial／final、inspector-review.md、production-acceptance、api.test.ts |
-| 23–24 | 對照實驗 | model-baseline.json、rule-evaluation-v3.json（建置時讀檔） |
-| 25–26 | 原創性、既有服務與第三方區分 | web/lib、新北市志願服務整合資訊平臺公開頁面 |
-| 27–29 | 限制、未來、結論 | research-ethics／security 文件、web/lib/domain/schema.ts（無姓名與性別欄位）；未來事項皆為規劃 |
-| 30 | 團隊與分工（送件版） | team.local.json |
-| 31 | References（公開版 30） | sources-and-licenses.md；設計方法 credit 保留在該檔與 design-system.md |
+| 3 | Motivation（隊伍原文英譯） | docs/motivation.zh-TW.md、新北市志願服務整合資訊平臺、NCVO 2023 |
+| 4 | Motivation 佐證（例題、障礙研究、台灣規模與服務學習採計） | NCVO 2023、台灣衛福部 2026、臺北市十二年國教資訊網常見問答 |
+| 5 | Problem statement | project-overview.md、TravelPlanner 2024、OWASP 2025、UNICEF 2025 |
+| 6 | Specific AI service | web/lib、walkthrough 第 1 輪 |
+| 7 | 活動目錄與七種硬性檢查 | web/data/opportunities.ts（建置時讀取）、catalogue.en.md、matching.ts |
+| 8–9 | Advisor design、系統 prompt 與第 1 輪結果 | web/lib/server/chat.ts、prompt v5（建置時比對引句）、walkthrough/raw.json |
+| 10 | Users 與追問原文 | requirements.md、persona-conversations.json、user-testing-final.json |
+| 11 | Personalisation | persona-conversations.json；高中生以 rules v3 重算（eligible 2、needs_info 1、blocked 9）；截圖 14 |
+| 12–16 | 使用者操作五步 | walkthrough/ 的公開站截圖與紀錄 |
+| 17 | Chat history／chatbot | walkthrough/session.json，或送件版已分享的參賽者逐字稿 |
+| 18 | 迭代流程與進展 | iteration-summary.en.md、browser-check-v1／v3.json、`pnpm test` |
+| 19–20 | 四回合：idea、prompt、result、error analysis | prompt-advisor-v2～v5.txt（建置時比對引句）、prompt-comparison-v2-v5.json（輸出與增減題數於建置時計算） |
+| 21 | 四版固定模型 prompt 對照 | prompt-comparison.en.md、live/prompt-comparison-v2-v5.json |
+| 22 | v3／v4 原文與六題摘要（程式與 prompt 同時變更） | live/paired-v3-v4.json（建置時讀檔）、paired-comparison.en.md |
+| 23 | 錯誤分析 | user-testing-initial／final、inspector-review.md、production-acceptance、api.test.ts |
+| 24–25 | 對照實驗 | model-baseline.json、rule-evaluation-v3.json（建置時讀檔） |
+| 26–27 | 原創性、既有服務與第三方區分 | web/lib、新北市志願服務整合資訊平臺公開頁面 |
+| 28–30 | 限制、未來、結論 | research-ethics／security 文件、web/lib/domain/schema.ts（無姓名與性別欄位）；未來事項皆為規劃 |
+| 31 | 團隊與分工（送件版） | team.local.json |
+| 32 | References（公開版 31） | sources-and-licenses.md；設計方法 credit 保留在該檔與 design-system.md |
 
 模型只回傳資料（資料草稿、要追問的欄位、意圖、活動與規則 ID）；使用者看到的回覆全部由伺服器以固定文字組成（chat.ts）。改寫頁面時不可寫成模型自行撰寫問題或回覆。
 

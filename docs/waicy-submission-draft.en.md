@@ -12,7 +12,8 @@ Our contribution combines conversational clarification, inspectable checks and h
 
 ## Links for the submission
 
-- PDF to submit: the 31-page Desktop export (`node design/waicy-deck/build.mjs --desktop`). The [repository copy](submission/LLM_High_CivicBridgeAI.pdf) leaves out member details.
+- Competition group: High School (confirmed by the team on 28 November 2026).
+- PDF to submit: the 32-page Desktop export (`node design/waicy-deck/build.mjs --desktop`). The [repository copy](submission/LLM_High_CivicBridgeAI.pdf) leaves out member details.
 - Chatbot: https://civicbridge-volunteer.vercel.app
 - Chat history: the PDF currently links to the [28 November session on the final build](evidence/walkthrough/transcript.en.md), run by a browser script. Replace it with a participant conversation through the [export workflow](evidence/walkthrough/README.md) before submitting.
 
@@ -22,15 +23,13 @@ Supplied on 27 November 2026: team name The Bridge Builders, project display nam
 
 | Item | Where it goes |
 |---|---|
-| Competition group: confirm with the organizer (mixed grades; the folder and file name assume High) | Form, folder and file name |
 | Contact phone and email, country | Form only |
 | Instructor name and email (optional) | Form |
 | Consent of both members and a guardian for names and photos in the submitted PDF | Keep with the team |
 | Country organizer, if registered through one | Form; may replace self-submission |
 | Participation: virtual or onsite | Form |
-| Real personal inspiration for the project | PDF slide 3 |
-| Confirmation that the roles on the team slide are right, and rehearsal of each part | PDF slide 30, finalist presentation and Q&A |
-| A participant conversation on the final public chatbot (official minimum 10 exchanged messages; suggested 10 turns) | Chat history link and PDF slide 16 |
+| Confirmation that the roles on the team slide are right, and rehearsal of each part | PDF slide 31, finalist presentation and Q&A |
+| A participant conversation on the final public chatbot (official minimum 10 exchanged messages; suggested 10 turns) | Chat history link and PDF slide 17 |
 | Separate statement on AI assistance and automated testing (the team writes it) | Submit with the folder |
 | Public Google Drive folder link containing the PDF | Form |
 | Optional: teacher or nonprofit review of rules and cases | PDF limitations and results; never invent it |
@@ -40,18 +39,18 @@ Supplied on 27 November 2026: team name The Bridge Builders, project display nam
 | Guidebook section | Slides |
 |---|---|
 | Overview | 2 |
-| Specific AI service | 5–8 |
-| Users (three profiles) | 9, 10 |
-| Motivation | 3, 4 |
-| User walkthrough | 11–15 |
-| Chat history and chatbot links | 1, 2, 16, 29 |
-| Iterative design process | 17–24 |
-| Original contribution and attribution | 25, 26 |
-| Limitation | 27 |
-| Future development | 28 |
-| Conclusion | 29 |
-| Team and roles (Desktop only) | 30 |
-| Reference | 31 (30 in the repository copy) |
+| Specific AI service | 6–9 |
+| Users (three profiles) | 10, 11 |
+| Motivation | 3–5 |
+| User walkthrough | 12–16 |
+| Chat history and chatbot links | 1, 2, 17, 30 |
+| Iterative design process | 18–25 |
+| Original contribution and attribution | 26, 27 |
+| Limitation | 28 |
+| Future development | 29 |
+| Conclusion | 30 |
+| Team and roles (Desktop only) | 31 |
+| Reference | 32 (31 in the repository copy) |
 
 ## Evidence
 
