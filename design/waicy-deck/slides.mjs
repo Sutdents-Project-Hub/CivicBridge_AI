@@ -955,7 +955,7 @@ export function slides({ team, shot, photo, qr, catalogue, paired, session, base
                     ["Rules and activities", "Activity catalogue and seven hard checks", 0, [["knowledge"]]],
                     ["Testing and improvement", "Prompt rounds and error analysis", 0, [["iteration", "errors"]]],
                     ["Results and originality", "Rule comparison and existing tools", 0, [["results", "existing-work"]]],
-                    ["Demo and user experience", "Five-step walkthrough and chat history", 1, [["walk-describe", "chat"]]],
+                    ["Public demo", "Five-step walkthrough and chat history", 1, [["walk-describe", "chat"]]],
                     ["Safety and limitations", "Young users, privacy and risks", 1, [["limitations"]]],
                     ["Future and conclusion", "Next steps, summary and references", 1, [["future", "conclusion"], ["references"]]],
                   ]
