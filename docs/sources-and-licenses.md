@@ -81,4 +81,6 @@ AmeriCorps 與 UNV／ILO 原站拒絕自動讀取，因此簡報不引用其頁�
 
 - 衛生福利部 2026-11-25 公告，2025 年底 1,164,629 名志工、約 2 萬團隊與 1 億 1,027 萬小時。屬行政參與統計。[官方原文](https://www.mohw.gov.tw/cp-7405-88608-1.html)。
 - 新北市志願服務整合資訊平臺提供服務／地區／招募類型查詢、服務時段、報名入口；教學亦說明依專長與服務偏好媒合。比較僅涵蓋公開功能，活動目錄仍用合成資料。[招募頁](https://vtc.ntpc.gov.tw/Volunteer) · [官方教學](https://vtc.ntpc.gov.tw/ResourceSupply/SupplyTeach)。
+- [臺北市十二年國民基本教育資訊網常見問答](https://12basic.tp.edu.tw/category/faq/faq_01/)（2026-11-28 讀取）：115 學年度基北區免試入學，111 學年度起入學者每學期服務滿 6 小時得 4 分、採計三學期、上限 12 分。只用來說明學生尋找服務機會的背景；本產品的示範活動不採計任何時數，也沒有宣稱參賽者適用該規定。
+- 簡報自 2026-11-28 起不再引用 Do Good Institute（R01）。
 - 官方交件規則採 [2026 年 10 月版 Guidebook](https://waicy-cdn.wholeren.cn/wp-content/uploads/2026/10/WAICY-2026-Guidebook-2.pdf)。

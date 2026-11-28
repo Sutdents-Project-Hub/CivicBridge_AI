@@ -12,8 +12,7 @@ const WALKTHROUGH = `${BLOB}/docs/evidence/walkthrough/transcript.en.md`;
 const HOST = SITE.replace("https://", "");
 
 const SRC = {
-  dogood:
-    "https://dgi.umd.edu/sites/default/files/2026-08/The%20State%20of%20Volunteer%20Engagement%20ADA.docx.pdf",
+  admission: "https://12basic.tp.edu.tw/category/faq/faq_01/",
   ncvo: "https://www.ncvo.org.uk/news-and-insights/news-index/time-well-spent-2023/volunteering-barriers-enablers/",
   mohw: "https://www.mohw.gov.tw/cp-7405-88608-1.html",
   ntpc: "https://vtc.ntpc.gov.tw/Volunteer",
@@ -309,7 +308,7 @@ export function slides({ team, shot, photo, qr, catalogue, paired, session, base
           <div class="numbered">${["Which day, and are you free for the whole shift?", "Do you meet the minimum age?", "Has a guardian agreed?", "Will an adult supervise?"]
             .map((text, i) => `<div><i>${i + 1}</i><span>${text}</span></div>`)
             .join("")}</div>
-          <p class="sec foot">Design scenario with a fictional student.</p>`),
+          <p class="sec foot">Example question.</p>`),
         t(4, 2, 3, 2, "", `${tt("Why people looked, then did not join")}
           <div class="grow">${hbars(
             [
@@ -322,7 +321,7 @@ export function slides({ team, shot, photo, qr, catalogue, paired, session, base
           <p class="sec foot">Great Britain: people who looked into volunteering and had not volunteered in the past year. ${a(SRC.ncvo, "NCVO 2023")}.</p>`),
         t(4, 4, 3, 1, "compact", `<div class="duo">
             <div><p class="num s">1.16M</p><p class="sec mt8">volunteers in Taiwan at the end of 2025, in about 20,000 teams. ${a(SRC.mohw, "MOHW, 2026")}</p></div>
-            <div><p class="num s">35.4%</p><p class="sec mt8">of surveyed US nonprofit CEOs: finding skilled volunteers is a big problem. ${a(SRC.dogood, "Do Good Institute, 2023")}</p></div>
+            <div><p class="num s">12<span class="of">points</span></p><p class="sec mt8">of senior-high admission can come from service learning in Taipei, New Taipei and Keelung. ${a(SRC.admission, "Official FAQ, 2026")}</p></div>
           </div>`),
       ],
     },
@@ -966,13 +965,13 @@ export function slides({ team, shot, photo, qr, catalogue, paired, session, base
         t(1, 1, 4, 4, "", `
           <span class="pill">References · APA 7th</span>
           <div class="refs mt16">
-            <p>Dietz, N., &amp; Grimm, R. T., Jr. (2023). <i>The state of volunteer engagement: Insights from nonprofit leaders and funders</i>. Do Good Institute, University of Maryland. ${a(SRC.dogood, SRC.dogood)}</p>
             <p>Kanemura, R. (2023, June 27). <i>Time well spent 2023: Barriers and enablers to volunteering</i>. National Council for Voluntary Organisations. ${a(SRC.ncvo, SRC.ncvo)}</p>
             <p>Ministry of Health and Welfare, Taiwan. (2026, November 25). <i>National outstanding volunteer awards ceremony</i> [Press release, in Chinese]. ${a(SRC.mohw, SRC.mohw)}</p>
             <p>New Taipei City Social Welfare Department. (n.d.). <i>Volunteer opportunities and platform tutorial</i> [Web pages, in Chinese]. ${a(SRC.ntpc, "Volunteer opportunities")} · ${a(SRC.ntpcGuide, "Platform tutorial")}</p>
             <p>OpenAI. (n.d.). <i>GPT-5.4 mini</i>. ${a(SRC.model, SRC.model)}</p>
             <p>OpenAI. (n.d.). <i>Structured model outputs</i>. ${a(SRC.outputs, SRC.outputs)}</p>
             <p>OWASP Foundation. (2025). <i>OWASP top 10 for large language model applications 2025</i>. ${a(SRC.owasp, SRC.owasp)}</p>
+            <p>Taipei City 12-Year Basic Education Information Site. (2026). <i>2026 Keelung–Taipei–New Taipei exam-free admission: Frequently asked questions</i> [Web page, in Chinese]. ${a(SRC.admission, SRC.admission)}</p>
             <p>UNICEF Office of Strategy and Evidence – Innocenti. (2025). <i>Guidance on AI and children</i> (Version 3.0). ${a(SRC.unicef, SRC.unicef)}</p>
             <p>World Artificial Intelligence Competition for Youth. (2026). <i>WAICY 2026 guidebook</i>. ${a(SRC.guidebook, SRC.guidebook)}</p>
             <p>Xie, J., Zhang, K., Chen, J., Zhu, T., Lou, R., Tian, Y., Xiao, Y., &amp; Su, Y. (2024). TravelPlanner: A benchmark for real-world planning with language agents. <i>Proceedings of the 41st International Conference on Machine Learning, 235</i>, 54590–54613. ${a(SRC.travel, SRC.travel)}</p>
@@ -987,7 +986,7 @@ export function slides({ team, shot, photo, qr, catalogue, paired, session, base
             a(`${BLOB}/docs/evidence/production-acceptance/README.en.md`, "Public site test results"),
             a(REPO, "Source code"),
           ])}`),
-        t(5, 3, 2, 1, "sun", `${tt("Reading the evidence")}<p class="small mt12">Public statistics describe participation. Product tests use fictional profiles.</p>`),
+        t(5, 3, 2, 1, "sun", `${tt("Reading the evidence")}<p class="small mt12">Public statistics describe participation. Product tests use test profiles and sample activities.</p>`),
         t(5, 4, 2, 1, "", `${tt("Credits")}<p class="sec mt8">Next.js, React, Zod and the OpenAI SDK. Geist typeface (SIL Open Font License). Lucide icons (ISC).</p>`),
       ],
     },

@@ -12,6 +12,7 @@
 
 ## 2026-11-28 送件版改版（簡報 30／31 頁）
 
+- 同日後續調整：動機頁以[臺北市十二年國教資訊網](https://12basic.tp.edu.tw/category/faq/faq_01/)的服務學習採計上限（115 學年度基北區，12 分）取代美國 35.4% 調查；例題與證據說明改寫用詞。操作紀錄與逐字稿未變更，仍如實標示由程式操作；沒有新增模型呼叫。
 - 在最終公開版（prompt v5、evidence v4、rules v3）重跑 [10 輪瀏覽器操作與截圖](evidence/walkthrough/README.md)，10 次 `/api/chat` 全部 HTTP 200，結果分頁為 eligible 2、needs_info 1、not eligible 9。舊紀錄封存於 [walkthrough-2026-11-27](evidence/walkthrough-2026-11-27/README.md)。本次新增 10 次模型呼叫，沒有新增實驗。
 - 簡報改版：動機頁改以虛構學生情境開場；新增兩頁「四回合 prompt 迭代」（idea、prompt、result、error analysis，比照官方範例），引句與模型輸出於建置時比對原始檔，增減題數由 80 次對照結果計算（v2→v3 修好 2 壞 1；v3→v4 修好 4 壞 3；v4→v5 修好 2 壞 1）。單次呼叫，題數差異可能包含執行間變異。
 - 錯誤分析加入公開站技能漏收與撤回同意兩項伺服器修正；限制頁寫明 v5 仍有 5 題未過；移除「參賽者對話待補」字樣與設計方法 credit（credit 保留於 sources-and-licenses.md）。

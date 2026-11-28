@@ -57,7 +57,7 @@ node design/waicy-deck/build.mjs --shots <目錄>   # 逐頁 PNG 供人工檢視
 |---:|---|---|
 | 1 | 封面、成員（送件版）與連結 | README、部署文件、team.local.json |
 | 2 | 一頁總覽、QR、跳頁 | 其他頁面摘要；prompt-comparison、rule-evaluation-v3.json |
-| 3 | Motivation（虛構學生情境、障礙研究、規模） | NCVO 2023、台灣衛福部 2026、Do Good Institute 2023 |
+| 3 | Motivation（例題、障礙研究、台灣規模與國中服務學習採計） | NCVO 2023、台灣衛福部 2026、臺北市十二年國教資訊網常見問答 |
 | 4 | Problem statement | project-overview.md、TravelPlanner 2024、OWASP 2025、UNICEF 2025 |
 | 5 | Specific AI service | web/lib、walkthrough 第 1 輪 |
 | 6 | 活動目錄與七種硬性檢查 | web/data/opportunities.ts（建置時讀取）、catalogue.en.md、matching.ts |
