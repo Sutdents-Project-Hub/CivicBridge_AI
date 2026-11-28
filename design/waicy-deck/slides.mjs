@@ -945,14 +945,28 @@ export function slides({ team, shot, photo, qr, catalogue, paired, session, base
           {
             id: "team",
             html: [
-              header("Team &amp; roles", `${teamName}.`, `Grades ${grades}. Roles for the presentation, the live demo and the judges' questions.`),
-              takeaway("Shared by both", "One project, one demo, and answers to every question."),
-              ...members.map((member, i) =>
-                t(1 + i * 3, 2, 3, 3, "", `<div class="member"><img src="${photo(member.photo)}" alt="${member.name}">
-                  <div class="about"><p class="name">${member.name}</p><p class="small mt4">${member.grade}</p>
-                    <span class="pill ${i ? "delta" : "dark"} mt12">${member.role}</span>
-                    ${rows(member.covers)}</div></div>`),
-              ),
+              header("Team &amp; roles", `${teamName}.`, `Grades ${grades}. The work this project needs, and who leads each part.`),
+              takeaway("Shared by both", "One presentation, one live demo, and the judges' questions."),
+              t(1, 2, 4, 3, "", `<table class="fill work"><colgroup><col style="width:28%"><col style="width:46%"><col style="width:14%"><col></colgroup>
+                  <tr><th>Project work</th><th>What it covers</th><th>Lead</th><th>Pages</th></tr>
+                  ${[
+                    ["Problem and users", "Motivation, barriers, three user profiles", 1, [["motivation", "problem"], ["users", "personalization"]]],
+                    ["Advisor design", "Service, system prompt, structured output", 0, [["service"], ["design", "prompt-design"]]],
+                    ["Rules and activities", "Activity catalogue and seven hard checks", 0, [["knowledge"]]],
+                    ["Testing and improvement", "Prompt rounds and error analysis", 0, [["iteration", "errors"]]],
+                    ["Results and originality", "Rule comparison and existing tools", 0, [["results", "existing-work"]]],
+                    ["Demo and user experience", "Five-step walkthrough and chat history", 1, [["walk-describe", "chat"]]],
+                    ["Safety and limitations", "Young users, privacy and risks", 1, [["limitations"]]],
+                    ["Future and conclusion", "Next steps, summary and references", 1, [["future", "conclusion"], ["references"]]],
+                  ]
+                    .map(([work, covers, lead, pages]) =>
+                      `<tr><td><b>${work}</b></td><td>${covers}</td><td><span class="pill ${lead ? "delta" : "dark"}">${members[lead].name.split(" ")[0]}</span></td><td>${pages.map((range) => range.map((id) => `{{page:${id}}}`).join("–")).join(", ")}</td></tr>`)
+                    .join("")}
+                </table>`),
+              t(5, 2, 2, 3, "", `<div class="roster">${members
+                .map((member, i) => `<div><img src="${photo(member.photo)}" alt="${member.name}">
+                  <div><span class="pill ${i ? "delta" : "dark"}">${member.name.split(" ")[0]}</span><p class="tt mt12">${member.name}</p><p class="small mt4">${member.grade}</p><p class="sec mt8">${member.role}</p></div></div>`)
+                .join("")}</div>`),
             ],
           },
         ]

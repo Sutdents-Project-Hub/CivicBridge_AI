@@ -29,10 +29,10 @@ node design/waicy-deck/build.mjs --shots <目錄>   # 逐頁 PNG 供人工檢視
 ## 學生與團隊資料
 
 - `team.json`：進 Git 的公開版欄位，只放隊名；`members` 保持空陣列，公開版因此沒有團隊頁。
-- `team.local.json`：已被 `.gitignore` 忽略，只套用到 `--desktop` 版本。`members` 恰好兩筆時才出現封面成員卡與團隊頁，每筆欄位為 `name`、`grade`、`role`、`photo`（相對本資料夾）、`covers`（4 項）。
+- `team.local.json`：已被 `.gitignore` 忽略，只套用到 `--desktop` 版本。`members` 恰好兩筆時才出現封面成員卡與團隊頁，每筆欄位為 `name`、`grade`、`role`、`photo`（相對本資料夾）。團隊頁的八項專案工作與主責寫在 `slides.mjs`，第一筆成員負責顧問設計、規則、測試與實驗，第二筆負責使用者、Demo、安全與未來發展；對調順序需同步調整。
 - 照片原檔與裁切結果放在 `private/`（Git 忽略）。重裁：`swift design/waicy-deck/portraits.swift <原檔> <輸出.jpg> ...`。
 - Repository 是公開的。姓名、照片、Email、學校、電話不得進 Git；送件版不放 Email、學校、隊號與電話（使用者指示）。
-- 團隊頁寫的是簡報、Demo 與問答的**負責範圍**，不是「誰寫了哪段程式」；學生須能解說自己的部分。沒有發生過的貢獻不可寫入。
+- 團隊頁寫的是各項工作的**主責分配**（簡報、Demo 與問答由誰帶領），不是「誰寫了哪段程式」；學生須能解說自己的部分。沒有發生過的貢獻不可寫入。
 - `inspiration`（選填）會取代第 3 頁「What inspired it」的第一段文字（約 150 個英文字元以內），不可代學生編寫。
 
 ## 檔案
