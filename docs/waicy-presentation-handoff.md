@@ -13,6 +13,7 @@
 - **已實作**：單一 Next.js 網站；合成活動；自然語言自述擷取、引文支持與確認；三態規則；僅對 eligible 排序；可檢查原因；準備建議與組織規則目錄。
 - **v5 正確說法**：模型輸出資料草稿、追問欄位、意圖、活動／規則 ID；伺服器重算條件，並以固定文字組成可見回覆與問題。不可寫「模型自由生成解釋、問題或培訓課程」；目前沒有 embedding、RAG、模型訓練或自動執行報名工具。來源：[chat.ts](../web/lib/server/chat.ts)、[matching.ts](../web/lib/domain/matching.ts)。
 - **證據不是成效**：合成案例、mock、實際模型呼叫、瀏覽器自動操作及學生本人操作須分別標示。沒有已觀察的人類使用者研究、組織試行、成功錄取或服務成效。
+- **簡報對話素材**：六輪公開站英文問答、可直接引用的摘錄、口頭說明及備用問答。[簡報對話素材](evidence/conversation-presentation-kit.md)。
 - **數字更新入口**：[prompt-comparison.en.md](evidence/prompt-comparison.en.md)（四版各 20 題、80 次實呼叫）、[production-acceptance/README.md](evidence/production-acceptance/README.md)（公開站匿名驗收與限制）。各項結果的分母與原始紀錄見兩份文件。舊比較見 [model-baseline.json](evidence/model-baseline.json) 與 [paired-comparison.en.md](evidence/paired-comparison.en.md)，V3/V4 不等於最終 V5 對照。
 
 ## 2. 問題背景：台灣脈絡＋外部障礙研究
